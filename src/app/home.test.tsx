@@ -22,13 +22,10 @@ describe('landing page', () => {
     expect(container.textContent).not.toMatch(/intelligent data platform|autonomous system|cheaper/i)
   })
 
-  it('puts a Meet the team video frame directly before How it works', () => {
+  it('has no founder video section', () => {
     const { container } = render(<Home />)
-    const meet = container.querySelector('section[aria-labelledby="meet-the-team"]')
-    expect(meet).not.toBeNull()
-    expect(meet?.querySelector('h2')).toHaveTextContent('Meet the team')
-    expect(meet?.querySelector('video')).not.toBeNull()
-    expect(meet?.nextElementSibling).toBe(container.querySelector('section[aria-labelledby="how-it-works"]'))
+    expect(container.querySelector('section[aria-labelledby="meet-the-team"]')).toBeNull()
+    expect(container.querySelector('video')).toBeNull()
   })
 
   it('walks through three steps from sending a quote to booked care', () => {
