@@ -13,10 +13,7 @@ export const ORGANIZATION = {
   slogan: 'Healthcare, as it should be.',
   description: DESCRIPTION,
   address: { '@type': 'PostalAddress', addressLocality: 'Chicago', addressRegion: 'IL', addressCountry: 'US' },
-  founder: [
-    { '@type': 'Person', name: 'Eshaan Sood', jobTitle: 'Co-founder, product and business' },
-    { '@type': 'Person', name: 'Anirudh Kuppili', jobTitle: 'Co-founder, engineering' },
-  ],
+  founder: [{ '@type': 'Person', name: 'Eshaan Sood', jobTitle: 'Founder and CEO' }],
   email: CONTACT_EMAIL,
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: CONTACT_EMAIL, availableLanguage: 'English' },
 }
