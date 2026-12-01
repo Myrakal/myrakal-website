@@ -20,7 +20,7 @@ describe('site navigation', () => {
     const nav = screen.getByRole('navigation', { name: 'Main' })
     expect(within(nav).getByRole('link', { name: 'Myrakal home' })).toHaveAttribute('href', '/')
     expect(within(nav).getByRole('link', { name: 'How it works' })).toHaveAttribute('href', '/#how')
-    expect(within(nav).getByRole('link', { name: 'What we handle' })).toHaveAttribute('href', '/#care')
+    expect(within(nav).getByRole('link', { name: 'What we handle' })).toHaveAttribute('href', '/#everything')
     expect(within(nav).getByRole('link', { name: /Index/ })).toHaveAttribute('href', '/#index')
     expect(within(nav).getByRole('link', { name: /employers/i })).toHaveAttribute('href', '/business')
     expect(within(nav).getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog')
@@ -49,6 +49,19 @@ describe('site footer', () => {
     const hrefs = within(screen.getByRole('contentinfo')).getAllByRole('link').map((a) => a.getAttribute('href'))
     expect(hrefs).not.toContain('/dental')
     expect(hrefs).not.toContain('/guides')
+  })
+})
+
+describe('homepage chapters', () => {
+  it('numbers the chapters with what we handle before the index', () => {
+    render(<Home />)
+    const label = (id: string) => document.getElementById(id)?.getAttribute('aria-label')
+    expect(label('everything')).toBe('What we handle')
+    expect(within(document.getElementById('everything')!).getByText('05')).toBeInTheDocument()
+    expect(within(document.getElementById('index')!).getByText('06')).toBeInTheDocument()
+    const ids = [...document.querySelectorAll('section[id]')].map((s) => s.id)
+    expect(ids.indexOf('care')).toBeLessThan(ids.indexOf('everything'))
+    expect(ids.indexOf('everything')).toBeLessThan(ids.indexOf('index'))
   })
 })
 

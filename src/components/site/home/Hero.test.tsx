@@ -16,6 +16,12 @@ describe('HomeHero', () => {
     expect(screen.getByRole('link', { name: 'See how it works' })).toHaveAttribute('href', '/#how')
   })
 
+  it('mentions the range of care and links to everything we handle', () => {
+    render(<HomeHero />)
+    expect(screen.getByText(/MRIs, dental, therapy, Botox and more\./)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'See everything we handle ↓' })).toHaveAttribute('href', '/#everything')
+  })
+
   it('exposes the phone mockup as one labelled image with hidden bubbles', () => {
     render(<HomeHero />)
     const phone = screen.getByRole('img', { name: /text conversation with Myra/i })
