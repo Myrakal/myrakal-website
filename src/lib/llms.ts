@@ -4,19 +4,26 @@ import { TREATMENTS } from '@/lib/treatments'
 
 export const LLMS_TEXT = `# Myrakal
 
-> Myrakal, based in Chicago, Illinois, finds, prices and books the expensive care insurance won't cover, starting with dental work (implants, All-on-4, full-mouth work) and cosmetic procedures, in the U.S. or abroad. Patients send their quote and get verified options with all-in prices up front. Comparing options is free. Myrakal is paid by patients and never takes money from clinics.
+> Myrakal is a healthcare concierge in Chicago, Illinois. Patients ask Myra what they need by email at hello@myrakal.com, and Myrakal finds the best care at the best price, books it and handles the bills. Comparing is free. Myrakal is paid by patients with one case fee shown before booking, and never takes money from providers.
 
 Myrakal is not a medical provider and does not diagnose or treat. Information on this website is not medical advice. In an emergency, call 911 or your local emergency number.
 
 ## How it works
 
-- Send Myrakal the quote you were given, or describe the care you need
-- Myrakal's team compares verified providers in the U.S. and abroad and checks what each price includes
-- Pick an option and Myrakal books it, along with travel, paperwork and aftercare, for one coordination fee shown before they commit
+- Email Myra at hello@myrakal.com with what you need, plus any quote, bill or referral you have
+- Myrakal compares providers on price and quality checks, and a licensed physician reviews every plan
+- Comparing is free. Pick an option and Myrakal books it and handles the bills, for one case fee shown before booking
+- The Myrakal Index is coming soon
+- Myrakal for employers is coming soon
 
 ## Pages
 
 - [Home](${SITE}): overview
+- [Business](${SITE}/business): Myrakal for employers, coming soon
+- [Blog](${SITE}/blog): notes from the Myrakal team
+- [Why I started Myrakal](${SITE}/blog/why-i-started-myrakal): the founder on why Myrakal exists
+- [Privacy](${SITE}/privacy): how Myrakal handles your information
+- [Terms](${SITE}/terms): the terms for using Myrakal
 ${Object.values(TREATMENTS).map(({ name, slug, description }) => `- [${name}](${SITE}/${slug}): ${description}`).join('\n')}
 - [Guides](${SITE}/guides): all Myrakal guides and tools in one place
 ${Object.values(GUIDES).map(({ slug, headline, description }) => `- [${headline}](${SITE}/guides/${slug}): ${description}`).join('\n')}
