@@ -23,6 +23,8 @@ describe('site navigation', () => {
     expect(within(nav).getByRole('link', { name: 'What we handle' })).toHaveAttribute('href', '/#care')
     expect(within(nav).getByRole('link', { name: /Index/ })).toHaveAttribute('href', '/#index')
     expect(within(nav).getByRole('link', { name: /employers/i })).toHaveAttribute('href', '/business')
+    expect(within(nav).getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog')
+    expect(within(nav).getByRole('link', { name: 'Blog' })).not.toHaveClass('hidden')
     expect(within(nav).getByRole('link', { name: /Ask Myra/ })).toHaveAttribute('href', MAILTO.ask)
   })
 })

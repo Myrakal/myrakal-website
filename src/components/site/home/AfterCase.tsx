@@ -107,7 +107,7 @@ export function HomeAfterCase() {
         <br />
         <span className="text-sand">Every week, not once a year.</span>
       </h2>
-      <ul className="m-0 mt-10 grid list-none grid-cols-[repeat(auto-fit,minmax(300px,1fr))] border-t border-l border-[#dedad4] bg-white p-0">
+      <ul className="m-0 mt-10 grid list-none grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] border-t border-l border-[#dedad4] bg-white p-0">
         {TILES.map((t) => (
           <li key={t.title} className="row-span-3 grid grid-rows-subgrid gap-0 border-r border-b border-[#dedad4]">
             <div aria-hidden="true" className="flex min-h-[220px] flex-col justify-center gap-2 p-5 text-[13px]">{t.visual}</div>
