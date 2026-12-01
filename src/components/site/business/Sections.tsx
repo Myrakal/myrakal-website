@@ -38,7 +38,7 @@ export function Closing() {
       <div className="flex flex-wrap items-center justify-between gap-8 rounded-xl bg-coal px-7 py-12 text-paper md:px-12 md:py-16">
         <div>
           <p className="font-plex text-xs tracking-[.06em] text-[#e39aa3]">LIMITED SPOTS FOR LAUNCH PARTNERS</p>
-          <h2 id="business-closing" className="mt-3 text-[32px] leading-[1.1] font-medium tracking-[-0.02em] md:text-[40px]">Self-funded in Chicago? Be one of our first teams.</h2>
+          <h2 id="business-closing" className="mt-3 text-[32px] leading-[1.1] font-medium tracking-[-0.02em] md:text-[40px]">Chicago employer? Be one of our first teams.</h2>
           <p className="mt-3 text-lg text-[#b9b2aa]">Tell us about your plan and we will show you where the savings are.</p>
         </div>
         <a href={MAILTO.employers} className="rounded-[10px] bg-white px-7 py-[18px] text-[17px] font-semibold text-claret">Join the waitlist →</a>

@@ -14,7 +14,7 @@ const QUESTIONS = [
 describe('employer FAQ', () => {
   it('lists the six HR and finance questions as native disclosures', () => {
     const { container } = render(<Business />)
-    const faq = screen.getByRole('region', { name: 'QUESTIONS FROM HR AND FINANCE' })
+    const faq = screen.getByRole('region', { name: /What teams ask before they join/ })
     const items = faq.querySelectorAll('details')
     expect(items).toHaveLength(6)
     QUESTIONS.forEach((q, i) => expect(items[i].querySelector('summary')).toHaveTextContent(q))
@@ -24,15 +24,15 @@ describe('employer FAQ', () => {
 
   it('rotates the plus sign when a question is open', () => {
     render(<Business />)
-    const plus = screen.getByRole('region', { name: 'QUESTIONS FROM HR AND FINANCE' }).querySelector('summary [aria-hidden="true"]')
+    const plus = screen.getByRole('region', { name: /What teams ask before they join/ }).querySelector('summary [aria-hidden="true"]')
     expect(plus).toHaveTextContent('+')
     expect(plus).toHaveClass('group-open:rotate-45')
   })
 
   it('sits right before the closing waitlist', () => {
     render(<Business />)
-    const faq = screen.getByRole('region', { name: 'QUESTIONS FROM HR AND FINANCE' })
-    const closing = screen.getByRole('region', { name: 'Self-funded in Chicago? Be one of our first teams.' })
+    const faq = screen.getByRole('region', { name: /What teams ask before they join/ })
+    const closing = screen.getByRole('region', { name: 'Chicago employer? Be one of our first teams.' })
     expect(faq.nextElementSibling).toBe(closing)
   })
 
@@ -46,9 +46,9 @@ describe('employer FAQ', () => {
 })
 
 describe('employer closing', () => {
-  it('invites self-funded Chicago teams to the waitlist', () => {
+  it('invites Chicago teams to the waitlist', () => {
     render(<Business />)
-    const closing = screen.getByRole('region', { name: 'Self-funded in Chicago? Be one of our first teams.' })
+    const closing = screen.getByRole('region', { name: 'Chicago employer? Be one of our first teams.' })
     expect(within(closing).getByText('LIMITED SPOTS FOR LAUNCH PARTNERS')).toBeInTheDocument()
     expect(within(closing).getByText('Tell us about your plan and we will show you where the savings are.')).toBeInTheDocument()
     expect(within(closing).getByRole('link', { name: 'Join the waitlist →' })).toHaveAttribute('href', MAILTO.employers)
