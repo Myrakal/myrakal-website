@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { BusinessHero } from '@/components/site/business/Hero'
+import { Closing, ForTeam, ForYou, Ribbon } from '@/components/site/business/Sections'
 import { SitePage } from '@/components/site/SitePage'
 import { pageMetadata } from '@/lib/site'
 
@@ -14,6 +15,10 @@ export default function Business() {
   return (
     <SitePage>
       <BusinessHero />
+      <Ribbon />
+      <ForTeam />
+      <ForYou />
+      <Closing />
     </SitePage>
   )
 }
