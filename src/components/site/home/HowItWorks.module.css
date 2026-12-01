@@ -1,0 +1,10 @@
+@keyframes tick {
+  0%, 30% { background: #fff; border-color: #cfc9c1 }
+  38%, 100% { background: var(--color-claret); border-color: var(--color-claret) }
+}
+
+.box {
+  background: var(--color-claret);
+  border-color: var(--color-claret);
+  animation: tick 12s infinite backwards;
+}
