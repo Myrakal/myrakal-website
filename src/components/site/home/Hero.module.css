@@ -1,0 +1,32 @@
+.msg { overflow: hidden; flex: none; margin-top: 6px }
+.typing { overflow: hidden; flex: none; max-height: 0; opacity: 0 }
+.m1 { animation: m1 14s infinite both }
+.m2 { animation: m2 14s infinite both }
+.m3 { animation: m3 14s infinite both }
+.m4 { animation: m4 14s infinite both }
+.m5 { animation: m5 14s infinite both }
+.m6 { animation: m6 14s infinite both }
+.t1 { animation: t1 14s infinite both }
+.t2 { animation: t2 14s infinite both }
+.t3 { animation: t3 14s infinite both }
+.t4 { animation: t4 14s infinite both }
+.dot { animation: blink 1s infinite }
+.dot:nth-child(2) { animation-delay: .2s }
+.dot:nth-child(3) { animation-delay: .4s }
+.im { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif }
+
+@media (prefers-reduced-motion: reduce) {
+  .typing { display: none }
+}
+
+@keyframes blink { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
+@keyframes m1 { 0%, 2% { max-height: 0; margin-top: 0; opacity: 0; transform: translateY(10px) scale(.96) } 4%, 92% { max-height: 260px; margin-top: 6px; opacity: 1; transform: none } 97% { max-height: 260px; margin-top: 6px; opacity: 0 } 100% { max-height: 0; margin-top: 0; opacity: 0 } }
+@keyframes m2 { 0%, 15% { max-height: 0; margin-top: 0; opacity: 0; transform: translateY(10px) scale(.96) } 17%, 92% { max-height: 260px; margin-top: 6px; opacity: 1; transform: none } 97% { max-height: 260px; margin-top: 6px; opacity: 0 } 100% { max-height: 0; margin-top: 0; opacity: 0 } }
+@keyframes m3 { 0%, 29% { max-height: 0; margin-top: 0; opacity: 0; transform: translateY(10px) scale(.96) } 31%, 92% { max-height: 260px; margin-top: 6px; opacity: 1; transform: none } 97% { max-height: 260px; margin-top: 6px; opacity: 0 } 100% { max-height: 0; margin-top: 0; opacity: 0 } }
+@keyframes m4 { 0%, 41% { max-height: 0; margin-top: 0; opacity: 0; transform: translateY(10px) scale(.96) } 43%, 92% { max-height: 260px; margin-top: 6px; opacity: 1; transform: none } 97% { max-height: 260px; margin-top: 6px; opacity: 0 } 100% { max-height: 0; margin-top: 0; opacity: 0 } }
+@keyframes m5 { 0%, 50% { max-height: 0; margin-top: 0; opacity: 0; transform: translateY(10px) scale(.96) } 52%, 92% { max-height: 260px; margin-top: 6px; opacity: 1; transform: none } 97% { max-height: 260px; margin-top: 6px; opacity: 0 } 100% { max-height: 0; margin-top: 0; opacity: 0 } }
+@keyframes m6 { 0%, 62% { max-height: 0; margin-top: 0; opacity: 0; transform: translateY(10px) scale(.96) } 64%, 92% { max-height: 260px; margin-top: 6px; opacity: 1; transform: none } 97% { max-height: 260px; margin-top: 6px; opacity: 0 } 100% { max-height: 0; margin-top: 0; opacity: 0 } }
+@keyframes t1 { 0%, 7% { max-height: 0; margin-top: 0; opacity: 0 } 8.5%, 14% { max-height: 40px; margin-top: 6px; opacity: 1 } 15%, 100% { max-height: 0; margin-top: 0; opacity: 0 } }
+@keyframes t2 { 0%, 20% { max-height: 0; margin-top: 0; opacity: 0 } 21.5%, 28% { max-height: 40px; margin-top: 6px; opacity: 1 } 29%, 100% { max-height: 0; margin-top: 0; opacity: 0 } }
+@keyframes t3 { 0%, 34% { max-height: 0; margin-top: 0; opacity: 0 } 35.5%, 40% { max-height: 40px; margin-top: 6px; opacity: 1 } 41%, 100% { max-height: 0; margin-top: 0; opacity: 0 } }
+@keyframes t4 { 0%, 55% { max-height: 0; margin-top: 0; opacity: 0 } 56.5%, 61% { max-height: 40px; margin-top: 6px; opacity: 1 } 62%, 100% { max-height: 0; margin-top: 0; opacity: 0 } }
