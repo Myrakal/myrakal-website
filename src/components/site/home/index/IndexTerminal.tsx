@@ -50,7 +50,7 @@ export function IndexTerminal() {
         <span>prior-auth denials on your plan <span className="text-term-rose">{den[cat]}</span></span>
       </div>
       <div className="flex items-center gap-2.5 px-[18px] pt-3.5 pb-1.5 text-[11px] tracking-[.08em] text-term-amber">
-        <span>PROVIDERS · SORTED BY BEST VALUE</span><span className="h-px flex-1 bg-term-line" /><span className="text-term-dim sm:hidden">scroll →</span>
+        <span>PROVIDERS · SORTED BY BEST VALUE</span><span className="h-px flex-1 bg-term-line" /><span className="whitespace-nowrap text-term-dim sm:hidden">scroll →</span>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[980px] table-fixed border-collapse text-left">
