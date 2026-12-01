@@ -2,7 +2,7 @@ import monogram from '@/assets/myrakal-logo-ink.svg'
 import wordmark from '@/assets/myrakal-wordmark-claret.svg'
 import { HELLO_EMAIL } from '@/lib/contact'
 
-const MAIN = [['How it works', '/#how'], ['What we handle', '/#care'], ['Index', '/#index'], ['Blog', '/blog'], [HELLO_EMAIL, `mailto:${HELLO_EMAIL}`]] as const
+const MAIN = [['How it works', '/#how'], ['What we handle', '/#everything'], ['Index', '/#index'], ['Blog', '/blog'], [HELLO_EMAIL, `mailto:${HELLO_EMAIL}`]] as const
 const LEGAL = [['For employers', '/business'], ['Privacy Policy', '/privacy'], ['Terms of Service', '/terms'], ['Messaging Terms', '/messaging'], ['Accessibility', '/accessibility']] as const
 
 export function SiteFooter() {
