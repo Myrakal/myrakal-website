@@ -6,6 +6,12 @@ import { CATS, CMD, P, den, dollars, money, poly, series, tnum, type Category } 
 import { IndexDetail } from './IndexDetail'
 import s from './IndexTerminal.module.css'
 
+const REDUCED = '(prefers-reduced-motion: reduce)'
+const subscribe = (onChange: () => void) => {
+  const media = window.matchMedia(REDUCED)
+  media.addEventListener('change', onChange)
+  return () => media.removeEventListener('change', onChange)
+}
 const LOCK = <><span aria-hidden="true">▒▒▒▒</span><span className="sr-only">members only</span></>
 const trendColor = (t: string) => (tnum(t) < 0 ? 'text-term-green' : tnum(t) > 0 ? 'text-term-rose' : 'text-term-dim')
 const heads = [['PROVIDER', 26], ['CASH', 12], ['ON YOUR PLAN', 14], ['BILL = QUOTE', 12], ['WAIT', 11], ['SURPRISE FEES', 12], ['12-MO TREND', 13]] as const
@@ -15,27 +21,37 @@ export function IndexTerminal() {
   const [sel, setSel] = useState(0)
   const [member, setMember] = useState(true)
   const [wanted, setWanted] = useState(true)
-  const reduced = useSyncExternalStore(() => () => {}, () => window.matchMedia('(prefers-reduced-motion: reduce)').matches, () => false)
+  const reduced = useSyncExternalStore(subscribe, () => window.matchMedia(REDUCED).matches, () => false)
+  const [hover, setHover] = useState(false)
+  const [focus, setFocus] = useState(false)
+  const [seen, setSeen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting))
+    io.observe(root.current!)
+    return () => io.disconnect()
+  }, [])
   const auto = wanted && !reduced
+  const run = auto && seen && !hover && !focus
   const take = (fn: () => void) => () => { setWanted(false); fn() }
   const selRef = useRef(sel)
   useEffect(() => { selRef.current = sel }, [sel])
   useEffect(() => {
-    if (!auto) return
+    if (!run) return
     const id = setInterval(() => {
       if (selRef.current < 2) return setSel(selRef.current + 1)
       setSel(0)
       setCat((c) => CATS[(CATS.indexOf(c) + 1) % CATS.length])
     }, 2800)
     return () => clearInterval(id)
-  }, [auto])
+  }, [run])
   const [proc, low, med, high, , rows] = P[cat]
   const cmd = `index ${CMD[cat]} --plan bcbs-ppo --near 60657`
   const pos = Math.round(((dollars(med) - dollars(low)) / (dollars(high) - dollars(low))) * 24)
   const ascii = '├' + Array.from({ length: 24 }, (_, i) => (i === pos ? '●' : '─')).join('') + '┤'
 
   return (
-    <div className="mt-8 overflow-hidden rounded-xl bg-term font-plex text-[13px] text-term-text shadow-[0_24px_60px_rgba(21,18,15,.14)]">
+    <div ref={root} onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} onFocus={() => setFocus(true)} onBlur={(e) => setFocus(e.currentTarget.contains(e.relatedTarget))} className="mt-8 overflow-hidden rounded-xl bg-term font-plex text-[13px] text-term-text shadow-[0_24px_60px_rgba(21,18,15,.14)]">
       <div className="flex flex-wrap items-center gap-2 border-b border-term-line bg-[#191715] px-4 py-2.5 text-[11px] text-term-dim">
         {[0, 1, 2].map((i) => <span key={i} aria-hidden="true" className="size-2.5 rounded-full bg-[#4a4440]" />)}
         <span className="ml-2.5">myrakal-index · chicagoland · preview</span>
