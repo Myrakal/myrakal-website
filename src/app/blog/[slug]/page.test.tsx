@@ -48,12 +48,39 @@ describe('blog post', () => {
     expect(data.find((d) => d['@type'] === 'BlogPosting')).toMatchObject({
       headline: 'Why I started Myrakal',
       datePublished: '2026-12-01',
-      author: { '@type': 'Person', name: 'Eshaan', jobTitle: 'Founder' },
+      author: { '@type': 'Person', name: 'Eshaan Sood', jobTitle: 'Founder', worksFor: { '@id': `${SITE}/#organization` } },
       publisher: { '@id': `${SITE}/#organization` },
       mainEntityOfPage: `${SITE}/blog/why-i-started-myrakal`,
     })
     const crumbs = data.find((d) => d['@type'] === 'BreadcrumbList')
     expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(['Home', 'Blog', 'Why I started Myrakal'])
+    expect(data.find((d) => d['@type'] === 'Organization')).toMatchObject({ '@id': `${SITE}/#organization` })
+  })
+
+  it('shows a breadcrumb ending at the current post', async () => {
+    await renderPost()
+    const nav = screen.getByRole('navigation', { name: 'Breadcrumb' })
+    expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/', '/blog'])
+    const current = within(nav).getByText('Why I started Myrakal')
+    expect(current).toHaveAttribute('aria-current', 'page')
+    expect(current.tagName).not.toBe('A')
+    expect(within(nav).queryByText("Founder's note")).not.toBeInTheDocument()
+  })
+
+  it('keeps the visible byline and uses readable meta text', async () => {
+    const { container } = await renderPost()
+    expect(container.textContent).toContain('By Eshaan, founder')
+    const meta = screen.getByText(/min read/)
+    expect(meta).toHaveClass('text-stone')
+    expect(meta).not.toHaveClass('text-sand')
+  })
+
+  it('hides the duplicate pull quote from screen readers', async () => {
+    const { container } = await renderPost()
+    expect(container.querySelector('blockquote')).toBeNull()
+    const quote = screen.getByText('Everything sits inside an opaque bubble. Myrakal exists to pop it.')
+    expect(quote.tagName).toBe('P')
+    expect(quote).toHaveAttribute('aria-hidden', 'true')
   })
 
   it('has no em dashes', async () => {

@@ -8,6 +8,7 @@ import { SitePage } from '@/components/site/SitePage'
 import { formatDate, getPost, POSTS } from '@/lib/blog'
 import { MAILTO } from '@/lib/contact'
 import { pageMetadata, SITE } from '@/lib/site'
+import { ORGANIZATION } from '@/lib/structured-data'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -41,6 +42,7 @@ export default async function BlogPost({ params }: Props) {
     <SitePage>
       <JsonLd
         data={[
+          ORGANIZATION,
           {
             '@context': 'https://schema.org',
             '@type': 'BlogPosting',
@@ -48,7 +50,7 @@ export default async function BlogPost({ params }: Props) {
             description: post.metaDescription,
             datePublished: post.date,
             dateModified: post.date,
-            author: { '@type': 'Person', name: 'Eshaan', jobTitle: 'Founder' },
+            author: { '@type': 'Person', name: 'Eshaan Sood', jobTitle: 'Founder', worksFor: { '@id': `${SITE}/#organization` } },
             publisher: { '@id': `${SITE}/#organization` },
             mainEntityOfPage: url,
           },
@@ -64,7 +66,7 @@ export default async function BlogPost({ params }: Props) {
         ]}
       />
       <nav aria-label="Breadcrumb" className="mx-auto max-w-[760px] px-6 pt-10 font-plex text-xs text-stone">
-        <a href="/" className={crumb}>Home</a> / <a href="/blog" className={crumb}>Blog</a> / <span>{post.category}</span>
+        <a href="/" className={crumb}>Home</a> / <a href="/blog" className={crumb}>Blog</a> / <span aria-current="page" className="text-coal">{post.title}</span>
       </nav>
       <article className="mx-auto max-w-[760px] px-6 pt-7 pb-[88px]">
         <span className="font-plex text-[11px] tracking-[.04em] text-claret uppercase">{post.category}</span>
@@ -73,7 +75,7 @@ export default async function BlogPost({ params }: Props) {
         <div className="mt-6 mb-8 flex flex-wrap items-center gap-4 text-sm text-[#57514b]">
           <img src={monogram.src} alt="" className="size-9 rounded-full border border-line bg-white p-1.5" />
           <span>By <strong className="text-coal">Eshaan</strong>, founder</span>
-          <span className="font-plex text-xs text-sand">{formatDate(post.date)} · {post.readTime} read</span>
+          <span className="font-plex text-xs text-stone">{formatDate(post.date)} · {post.readTime} read</span>
         </div>
         <Body />
         <div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-[10px] bg-coal p-7 text-paper">

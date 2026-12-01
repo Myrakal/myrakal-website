@@ -13,7 +13,7 @@ export function WhyIStartedMyrakal() {
           <li>Comparing is free. Myrakal never takes money from providers for sending you to them.</li>
         </ul>
       </section>
-      <blockquote className="my-10 border-l-[3px] border-claret pl-6 text-2xl leading-[1.3] tracking-[-0.02em] text-coal md:text-[28px]">Everything sits inside an opaque bubble. Myrakal exists to pop it.</blockquote>
+      <p aria-hidden="true" className="my-10 border-l-[3px] border-claret pl-6 text-2xl leading-[1.3] tracking-[-0.02em] text-coal md:text-[28px]">Everything sits inside an opaque bubble. Myrakal exists to pop it.</p>
       <p className={P}>A while ago, a friend of mine had a seizure.</p>
       <p className={P}>What I remember most is that he was more scared of the bill than of what was happening to him.</p>
       <p className={P}>That stuck with me. He had put off getting tested before, and not because he did not care. He could not find out what it would cost, or even how to set it up. The price was a mystery and the process was a maze, so he waited. Then his body made the decision for him.</p>
