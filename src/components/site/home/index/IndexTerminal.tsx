@@ -4,7 +4,7 @@ import { useState, type CSSProperties } from 'react'
 import { CATS, CMD, P, den, dollars, money, poly, series, tnum, type Category } from './data'
 import s from './IndexTerminal.module.css'
 
-const LOCK = '▒▒▒▒'
+const LOCK = <><span aria-hidden="true">▒▒▒▒</span><span className="sr-only">members only</span></>
 const trendColor = (t: string) => (tnum(t) < 0 ? 'text-term-green' : tnum(t) > 0 ? 'text-term-rose' : 'text-term-dim')
 const heads = [['PROVIDER', 26], ['CASH', 12], ['ON YOUR PLAN', 14], ['BILL = QUOTE', 12], ['WAIT', 11], ['SURPRISE FEES', 12], ['12-MO TREND', 13]] as const
 
@@ -50,7 +50,7 @@ export function IndexTerminal() {
         <span>prior-auth denials on your plan <span className="text-term-rose">{den[cat]}</span></span>
       </div>
       <div className="flex items-center gap-2.5 px-[18px] pt-3.5 pb-1.5 text-[11px] tracking-[.08em] text-term-amber">
-        <span>PROVIDERS · SORTED BY BEST VALUE</span><span className="h-px flex-1 bg-term-line" />
+        <span>PROVIDERS · SORTED BY BEST VALUE</span><span className="h-px flex-1 bg-term-line" /><span className="text-term-dim sm:hidden">scroll →</span>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[980px] table-fixed border-collapse text-left">
@@ -63,17 +63,15 @@ export function IndexTerminal() {
             {rows.map((p, i) => {
               const ser = series(p, i)
               const on = member && i === sel
+              const name = <><span aria-hidden="true" className="w-[1ch] text-term-green">{on ? '▸' : ' '}</span><span><span className="block">{member ? p[0] : <span role="img" aria-label="Hidden for members">████████</span>}</span><span className="mt-0.5 block text-[11px] text-term-dim">{p[1]}</span></span></>
               return (
-                <tr key={p[0]} onClick={take(() => setSel(i))} className={`cursor-pointer border-t border-dashed border-[#2c2926] text-right ${on ? 'bg-[rgba(168,213,178,.07)]' : ''}`}>
+                <tr key={p[0]} onClick={member ? take(() => setSel(i)) : undefined} className={`border-t border-dashed border-term-line text-right ${member ? 'cursor-pointer' : ''} ${on ? 'bg-term-green/7' : ''}`}>
                   <td className="px-[18px] py-[11px] text-left">
-                    <button type="button" aria-pressed={on} className="flex cursor-pointer items-baseline gap-2 text-left">
-                      <span aria-hidden="true" className="w-[1ch] text-term-green">{on ? '▸' : ' '}</span>
-                      <span><span className={`block ${member ? '' : 'blur-[5px]'}`}>{p[0]}</span><span className="mt-0.5 block text-[11px] text-term-dim">{p[1]}</span></span>
-                    </button>
+                    {member ? <button type="button" aria-pressed={on} className="flex cursor-pointer items-baseline gap-2 text-left">{name}</button> : <div className="flex items-baseline gap-2">{name}</div>}
                   </td>
                   <td className={`px-[18px] ${i ? '' : 'text-term-green'}`}>{money(p[2])}</td>
                   {[money(p[3]), p[4] + '%', p[5] ? p[5] + 'd' : 'same day', p[6] ? '+' + money(p[6]) : 'none'].map((v, j) => (
-                    <td key={j} className={`px-[18px] ${!member ? 'text-[#5e5751]' : j < 3 ? '' : p[6] ? 'text-term-rose' : 'text-term-green'}`}>{member ? v : LOCK}</td>
+                    <td key={j} className={`px-[18px] ${!member ? 'text-term-dim' : j < 3 ? '' : p[6] ? 'text-term-rose' : 'text-term-green'}`}>{member ? v : LOCK}</td>
                   ))}
                   <td className={`px-[18px] ${trendColor(p[8])}`}>
                     <svg aria-hidden="true" className="inline align-middle" width="64" height="20" viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points={poly(ser, 100, 24, Math.min(...ser), Math.max(...ser))} fill="none" stroke="currentColor" strokeWidth="2.5" /></svg>

@@ -7,7 +7,7 @@ const rows = () => within(screen.getByRole('table')).getAllByRole('row').slice(1
 describe('Myrakal Index preview', () => {
   it('shows the heading and the early access link', () => {
     render(<HomeIndexPreview />)
-    expect(screen.getByRole('heading', { level: 2, name: /The Myrakal Index is coming\..*What people actually paid, not what Google guesses\./ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'The Myrakal Index is coming. What people actually paid, not what Google guesses.' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Join the early access list →' })).toHaveAttribute('href', MAILTO.indexEarly)
     expect(screen.getByText('myrakal-index · chicagoland · preview')).toBeInTheDocument()
   })
@@ -37,14 +37,33 @@ describe('Myrakal Index preview', () => {
     expect(screen.getByText('○ manual')).toBeInTheDocument()
   })
 
-  it('masks plan, match, wait and fees and blurs names in the public view', () => {
+  it('masks plan, match, wait and fees and hides names in the public view', () => {
     render(<HomeIndexPreview />)
     expect(screen.queryAllByText('▒▒▒▒')).toHaveLength(0)
     expect(rows()[0]).toHaveTextContent('$1,180')
     fireEvent.click(screen.getByRole('button', { name: 'public' }))
     expect(screen.getAllByText('▒▒▒▒')).toHaveLength(20)
+    expect(screen.getAllByText('members only')).toHaveLength(20)
+    expect(screen.getAllByText('▒▒▒▒')[0]).toHaveAttribute('aria-hidden', 'true')
     expect(rows()[0]).toHaveTextContent('$450')
     expect(rows()[0]).not.toHaveTextContent('$1,180')
-    expect(screen.getByText('Marlowe Imaging')).toHaveClass('blur-[5px]')
+    expect(screen.queryByText('Marlowe Imaging')).not.toBeInTheDocument()
+    expect(screen.getAllByRole('img', { name: 'Hidden for members' })).toHaveLength(5)
+    expect(within(screen.getByRole('table')).queryAllByRole('button')).toHaveLength(0)
+  })
+
+  it('ignores row clicks in the public view', () => {
+    render(<HomeIndexPreview />)
+    fireEvent.click(screen.getByRole('button', { name: 'public' }))
+    const label = screen.getByText('○ manual')
+    fireEvent.click(rows()[2])
+    expect(label).toHaveTextContent('○ manual')
+    fireEvent.click(screen.getByRole('button', { name: 'member' }))
+    expect(screen.getByRole('button', { name: /Marlowe Imaging/ })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('hints that the table scrolls sideways on small screens', () => {
+    render(<HomeIndexPreview />)
+    expect(screen.getByText('scroll →')).toHaveClass('sm:hidden')
   })
 })
