@@ -22,7 +22,7 @@ export function HomeWhatWeHandle() {
         <br />
         <span className="text-sand">Same rule every time: best care at the best price.</span>
       </h2>
-      <div className="mt-9 grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-px overflow-hidden rounded-[10px] border border-[#dedad4] bg-[#dedad4]">
+      <div className="mt-9 grid grid-cols-1 md:grid-cols-3 gap-px overflow-hidden rounded-[10px] border border-[#dedad4] bg-[#dedad4]">
         {GROUPS.map(([group, items]) => (
           <div key={group} className="bg-white px-[22px] pt-[22px] pb-6">
             <h3 id={slug(group)} className="m-0 font-plex text-[11px] font-normal tracking-[.06em] text-claret uppercase">{group}</h3>

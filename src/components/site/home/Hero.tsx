@@ -97,7 +97,7 @@ export function HomeHero() {
           <a href="/#how" className="rounded-[10px] border-[1.5px] border-coal bg-white px-7 py-[18px] text-[17px] font-semibold text-coal">See how it works</a>
         </div>
         <p className="mt-5 font-plex text-xs tracking-[.02em] text-stone">
-          MRIs, dental, therapy, Botox and more. <a href="/#everything" className="text-claret">See everything we handle ↓</a>
+          MRIs, dental, therapy, Botox and more. <a href="/#everything" className="text-claret underline underline-offset-2 hover:text-claret-dark focus-visible:outline-2 focus-visible:outline-claret">See everything we handle ↓</a>
         </p>
       </div>
       <div className="flex min-w-0 flex-[1_1_420px] justify-center">
