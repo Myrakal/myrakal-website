@@ -54,3 +54,26 @@ describe('employer page', () => {
     expect(bar).not.toContain('infinite')
   })
 })
+
+describe('employer page sections', () => {
+  it('scrolls the capabilities ribbon', () => {
+    render(<Business />)
+    for (const item of ['Imaging', 'Second opinions', 'Care abroad']) expect(screen.getAllByText(item).length).toBeGreaterThan(0)
+  })
+
+  it('explains what the team and the employer get', () => {
+    const { container } = render(<Business />)
+    const team = container.querySelector('#coming') as HTMLElement
+    expect(within(team).getByText('FOR YOUR TEAM')).toBeInTheDocument()
+    for (const h of ['Just ask Myra', 'Best care, best price', 'Bills and appeals, done']) expect(within(team).getByRole('heading', { level: 3, name: h })).toBeInTheDocument()
+    expect(screen.getByText('FOR YOU')).toBeInTheDocument()
+    for (const stat of ['2 weeks', '0 changes', 'Your call', 'Private']) expect(screen.getByText(stat)).toBeInTheDocument()
+  })
+
+  it('closes with the launch partner waitlist', () => {
+    render(<Business />)
+    const closing = screen.getByRole('region', { name: 'Be one of the first teams on Myrakal.' })
+    expect(within(closing).getByText('LIMITED SPOTS FOR LAUNCH PARTNERS')).toBeInTheDocument()
+    expect(within(closing).getByRole('link', { name: 'Join the waitlist →' })).toHaveAttribute('href', MAILTO.employers)
+  })
+})
