@@ -43,16 +43,16 @@ export function PlanFlow() {
     <section id="flow" aria-labelledby="flow-title" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 pt-12 pb-10">
       <Heading id="flow-title" kicker="HOW IT FITS YOUR PLAN" title="Myra sits in front of every claim." muted="We handle everything after it." />
       <div className="relative mt-10 rounded-[10px] border border-line bg-white px-6 py-8">
-        <div aria-hidden="true" className="absolute top-12 right-[10%] left-[10%] hidden h-0.5 bg-line sm:block">
+        <div aria-hidden="true" className="absolute top-12 right-[calc(1.5rem+(100%-3rem)/10)] left-[calc(1.5rem+(100%-3rem)/10)] hidden h-0.5 bg-line md:block">
           <div className={`h-0.5 bg-claret ${styles.progress}`} />
         </div>
-        <ol aria-label="How a claim works" className="relative grid grid-cols-1 gap-6 sm:grid-cols-5 sm:gap-3">
+        <ol aria-label="How a claim works" className="relative grid grid-cols-1 gap-6 md:grid-cols-5 md:gap-3">
           {STEPS.map(([title, body], i) => (
-            <li key={title} className="flex gap-4 sm:flex-col sm:items-center sm:text-center">
+            <li key={title} className="flex gap-4 md:flex-col md:items-center md:text-center">
               <span className="flex size-[34px] flex-none items-center justify-center rounded-full bg-claret font-plex text-xs text-white">0{i + 1}</span>
               <div>
                 <h3 className="text-[15px] font-semibold">{title}</h3>
-                <p className="mt-1 text-[13px] leading-normal text-stone sm:mx-auto sm:max-w-[180px]">{body}</p>
+                <p className="mt-1 text-[13px] leading-normal text-stone md:mx-auto md:max-w-[180px]">{body}</p>
               </div>
             </li>
           ))}

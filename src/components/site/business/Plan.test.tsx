@@ -30,7 +30,7 @@ describe('self-funded plan sections', () => {
   it('stacks the flow on phones and lays it out in a row from sm', () => {
     render(<Business />)
     const list = screen.getByRole('list', { name: 'How a claim works' })
-    expect(list).toHaveClass('grid-cols-1', 'sm:grid-cols-5')
+    expect(list).toHaveClass('grid-cols-1', 'md:grid-cols-5')
     expect(list.className).not.toMatch(/min-w-\[/)
   })
 

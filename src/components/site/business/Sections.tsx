@@ -1,7 +1,7 @@
 import { MAILTO } from '@/lib/contact'
 
 const YOU = [
-  ['2 weeks', 'from signing to live, for teams of any size'],
+  ['2 weeks', 'to get Myra live for your team'],
   ['1 partner', 'for plan setup, claims, navigation and reports'],
   ['Your call', 'savings reports weekly, monthly or quarterly'],
   ['Private', "you see savings and usage, never anyone's health details"],
