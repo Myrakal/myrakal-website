@@ -22,7 +22,7 @@ export function HomeApproach() {
       <div className="mt-10 flex flex-wrap items-stretch gap-10">
         <figure className="m-0 flex min-w-0 flex-[3_1_520px] flex-col rounded border border-line bg-white">
           <figcaption className="flex justify-between gap-3 border-b border-line px-4 py-3 font-plex text-[11px] text-stone">
-            <span>● Knee MRI providers · quality vs price</span>
+            <span><span aria-hidden="true">● </span>Knee MRI providers · quality vs price</span>
             <span className="whitespace-nowrap">Nov 2026</span>
           </figcaption>
           <div
