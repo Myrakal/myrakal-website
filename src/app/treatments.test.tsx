@@ -2,7 +2,6 @@ import { render, screen, within } from '@testing-library/react'
 
 import Cosmetic, { metadata as cosmeticMetadata } from '@/app/cosmetic/page'
 import Dental, { metadata as dentalMetadata } from '@/app/dental/page'
-import Home from '@/app/page'
 import sitemap from '@/app/sitemap'
 import { TREATMENTS } from '@/lib/treatments'
 
@@ -63,12 +62,6 @@ describe('treatment pages', () => {
     const urls = sitemap().map((entry) => entry.url)
     expect(urls).toContain('https://www.myrakal.com/dental')
     expect(urls).toContain('https://www.myrakal.com/cosmetic')
-  })
-
-  it('are linked from the home page service cards', () => {
-    const { container } = render(<Home />)
-    const services = container.querySelector('section[aria-labelledby="services"]') as HTMLElement
-    expect(within(services).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['/dental', '/cosmetic'])
   })
 
   it('asks cosmetic patients about recovery and how surgeons are chosen', () => {

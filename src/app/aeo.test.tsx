@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from '@/lib/contact'
+import { HELLO_EMAIL } from '@/lib/contact'
 import { render } from '@testing-library/react'
 
 import Home from '@/app/page'
@@ -13,12 +13,14 @@ describe('answer engine markup', () => {
     expect(items.find((i) => i['@type'] === 'Organization').slogan).toBe('Healthcare, as it should be.')
   })
 
-  it('names the founders and a support contact without inventing social profiles', async () => {
+  it('names the founder, the hello inbox and Chicago without inventing social profiles', async () => {
     const { ORGANIZATION } = await import('@/lib/structured-data')
-    expect(ORGANIZATION.founder.map((f) => f.name)).toEqual(['Eshaan Sood', 'Anirudh Kuppili'])
-    expect(ORGANIZATION.founder.every((f) => f['@type'] === 'Person' && f.jobTitle)).toBe(true)
-    expect(ORGANIZATION.email).toBe(CONTACT_EMAIL)
-    expect(ORGANIZATION.contactPoint).toMatchObject({ '@type': 'ContactPoint', email: CONTACT_EMAIL })
+    expect(ORGANIZATION.founder).toEqual([{ '@type': 'Person', name: 'Eshaan Sood', jobTitle: 'Founder' }])
+    expect(ORGANIZATION.email).toBe(HELLO_EMAIL)
+    expect(ORGANIZATION.contactPoint).toMatchObject({ '@type': 'ContactPoint', email: HELLO_EMAIL })
+    expect(ORGANIZATION.areaServed).toEqual({ '@type': 'City', name: 'Chicago' })
+    expect(ORGANIZATION.slogan).toBe('Healthcare, as it should be.')
+    expect(ORGANIZATION.address).toMatchObject({ addressLocality: 'Chicago', addressRegion: 'IL' })
     expect(ORGANIZATION).not.toHaveProperty('sameAs')
   })
 
@@ -35,5 +37,27 @@ describe('answer engine markup', () => {
     expect(text).toMatch(/cosmetic/i)
     expect(text).not.toMatch(/autonomous|intelligent data platform/i)
     expect(text).toMatch(/not medical advice/i)
+  })
+
+  it('describes the Chicago healthcare concierge in llms.txt', async () => {
+    const { LLMS_TEXT: text } = await import('@/lib/llms')
+    expect(text).toMatch(/healthcare concierge in Chicago/i)
+    expect(text).toContain('hello@myrakal.com')
+    expect(text).toMatch(/best care at the best price/i)
+    expect(text).toMatch(/licensed physician reviews every plan/i)
+    expect(text).toMatch(/comparing is free/i)
+    expect(text).toMatch(/one case fee/i)
+    expect(text).toMatch(/never takes money from providers/i)
+    expect(text).toMatch(/Index.*coming soon/i)
+    expect(text).toMatch(/employers.*coming soon/i)
+    expect(text).not.toMatch(/\u2014/)
+    expect(text).not.toMatch(/clinics/i)
+  })
+
+  it('lists the business, blog and legal pages in llms.txt', async () => {
+    const { LLMS_TEXT: text } = await import('@/lib/llms')
+    for (const path of ['/business', '/blog', '/blog/why-i-started-myrakal', '/privacy', '/terms']) {
+      expect(text).toContain(`](https://www.myrakal.com${path}): `)
+    }
   })
 })

@@ -9,6 +9,22 @@
     --font-display: 'Bodoni Moda', Didot, Georgia, serif;
     --font-caslon: 'Libre Caslon Text', Caslon, Georgia, serif;
     --font-grotesk: 'Space Grotesk', system-ui, sans-serif;
+    --font-tight: 'Inter Tight', system-ui, sans-serif;
+    --font-plex: 'IBM Plex Mono', ui-monospace, monospace;
+    --color-paper: #f4f3f0;
+    --color-coal: #15120f;
+    --color-claret: #8a1c2b;
+    --color-claret-dark: #6e1522;
+    --color-stone: #6e6862;
+    --color-sand: #8b847d;
+    --color-line: #e6e2dc;
+    --color-term: #1d1b19;
+    --color-term-line: #34302c;
+    --color-term-text: #e6e0d8;
+    --color-term-dim: #8f877e;
+    --color-term-green: #a8d5b2;
+    --color-term-amber: #e3c08a;
+    --color-term-rose: #e39aa3;
     --text-xs: 0.8125rem;
     --text-lg: 1.1875rem;
     --font-sans:
@@ -149,4 +165,24 @@
       scroll-behavior: smooth;
     }
   }
+}
+@keyframes myr-pulse { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
+@keyframes myr-fill { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+@keyframes myr-flow { 0% { transform: translateY(0); opacity: 0 } 15%, 85% { opacity: 1 } 100% { transform: translateY(132px); opacity: 0 } }
+@keyframes myr-in { from { opacity: 0; transform: translateX(-10px) } to { opacity: 1; transform: none } }
+@keyframes myr-node { from { background: var(--color-paper); border-color: #dedad4; color: var(--color-sand) } to { background: var(--color-claret); border-color: var(--color-claret); color: #fff } }
+
+.myr .myr-pulse { animation: myr-pulse 2.6s ease-in-out infinite }
+.myr .myr-fill { transform-origin: top; animation: myr-fill linear both; animation-timeline: view(); animation-range: entry 10% cover 55% }
+.myr .myr-flow { animation: myr-flow 2.6s ease-in infinite }
+.myr .myr-bridge { animation: myr-in linear both; animation-timeline: view(); animation-range: entry 30% cover 45% }
+.myr .myr-node { animation: myr-node linear both; animation-timeline: view(); animation-range: entry 60% cover 50% }
+
+@media (prefers-reduced-motion: reduce) {
+  .myr, .myr * { animation: none !important; transition: none !important }
+}
+
+@layer base {
+  .myr { color-scheme: light }
+  .myr :is(h1, h2, h3, h4) { font-family: var(--font-tight) }
 }

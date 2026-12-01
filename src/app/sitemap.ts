@@ -12,5 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.values(GUIDES).map(({ slug, updated }) => ({ url: `${SITE}/guides/${slug}`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: `${SITE}/how-we-verify`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE}/tools/dental-insurance-calculator`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE}/business`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE}/blog`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE}/blog/why-i-started-myrakal`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.6 },
+    ...['privacy', 'terms', 'messaging', 'accessibility'].map((path) => ({ url: `${SITE}/${path}`, changeFrequency: 'yearly' as const, priority: 0.3 })),
   ]
 }
