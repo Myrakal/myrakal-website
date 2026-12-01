@@ -13,10 +13,12 @@
 .dot { animation: blink 1s infinite }
 .dot:nth-child(2) { animation-delay: .2s }
 .dot:nth-child(3) { animation-delay: .4s }
+
+.thread { contain: layout paint }
 .im { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif }
 
 @media (prefers-reduced-motion: reduce) {
-  .typing { display: none }
+  .typing, .m4, .m5 { display: none }
 }
 
 @keyframes blink { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }

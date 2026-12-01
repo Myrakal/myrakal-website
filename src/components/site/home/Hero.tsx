@@ -47,7 +47,7 @@ function Phone() {
           <img src={monogram.src} alt="" className="box-border size-12 rounded-full border border-[#e5e5ea] bg-paper p-[9px]" />
           <div className="text-xs text-black">Myra <span className="text-[#8e8e93]">›</span></div>
         </div>
-        <div className="relative flex min-h-0 flex-1 flex-col justify-end overflow-hidden px-3 py-3.5">
+        <div className={`relative flex min-h-0 flex-1 flex-col justify-end overflow-hidden px-3 py-3.5 ${s.thread}`}>
           <div className="flex-none text-center text-[11px] text-[#8e8e93]">iMessage<br />Today 8:12 AM</div>
           <Mine step={1}>My doctor ordered a knee MRI. The hospital quoted $2,400. Can you do better?</Mine>
           <Typing step={1} />
