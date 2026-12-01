@@ -1,17 +1,25 @@
 .zone {
-  animation: zone 9s infinite both;
+  animation: zone linear both;
+  animation-timeline: view();
+  animation-range: entry 20% cover 40%;
 }
 
-.pick {
+.pick::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(138 28 43 / .45);
+  opacity: 0;
   animation: ring 1.8s infinite;
 }
 
 @keyframes zone {
-  0%, 25% { opacity: 0 }
-  35%, 100% { opacity: 1 }
+  from { opacity: 0 }
+  to { opacity: 1 }
 }
 
 @keyframes ring {
-  0% { box-shadow: 0 0 0 0 rgba(138, 28, 43, .45) }
-  70%, 100% { box-shadow: 0 0 0 12px rgba(138, 28, 43, 0) }
+  0% { opacity: 1; transform: scale(1) }
+  70%, 100% { opacity: 0; transform: scale(2.7) }
 }

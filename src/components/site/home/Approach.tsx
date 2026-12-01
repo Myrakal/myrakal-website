@@ -1,6 +1,6 @@
 import styles from './Approach.module.css'
 
-const PROVIDERS = [[12, 62], [18, 30], [26, 48], [31, 18], [38, 70], [45, 40], [52, 58], [58, 25], [63, 76], [70, 52], [76, 35], [82, 68], [88, 46], [93, 80], [22, 82], [30, 90], [36, 76], [8, 20]]
+const PROVIDERS = [[12, 48], [18, 30], [26, 48], [31, 18], [46, 70], [52, 58], [63, 76], [70, 52], [76, 35], [82, 68], [93, 80], [22, 82], [30, 90], [36, 76]]
 const PICKS = new Set(['22,82', '30,90', '36,76'])
 
 const CHECKS = [
@@ -27,11 +27,11 @@ export function HomeApproach() {
           </figcaption>
           <div
             role="img"
-            aria-label="18 knee MRI providers by quality and price. 3 are high quality and low price."
+            aria-label="14 knee MRI providers by quality and price. 3 are high quality and low price."
             className="relative mt-6 mr-6 mb-2 ml-12 h-[340px] border-b border-l border-[#cfc9c1]"
           >
             <div className={`${styles.zone} absolute top-0 left-0 h-[45%] w-[42%] border-[1.5px] border-dashed border-claret bg-claret/5`}>
-              <div className="absolute top-2 left-2.5 font-plex text-[11px] text-claret">BEST CARE · BEST PRICE</div>
+              <div className="absolute right-2.5 bottom-2 left-2.5 font-plex text-[10px] leading-tight text-claret sm:top-2 sm:bottom-auto sm:text-[11px]">BEST CARE · BEST PRICE</div>
             </div>
             {PROVIDERS.map(([x, y]) => {
               const pick = PICKS.has(`${x},${y}`)
@@ -45,8 +45,8 @@ export function HomeApproach() {
                 />
               )
             })}
-            <div className="absolute top-2.5 right-3 font-plex text-[11px] text-sand">Expensive, not better</div>
-            <div className="absolute bottom-2.5 left-3 font-plex text-[11px] text-sand">Cheap, with tradeoffs</div>
+            <div className="absolute right-3 bottom-2.5 max-w-[45%] text-right font-plex text-[10px] leading-tight text-stone sm:max-w-none sm:text-[11px]">Expensive, not better</div>
+            <div className="absolute bottom-2.5 left-3 max-w-[45%] font-plex text-[10px] leading-tight text-stone sm:max-w-none sm:text-[11px]">Cheap, with tradeoffs</div>
             <div className="absolute top-1/2 -left-10 -rotate-90 font-plex text-[11px] whitespace-nowrap text-stone">QUALITY ↑</div>
           </div>
           <div aria-hidden="true" className="flex justify-between pr-6 pb-4 pl-12 font-plex text-[11px] text-stone">
