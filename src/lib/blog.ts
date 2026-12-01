@@ -6,6 +6,8 @@ export type Post = {
   date: string
   readTime: string
   author: string
+  metaTitle: string
+  metaDescription: string
 }
 
 export const POSTS: Post[] = [
@@ -17,6 +19,8 @@ export const POSTS: Post[] = [
     date: '2026-12-01',
     readTime: '3 min',
     author: 'Eshaan, founder',
+    metaTitle: 'Why I started Myrakal: making healthcare as simple as it should be',
+    metaDescription: "A friend's seizure, a price nobody could tell him, and why Myrakal is making healthcare in Chicago as easy as buying candy.",
   },
 ]
 
