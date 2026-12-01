@@ -4,10 +4,10 @@ import { MAILTO } from '@/lib/contact'
 function ClaimCard() {
   return (
     <figure aria-labelledby="claim-title" className="m-0 min-w-0 flex-[1_1_420px] overflow-hidden rounded-[14px] bg-white text-coal shadow-[0_40px_80px_rgba(0,0,0,.35)]">
-      <div className="flex items-center justify-between border-b border-[#efece7] px-[18px] py-3.5">
-        <figcaption id="claim-title" className="text-sm font-semibold">One claim, two ways</figcaption>
+      <figcaption className="flex items-center justify-between border-b border-[#efece7] px-[18px] py-3.5">
+        <span id="claim-title" className="text-sm font-semibold">One claim, two ways</span>
         <span className="rounded-full bg-[#f3e6e8] px-2 py-[3px] font-plex text-[10px] text-claret">EXAMPLE</span>
-      </div>
+      </figcaption>
       <div className="p-[18px]">
         <p className="m-0 font-plex text-[11px] text-stone">KNEE MRI · EMPLOYEE IN LAKEVIEW · IN NETWORK</p>
         <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-[#efece7] px-3.5 py-3">
@@ -15,7 +15,7 @@ function ClaimCard() {
             <div className="text-[15px] font-semibold">Hospital outpatient</div>
             <div className="text-xs text-stone">Where the referral pointed</div>
           </div>
-          <span className={`${styles.strike} font-plex text-base`}>$2,400</span>
+          <s className={`${styles.strike} font-plex text-base no-underline`}>$2,400</s>
         </div>
         <div className={`${styles.pop} mt-2 flex items-center justify-between gap-3 rounded-lg border-[1.5px] border-claret px-3.5 py-3`}>
           <div>
@@ -26,8 +26,8 @@ function ClaimCard() {
         </div>
         <dl className={`${styles.pop2} m-0 mt-3.5 grid grid-cols-2 gap-2 font-plex text-xs`}>
           <div className="rounded-lg bg-[#fbf7f7] p-3">
-            <dt className="text-stone">YOUR PLAN PAYS</dt>
-            <dd className="m-0 mt-1 text-[22px] text-claret">−$1,950</dd>
+            <dt className="text-stone">YOUR PLAN SAVES</dt>
+            <dd className="m-0 mt-1 text-[22px] text-claret">$1,950</dd>
           </div>
           <div className="rounded-lg bg-[#fbf7f7] p-3">
             <dt className="text-stone">EMPLOYEE PAYS</dt>

@@ -38,10 +38,10 @@ describe('employer page', () => {
     expect(screen.getByRole('link', { name: 'How it fits your plan' })).toHaveAttribute('href', '#flow')
     const card = screen.getByRole('figure', { name: 'One claim, two ways' })
     expect(within(card).getByText('EXAMPLE')).toBeInTheDocument()
-    expect(within(card).getByText('$2,400')).toBeInTheDocument()
+    expect(within(card).getByText('$2,400').tagName).toBe('S')
     expect(within(card).getByText('Marlowe Imaging')).toBeInTheDocument()
     expect(within(card).getByText('$450')).toBeInTheDocument()
-    expect(within(card).getByText('−$1,950')).toBeInTheDocument()
+    expect(within(card).getByText('$1,950')).toBeInTheDocument()
     expect(screen.queryByText(/Halden Logistics/)).not.toBeInTheDocument()
   })
 
