@@ -34,7 +34,7 @@ export function Dashboard() {
           {BARS.map(([month, h], i) => (
             <div key={month} className="flex flex-1 flex-col items-center justify-end gap-1.5">
               <div className={`w-full rounded-t ${styles.bar} ${i === BARS.length - 1 ? 'bg-claret' : 'bg-[#e3ded7]'}`} style={{ '--h': `${h}px`, animationDelay: `${i * 0.15}s` } as React.CSSProperties} />
-              <span className="font-plex text-[10px] text-sand">{month}</span>
+              <span className="font-plex text-[10px] text-stone">{month}</span>
             </div>
           ))}
         </div>

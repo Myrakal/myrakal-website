@@ -1,3 +1,5 @@
+import { readFileSync } from 'fs'
+import { join } from 'path'
 import { render, screen, within } from '@testing-library/react'
 import Business, { metadata } from '@/app/business/page'
 import { MAILTO } from '@/lib/contact'
@@ -30,5 +32,25 @@ describe('employer page', () => {
     expect(screen.getByText('Halden Logistics · 140 people')).toBeInTheDocument()
     expect(screen.getByText('$68,400')).toBeInTheDocument()
     expect(screen.getByText('Knee MRI moved from hospital to imaging center')).toBeInTheDocument()
+  })
+
+  it('gives month labels readable contrast', () => {
+    render(<Business />)
+    for (const month of ['jun', 'nov']) {
+      const label = screen.getAllByText(month)[0]
+      expect(label).toHaveClass('text-stone')
+      expect(label).not.toHaveClass('text-sand')
+    }
+  })
+
+  it('grows bars with a transform a few times, then rests', () => {
+    const css = readFileSync(join(process.cwd(), 'src/components/site/business/business.module.css'), 'utf8')
+    const growh = css.match(/@keyframes growh[^\n]*/)?.[0] ?? ''
+    expect(growh).toContain('scaleY(0)')
+    expect(growh).not.toMatch(/height/)
+    const bar = css.match(/\.bar \{[^}]*\}/)?.[0] ?? ''
+    expect(bar).toContain('transform-origin: bottom')
+    expect(bar).toMatch(/growh 9s ease-out 3 both/)
+    expect(bar).not.toContain('infinite')
   })
 })

@@ -1,10 +1,10 @@
-@keyframes growh { 0%, 8% { height: 0 } 30%, 100% { height: var(--h) } }
+@keyframes growh { 0%, 8% { transform: scaleY(0) } 30%, 100% { transform: scaleY(1) } }
 @keyframes f1 { 0%, 8% { opacity: 0; transform: translateY(6px) } 12%, 92% { opacity: 1; transform: none } 100% { opacity: 0 } }
 @keyframes f2 { 0%, 26% { opacity: 0; transform: translateY(6px) } 30%, 92% { opacity: 1; transform: none } 100% { opacity: 0 } }
 @keyframes f3 { 0%, 44% { opacity: 0; transform: translateY(6px) } 48%, 92% { opacity: 1; transform: none } 100% { opacity: 0 } }
 @keyframes f4 { 0%, 62% { opacity: 0; transform: translateY(6px) } 66%, 92% { opacity: 1; transform: none } 100% { opacity: 0 } }
 
-.bar { height: var(--h); animation: growh 9s ease-out infinite both }
+.bar { height: var(--h); transform-origin: bottom; animation: growh 9s ease-out 3 both }
 .feed { animation: 12s infinite both }
 .feed:nth-child(2) { animation-name: f1 }
 .feed:nth-child(3) { animation-name: f2 }
