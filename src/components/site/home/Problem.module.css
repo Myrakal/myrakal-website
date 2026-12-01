@@ -1,9 +1,11 @@
 .dot {
   transform: translate(-50%, -50%);
-  animation: dotin 10s infinite both;
+  animation: dotin linear both;
+  animation-timeline: view();
+  animation-range: entry var(--start) cover 45%;
 }
 
 @keyframes dotin {
-  0%, 10% { opacity: 0; transform: translate(-50%, -50%) scale(.3) }
-  20%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1) }
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.3) }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1) }
 }
