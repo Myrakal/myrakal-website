@@ -14,7 +14,7 @@ import { DESCRIPTION, pageMetadata } from '@/lib/site'
 import { ORGANIZATION, WEBSITE } from '@/lib/structured-data'
 
 export const metadata: Metadata = {
-  title: 'Myrakal | Uncovered care, planned and booked for you',
+  title: 'Myrakal | Best care at the best price in Chicago',
   description: DESCRIPTION,
   ...pageMetadata('/'),
 }

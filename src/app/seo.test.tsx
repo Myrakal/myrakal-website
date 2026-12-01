@@ -9,14 +9,21 @@ const SITE = 'https://www.myrakal.com'
 describe('search and sharing', () => {
   it('resolves every URL against the live site', () => {
     expect(String(layout.metadataBase)).toBe(`${SITE}/`)
-    expect(layout.description).toMatch(/insurance won't cover/i)
-    expect(layout.description).toMatch(/never take money from clinics/i)
-    expect(layout.description).not.toMatch(/one all-in price/)
+    expect(layout.description).toBe('Myrakal is a Chicago healthcare concierge. Ask Myra and we find the best care at the best price, book it and handle the bills. Comparing is free.')
+    expect(layout.description).not.toMatch(/\u2014/)
     expect(layout.openGraph).toMatchObject({ siteName: 'Myrakal', type: 'website', locale: 'en_US' })
   })
 
-  it('lists the home page, treatment pages, guides and the calculator in the sitemap', () => {
-    expect(sitemap().map((entry) => entry.url)).toEqual([SITE, `${SITE}/dental`, `${SITE}/cosmetic`, `${SITE}/guides`, `${SITE}/guides/verify-a-dentist-or-surgeon`, `${SITE}/guides/is-dental-work-abroad-safe`, `${SITE}/guides/when-not-to-get-dental-work-abroad`, `${SITE}/guides/dental-tourism-facilitators-compared`, `${SITE}/how-we-verify`, `${SITE}/tools/dental-insurance-calculator`])
+  it('lists the home page, treatment pages, guides, the calculator, business, blog and legal pages in the sitemap', () => {
+    expect(sitemap().map((entry) => entry.url)).toEqual([SITE, `${SITE}/dental`, `${SITE}/cosmetic`, `${SITE}/guides`, `${SITE}/guides/verify-a-dentist-or-surgeon`, `${SITE}/guides/is-dental-work-abroad-safe`, `${SITE}/guides/when-not-to-get-dental-work-abroad`, `${SITE}/guides/dental-tourism-facilitators-compared`, `${SITE}/how-we-verify`, `${SITE}/tools/dental-insurance-calculator`, `${SITE}/business`, `${SITE}/blog`, `${SITE}/blog/why-i-started-myrakal`, `${SITE}/privacy`, `${SITE}/terms`, `${SITE}/messaging`, `${SITE}/accessibility`])
+  })
+
+  it('weights the new pages and dates the founder post', () => {
+    const entry = (path: string) => sitemap().find((e) => e.url === `${SITE}${path}`)
+    expect(entry('/business')?.priority).toBe(0.7)
+    expect(entry('/blog')?.priority).toBe(0.7)
+    expect(entry('/blog/why-i-started-myrakal')).toMatchObject({ priority: 0.6, lastModified: '2026-12-01' })
+    for (const path of ['/privacy', '/terms', '/messaging', '/accessibility']) expect(entry(path)?.priority).toBe(0.3)
   })
 
   it('allows discovery and user fetchers without opting into model training', () => {
@@ -48,7 +55,7 @@ describe('search and sharing', () => {
   it('gives the home page a canonical URL, title and description', async () => {
     const { metadata } = await import('./page')
     expect(metadata.alternates?.canonical).toBe('/')
-    expect(metadata.title).toBe('Myrakal | Uncovered care, planned and booked for you')
+    expect(metadata.title).toBe('Myrakal | Best care at the best price in Chicago')
     expect(metadata.description?.length).toBeGreaterThan(40)
     expect(metadata.description?.length).toBeLessThanOrEqual(160)
   })
