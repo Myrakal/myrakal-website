@@ -6,7 +6,7 @@ export function Chapter({ n, id, label, bridge, soon, children }: Props) {
       <div aria-hidden="true" className="flex h-[140px] gap-5">
         <div className="relative ml-[13px] w-0.5 flex-none bg-line">
           <div className="myr-fill absolute inset-0 bg-claret" />
-          <div className="myr-flow absolute -left-[3px] size-2 rounded-full bg-claret" />
+          <div className="myr-flow absolute top-0 -left-[3px] size-2 rounded-full bg-claret" />
         </div>
         <p className="myr-bridge self-center font-plex text-xs text-stone">{bridge} ↓</p>
       </div>
