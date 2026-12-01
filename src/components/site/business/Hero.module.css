@@ -1,0 +1,7 @@
+@keyframes strike { 0%, 25% { background-size: 0 2px } 35%, 100% { background-size: 100% 2px } }
+@keyframes pop { 0%, 40% { opacity: 0; transform: translateY(6px) } 48%, 100% { opacity: 1; transform: none } }
+@keyframes pop2 { 0%, 60% { opacity: 0; transform: translateY(6px) } 68%, 100% { opacity: 1; transform: none } }
+
+.strike { background-image: linear-gradient(#e39aa3, #e39aa3); background-repeat: no-repeat; background-position: 0 55%; background-size: 100% 2px; animation: strike 8s 3 both }
+.pop { animation: pop 8s 3 both }
+.pop2 { animation: pop2 8s 3 both }

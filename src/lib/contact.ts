@@ -16,5 +16,5 @@ export const MAILTO = {
   book: mailto('Book through Myra', 'Hi Myra,\n\nI would like to book:\nDays and times that work for me:\nMy insurance, if any:'),
   indexAccess: mailto('Myrakal Index access', 'Hi Myra,\n\nI would like member access to the Myrakal Index.\nWhat I am shopping for:'),
   indexEarly: mailto('Myrakal Index early access', 'Hi Myrakal,\n\nPlease add me to the Myrakal Index early access list.\nWhat I would look up first:'),
-  employers: mailto('Myrakal for employers', 'Hi Myrakal,\n\nCompany:\nNumber of employees:\nHow we provide health benefits today:\nBest time to talk:'),
+  employers: mailto('Myrakal for employers', 'Hi Myrakal,\n\nCompany:\nNumber of employees:\nSelf-funded, level-funded or fully insured:\nCurrent plan administrator, if self-funded:\nBest time to talk:'),
 }
