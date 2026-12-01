@@ -80,7 +80,7 @@ describe('LegalPage', () => {
   })
 })
 
-describe.each([Privacy, Terms, Accessibility])('contact link', (Page) => {
+describe.each([Privacy, Terms, Messaging, Accessibility])('contact link', (Page) => {
   it('links the contact email', () => {
     render(<Page />)
     expect(within(screen.getByRole('article')).getAllByRole('link', { name: 'hello@myrakal.com' })[0]).toHaveAttribute('href', 'mailto:hello@myrakal.com')
