@@ -1,0 +1,17 @@
+.zone {
+  animation: zone 9s infinite both;
+}
+
+.pick {
+  animation: ring 1.8s infinite;
+}
+
+@keyframes zone {
+  0%, 25% { opacity: 0 }
+  35%, 100% { opacity: 1 }
+}
+
+@keyframes ring {
+  0% { box-shadow: 0 0 0 0 rgba(138, 28, 43, .45) }
+  70%, 100% { box-shadow: 0 0 0 12px rgba(138, 28, 43, 0) }
+}
