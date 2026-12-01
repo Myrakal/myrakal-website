@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { Faq } from '@/components/site/business/Faq'
 import { BusinessHero } from '@/components/site/business/Hero'
 import { Explained, PlanFlow, Share } from '@/components/site/business/Plan'
 import { Closing, ForYou } from '@/components/site/business/Sections'
@@ -20,6 +21,7 @@ export default function Business() {
       <PlanFlow />
       <ForYou />
       <Share />
+      <Faq />
       <Closing />
     </SitePage>
   )
