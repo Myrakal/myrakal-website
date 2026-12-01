@@ -25,13 +25,13 @@ function Heading({ kicker, title, muted }: { kicker: string; title: string; mute
 
 export function Ribbon() {
   const items = (hidden?: boolean) => (
-    <ul aria-hidden={hidden} className="flex gap-10">
-      {RIBBON.map((item) => <li key={item} className="text-[22px] whitespace-nowrap text-sand">{item}<span aria-hidden="true" className="ml-10 text-claret">✦</span></li>)}
+    <ul aria-hidden={hidden} className="flex gap-10 pr-10">
+      {RIBBON.map((item) => <li key={item} className="text-[22px] whitespace-nowrap text-stone">{item}<span aria-hidden="true" className="ml-10 text-claret">✦</span></li>)}
     </ul>
   )
   return (
     <div className="overflow-hidden border-b border-[#dedad4] bg-white">
-      <div className={`flex w-max gap-10 py-[22px] ${styles.marq}`}>{items()}{items(true)}</div>
+      <div className={`flex w-max py-[22px] ${styles.marq}`}>{items()}{items(true)}</div>
     </div>
   )
 }
@@ -40,9 +40,9 @@ export function ForTeam() {
   return (
     <section id="coming" className="mx-auto max-w-[1080px] scroll-mt-24 px-6 pt-16 pb-10 md:pt-[88px]">
       <Heading kicker="FOR YOUR TEAM" title="A healthcare concierge for every employee." muted="The perk people actually use." />
-      <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] border border-r-0 border-[#dedad4] bg-white">
+      <div className="mt-10 grid grid-cols-1 divide-y divide-[#dedad4] border border-[#dedad4] bg-white md:grid-cols-3 md:divide-x md:divide-y-0">
         {TEAM.map(([title, body], i) => (
-          <div key={title} className="border-r border-b border-[#dedad4] px-6 py-7 last:border-b-0 md:border-b-0">
+          <div key={title} className="px-6 py-7">
             <p className="font-plex text-xs text-claret">0{i + 1}</p>
             <h3 className="mt-2.5 text-xl font-semibold tracking-[-0.01em]">{title}</h3>
             <p className="mt-2 text-[15px] leading-[1.55] text-stone">{body}</p>

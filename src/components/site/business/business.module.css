@@ -12,3 +12,4 @@
 .feed:nth-child(5) { animation-name: f4 }
 @keyframes marq { to { transform: translateX(-50%) } }
 .marq { animation: marq 45s linear infinite }
+.marq:hover, .marq:focus-within { animation-play-state: paused }
