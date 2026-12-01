@@ -1,0 +1,11 @@
+.dot {
+  transform: translate(-50%, -50%);
+  animation: dotin linear both;
+  animation-timeline: view();
+  animation-range: entry var(--start) cover 45%;
+}
+
+@keyframes dotin {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.3) }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1) }
+}
