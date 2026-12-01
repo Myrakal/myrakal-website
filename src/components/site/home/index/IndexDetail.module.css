@@ -1,0 +1,7 @@
+@keyframes m2{0%,15%{max-height:0;margin-top:0;opacity:0;transform:translateY(10px) scale(.96)}17%,92%{max-height:260px;margin-top:6px;opacity:1;transform:none}97%{max-height:260px;margin-top:6px;opacity:0}100%{max-height:0;margin-top:0;opacity:0}}
+@keyframes m3{0%,29%{max-height:0;margin-top:0;opacity:0;transform:translateY(10px) scale(.96)}31%,92%{max-height:260px;margin-top:6px;opacity:1;transform:none}97%{max-height:260px;margin-top:6px;opacity:0}100%{max-height:0;margin-top:0;opacity:0}}
+@keyframes m4{0%,41%{max-height:0;margin-top:0;opacity:0;transform:translateY(10px) scale(.96)}43%,92%{max-height:260px;margin-top:6px;opacity:1;transform:none}97%{max-height:260px;margin-top:6px;opacity:0}100%{max-height:0;margin-top:0;opacity:0}}
+@keyframes m5{0%,50%{max-height:0;margin-top:0;opacity:0;transform:translateY(10px) scale(.96)}52%,92%{max-height:260px;margin-top:6px;opacity:1;transform:none}97%{max-height:260px;margin-top:6px;opacity:0}100%{max-height:0;margin-top:0;opacity:0}}
+@keyframes m6{0%,62%{max-height:0;margin-top:0;opacity:0;transform:translateY(10px) scale(.96)}64%,92%{max-height:260px;margin-top:6px;opacity:1;transform:none}97%{max-height:260px;margin-top:6px;opacity:0}100%{max-height:0;margin-top:0;opacity:0}}
+.msg { overflow: hidden; flex: none; margin-top: 6px; animation: 14s infinite both }
+.m2 { animation-name: m2 } .m3 { animation-name: m3 } .m4 { animation-name: m4 } .m5 { animation-name: m5 } .m6 { animation-name: m6 }

@@ -37,3 +37,10 @@ export const series = ([, , end, , , , , , t]: Row, k: number) =>
   Array.from({ length: 12 }, (_, i) => end / (1 + tnum(t)) + (end - end / (1 + tnum(t))) * (i / 11) + Math.sin(i * 1.7 + k) * end * 0.035)
 export const poly = (arr: number[], w: number, h: number, lo: number, hi: number) =>
   arr.map((v, i) => ((i / (arr.length - 1)) * w).toFixed(1) + ',' + (h - 4 - ((v - lo) / (hi - lo || 1)) * (h - 8)).toFixed(1)).join(' ')
+export const F: Record<Category, [string, string, string][]> = {
+  Imaging: [['09:14', 'QUOTE', 'marlowe imaging confirmed $450 all-in'], ['09:02', 'BILL', 'lakeshore added a $410 read fee on case #1031'], ['08:47', 'PRICE', 'ashby mri dropped $40 this month'], ['08:30', 'WAIT', 'northgate opened 6 slots for thursday'], ['08:12', 'DENIAL', 'bcbs ppo asked for prior auth on 2 knee mris']],
+  Labs: [['09:20', 'QUOTE', 'wellfield labs held $45 for panels'], ['09:05', 'BILL', 'ridgeview charged an undisclosed $35 draw fee'], ['08:51', 'PRICE', 'corridor diagnostics cut lipid panel 3%'], ['08:33', 'WAIT', 'wellfield walk-ins under 15 minutes'], ['08:10', 'PLAN', 'cash beat copay on 9 of 10 panels']],
+  Dental: [['09:18', 'QUOTE', 'arden dental: implant + crown $3,600'], ['09:01', 'BILL', 'halverson added a $650 bone graft after'], ['08:44', 'NEGO', 'pierce accepted our $3,900 counteroffer'], ['08:29', 'WAIT', 'grandview booking 5 weeks out'], ['08:07', 'PRICE', 'arden down 6% since june']],
+  Procedures: [['09:16', 'QUOTE', 'kessler gi: $1,250 incl. anesthesia'], ['09:03', 'BILL', 'elmridge facility fee doubled case #0998'], ['08:49', 'PLAN', 'cash beat insurance at lakeshore by $1,900'], ['08:31', 'NEGO', 'westbrook matched a $1,400 quote'], ['08:15', 'WAIT', 'northgate has 3 openings next week']],
+}
+export const tagc: Record<string, string> = { QUOTE: '#A8D5B2', BILL: '#E39AA3', PRICE: '#E3C08A', WAIT: '#8FB7D9', DENIAL: '#E39AA3', PLAN: '#A8D5B2', NEGO: '#E3C08A' }

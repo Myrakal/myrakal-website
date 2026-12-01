@@ -1,7 +1,9 @@
 'use client'
 
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
+import { MAILTO } from '@/lib/contact'
 import { CATS, CMD, P, den, dollars, money, poly, series, tnum, type Category } from './data'
+import { IndexDetail } from './IndexDetail'
 import s from './IndexTerminal.module.css'
 
 const LOCK = <><span aria-hidden="true">▒▒▒▒</span><span className="sr-only">members only</span></>
@@ -12,8 +14,21 @@ export function IndexTerminal() {
   const [cat, setCat] = useState<Category>('Imaging')
   const [sel, setSel] = useState(0)
   const [member, setMember] = useState(true)
-  const [auto, setAuto] = useState(true)
-  const take = (fn: () => void) => () => { setAuto(false); fn() }
+  const [wanted, setWanted] = useState(true)
+  const reduced = useSyncExternalStore(() => () => {}, () => window.matchMedia('(prefers-reduced-motion: reduce)').matches, () => false)
+  const auto = wanted && !reduced
+  const take = (fn: () => void) => () => { setWanted(false); fn() }
+  const selRef = useRef(sel)
+  useEffect(() => { selRef.current = sel }, [sel])
+  useEffect(() => {
+    if (!auto) return
+    const id = setInterval(() => {
+      if (selRef.current < 2) return setSel(selRef.current + 1)
+      setSel(0)
+      setCat((c) => CATS[(CATS.indexOf(c) + 1) % CATS.length])
+    }, 2800)
+    return () => clearInterval(id)
+  }, [auto])
   const [proc, low, med, high, , rows] = P[cat]
   const cmd = `index ${CMD[cat]} --plan bcbs-ppo --near 60657`
   const pos = Math.round(((dollars(med) - dollars(low)) / (dollars(high) - dollars(low))) * 24)
@@ -83,6 +98,12 @@ export function IndexTerminal() {
           </tbody>
         </table>
       </div>
+      {member ? <IndexDetail cat={cat} sel={sel} /> : (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-term-line bg-[#191715] p-[18px]">
+          <p className="text-xs text-term-dim">&gt; members see plan prices, bill accuracy, real waits, hidden fees, price history and the live feed.</p>
+          <a href={MAILTO.indexAccess} className="rounded-md bg-term-text px-3.5 py-2.5 text-[13px] font-semibold text-term">unlock with myra →</a>
+        </div>
+      )}
     </div>
   )
 }
