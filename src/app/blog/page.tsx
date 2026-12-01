@@ -32,16 +32,16 @@ export default function Blog() {
         </a>
       </header>
       <section aria-label="Posts" className="mx-auto max-w-[1080px] px-6 pb-[88px]">
-        <a href={`/blog/${post.slug}`} className="group flex flex-wrap overflow-hidden rounded-xl border border-line bg-white text-inherit">
+        <a href={`/blog/${post.slug}`} className="group flex flex-wrap overflow-hidden rounded-xl border border-line bg-white text-inherit focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-claret">
           <div className="flex min-h-[260px] flex-[1_1_380px] flex-col justify-between bg-coal p-7 text-paper md:p-9">
             <img src={monogram.src} alt="" className="size-10 invert" />
             <div className="mt-8 text-2xl leading-[1.25] tracking-[-0.02em] md:text-[28px]">“Everything sits inside an opaque bubble. Myrakal exists to pop it.”</div>
           </div>
           <div className="flex flex-[1_1_420px] flex-col justify-center p-7 md:p-8">
             <span className="font-plex text-[11px] tracking-[.04em] text-claret uppercase">{post.category}</span>
-            <h2 className="mt-3 text-[26px] leading-[1.15] font-medium tracking-[-0.02em] group-hover:text-claret md:text-[30px]">{post.title}</h2>
+            <h2 className="mt-3 text-[26px] leading-[1.15] font-medium tracking-[-0.02em] group-hover:text-claret group-focus-visible:text-claret md:text-[30px]">{post.title}</h2>
             <p className="mt-3 text-base leading-[1.55] text-stone">{post.description}</p>
-            <div className="mt-4 font-plex text-xs text-sand">{formatDate(post.date)} · {post.readTime} read · By {post.author}</div>
+            <div className="mt-4 font-plex text-xs text-stone">{formatDate(post.date)} · {post.readTime} read · By {post.author}</div>
           </div>
         </a>
       </section>
