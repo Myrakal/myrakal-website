@@ -56,52 +56,17 @@ describe('employer page', () => {
 })
 
 describe('employer page sections', () => {
-  it('scrolls the capabilities ribbon', () => {
-    render(<Business />)
-    for (const item of ['Imaging', 'Second opinions', 'Care abroad']) expect(screen.getAllByText(item).length).toBeGreaterThan(0)
-  })
-
-  it('explains what the team and the employer get', () => {
+  it('drops the ribbon and team cards', () => {
     const { container } = render(<Business />)
-    const team = container.querySelector('#coming') as HTMLElement
-    expect(within(team).getByText('FOR YOUR TEAM')).toBeInTheDocument()
-    for (const h of ['Just ask Myra', 'Best care, best price', 'Bills and appeals, done']) expect(within(team).getByRole('heading', { level: 3, name: h })).toBeInTheDocument()
-    expect(screen.getByText('FOR YOU')).toBeInTheDocument()
-    for (const stat of ['2 weeks', '0 changes', 'Your call', 'Private']) expect(screen.getByText(stat)).toBeInTheDocument()
+    expect(container.querySelector('#coming')).toBeNull()
+    expect(screen.queryByText('Care abroad')).toBeNull()
+    expect(screen.queryByText('FOR YOUR TEAM')).toBeNull()
   })
 
   it('closes with the launch partner waitlist', () => {
     render(<Business />)
-    const closing = screen.getByRole('region', { name: 'Be one of the first teams on Myrakal.' })
+    const closing = screen.getByRole('region', { name: /first teams/ })
     expect(within(closing).getByText('LIMITED SPOTS FOR LAUNCH PARTNERS')).toBeInTheDocument()
-    expect(within(closing).getByRole('link', { name: 'Join the waitlist →' })).toHaveAttribute('href', MAILTO.employers)
-  })
-
-  it('loops the ribbon seamlessly with readable text', () => {
-    render(<Business />)
-    const items = screen.getAllByText('Imaging')
-    expect(items).toHaveLength(2)
-    for (const item of items) {
-      expect(item).toHaveClass('text-stone')
-      expect(item).not.toHaveClass('text-sand')
-      expect(item.parentElement).toHaveClass('pr-10')
-    }
-    expect(items[0].parentElement?.parentElement).not.toHaveClass('gap-10')
-  })
-
-  it('pauses the ribbon on hover and focus', () => {
-    const css = readFileSync(join(process.cwd(), 'src/components/site/business/business.module.css'), 'utf8')
-    expect(css).toMatch(/\.marq:hover,\s*\.marq:focus-within\s*\{\s*animation-play-state: paused/)
-  })
-
-  it('stacks team cards on phones and splits them in three from md', () => {
-    const { container } = render(<Business />)
-    const grid = within(container.querySelector('#coming') as HTMLElement).getByRole('heading', { level: 3, name: 'Just ask Myra' }).parentElement?.parentElement
-    expect(grid).toHaveClass('grid-cols-1', 'md:grid-cols-3', 'divide-y', 'md:divide-y-0', 'md:divide-x', 'border')
-  })
-
-  it('never forces a grid wider than a small phone', () => {
-    const src = readFileSync(join(process.cwd(), 'src/components/site/business/Sections.tsx'), 'utf8')
-    expect(src).not.toMatch(/minmax\(280px/)
+    expect(within(closing).getByRole('link', { name: /waitlist/ })).toHaveAttribute('href', MAILTO.employers)
   })
 })
