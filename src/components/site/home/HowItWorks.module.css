@@ -1,10 +1,23 @@
-@keyframes tick {
-  0%, 30% { background: #fff; border-color: #cfc9c1 }
-  38%, 100% { background: var(--color-claret); border-color: var(--color-claret) }
-}
-
 .box {
   background: var(--color-claret);
   border-color: var(--color-claret);
-  animation: tick 12s infinite backwards;
+  animation: 12s infinite backwards;
 }
+@keyframes tick0 { 0%, 4% { background: #fff; border-color: #cfc9c1 } 7%, 94% { background: var(--color-claret); border-color: var(--color-claret) } 100% { background: #fff; border-color: #cfc9c1 } }
+.t0 { animation-name: tick0 }
+@keyframes tick1 { 0%, 12% { background: #fff; border-color: #cfc9c1 } 15%, 94% { background: var(--color-claret); border-color: var(--color-claret) } 100% { background: #fff; border-color: #cfc9c1 } }
+.t1 { animation-name: tick1 }
+@keyframes tick2 { 0%, 20% { background: #fff; border-color: #cfc9c1 } 23%, 94% { background: var(--color-claret); border-color: var(--color-claret) } 100% { background: #fff; border-color: #cfc9c1 } }
+.t2 { animation-name: tick2 }
+@keyframes tick3 { 0%, 28% { background: #fff; border-color: #cfc9c1 } 31%, 94% { background: var(--color-claret); border-color: var(--color-claret) } 100% { background: #fff; border-color: #cfc9c1 } }
+.t3 { animation-name: tick3 }
+@keyframes tick4 { 0%, 36% { background: #fff; border-color: #cfc9c1 } 39%, 94% { background: var(--color-claret); border-color: var(--color-claret) } 100% { background: #fff; border-color: #cfc9c1 } }
+.t4 { animation-name: tick4 }
+@keyframes tick5 { 0%, 44% { background: #fff; border-color: #cfc9c1 } 47%, 94% { background: var(--color-claret); border-color: var(--color-claret) } 100% { background: #fff; border-color: #cfc9c1 } }
+.t5 { animation-name: tick5 }
+@keyframes tick6 { 0%, 52% { background: #fff; border-color: #cfc9c1 } 55%, 94% { background: var(--color-claret); border-color: var(--color-claret) } 100% { background: #fff; border-color: #cfc9c1 } }
+.t6 { animation-name: tick6 }
+@keyframes tick7 { 0%, 60% { background: #fff; border-color: #cfc9c1 } 63%, 94% { background: var(--color-claret); border-color: var(--color-claret) } 100% { background: #fff; border-color: #cfc9c1 } }
+.t7 { animation-name: tick7 }
+@keyframes tick8 { 0%, 68% { background: #fff; border-color: #cfc9c1 } 71%, 94% { background: var(--color-claret); border-color: var(--color-claret) } 100% { background: #fff; border-color: #cfc9c1 } }
+.t8 { animation-name: tick8 }

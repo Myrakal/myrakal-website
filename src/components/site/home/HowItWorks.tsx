@@ -23,7 +23,7 @@ export function HomeHowItWorks() {
           <br />
           <span className="text-sand">Everything else is on us.</span>
         </h2>
-        <ol aria-label="Your part" className="m-0 flex list-none flex-col p-0">
+        <ol role="list" aria-label="Your part" className="m-0 flex list-none flex-col p-0">
           {STEPS.map((step, i) => (
             <li key={step} className="flex items-baseline gap-5 border-t border-[#dedad4] py-[18px] last:border-b">
               <span className="font-plex text-[13px] text-claret">0{i + 1}</span>
@@ -37,12 +37,12 @@ export function HomeHowItWorks() {
           <span aria-hidden="true" className="myr-pulse size-2 rounded-full bg-claret" />
           Myra&apos;s work on your knee MRI
         </h3>
-        <ul aria-labelledby="myra-work" className="m-0 list-none p-0">
+        <ul role="list" aria-labelledby="myra-work" className="m-0 list-none p-0">
           {TASKS.map(([text, stage], i) => (
             <li key={text} className="flex items-center gap-3.5 border-b border-[#f0ede8] px-5 py-3">
-              <span aria-hidden="true" className={`${styles.box} size-4 flex-none rounded border`} style={{ animationDelay: `${(i * 0.7).toFixed(1)}s` }} />
+              <span aria-hidden="true" className={`${styles.box} ${styles[`t${i}`]} size-4 flex-none rounded border`} />
               <span className="flex-1 text-sm">{text}</span>
-              <span className="font-plex text-[11px] text-sand">{stage}</span>
+              <span className="font-plex text-[11px] text-stone">{stage}</span>
             </li>
           ))}
         </ul>
