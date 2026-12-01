@@ -63,4 +63,9 @@ describe('self-funded plan sections', () => {
     expect(order.every(i => i >= 0)).toBe(true)
     expect([...order].sort((a, b) => a - b)).toEqual(order)
   })
+
+  it('ships no styles from the removed dashboard and no endless animations', () => {
+    expect(css()).not.toMatch(/\.bar\b|\.feed\b|@keyframes (growh|f\d)/)
+    expect(css()).not.toMatch(/infinite/)
+  })
 })
