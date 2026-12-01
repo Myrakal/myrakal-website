@@ -18,4 +18,15 @@ describe('HomeAfterCase', () => {
       'Denials, fought for you.',
     ])
   })
+
+  it('hides the decorative visuals from assistive tech', () => {
+    const hidden = document.querySelectorAll('li > [aria-hidden="true"]')
+    expect(hidden).toHaveLength(6)
+    expect(screen.getByText('YES').closest('[aria-hidden="true"]')).not.toBeNull()
+  })
+
+  it('keeps badges on one line and small labels readable', () => {
+    for (const b of ['Moved', '−$380', '12 weeks sooner']) expect(screen.getByText(b)).toHaveClass('whitespace-nowrap')
+    for (const d of ['Day 0', 'Day 1', 'Day 2']) expect(screen.getByText(d)).toHaveClass('text-stone')
+  })
 })

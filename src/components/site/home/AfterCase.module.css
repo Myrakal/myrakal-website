@@ -17,10 +17,10 @@
   background-position: 0 55%;
   background-size: 100% 2px;
   opacity: .45;
-  animation: strike 8s infinite;
+  animation: strike 8s 3;
 }
-.pop { animation: pop 8s infinite both }
-.r1 { animation: r1 12s infinite }
-.r2 { animation: r2 12s infinite }
-.r3 { animation: r3 12s infinite }
-.r4 { animation: r4 12s infinite }
+.pop { animation: pop 8s 3 both }
+.r1 { animation: r1 12s 2.92 forwards }
+.r2 { animation: r2 12s 2.92 forwards }
+.r3 { animation: r3 12s 2.92 forwards }
+.r4 { animation: r4 12s 2.92 forwards }

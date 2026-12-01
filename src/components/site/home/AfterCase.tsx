@@ -6,11 +6,11 @@ const box = 'flex items-center justify-between gap-2 rounded-md border px-2.5 py
 const row = `${box} border-[#efece7]`
 const hit = `${box} ${s.pop} border-claret`
 const label = 'font-plex text-[11px] text-stone'
-const bubble = 'max-w-[85%] rounded-xl px-3 py-2 leading-[1.4]'
-const step = 'flex justify-between rounded-md border px-2.5 py-1.5 font-plex text-[12px]'
+const bubble = 'max-w-[88%] rounded-lg px-2.5 py-1.5 text-[12px] leading-[1.35]'
+const step = 'flex justify-between gap-2 rounded-md border px-2 py-1.5 font-plex text-[11px]'
 
 function Badge({ children }: { children: ReactNode }) {
-  return <span className="rounded bg-[#f3e6e8] px-2 py-[3px] font-plex text-[11px] text-claret">{children}</span>
+  return <span className="rounded bg-[#f3e6e8] whitespace-nowrap px-2 py-[3px] font-plex text-[11px] text-claret">{children}</span>
 }
 
 const TILES: { title: string; body: string; cap: [string, string]; visual: ReactNode }[] = [
@@ -77,9 +77,9 @@ const TILES: { title: string; body: string; cap: [string, string]; visual: React
       <>
         <p className={label}>Dermatology · new patient</p>
         <p className={row}><span>First opening</span><span className={`font-plex ${s.st}`}>Mar 3</span></p>
-        <p className={hit}>
-          <span className="font-semibold">Cancellation grabbed</span>
-          <span className="flex items-center gap-2"><span className="font-plex text-claret">Dec 9, 10:30</span><Badge>12 weeks sooner</Badge></span>
+        <p className={`${hit} flex-wrap`}>
+          <span className="font-semibold whitespace-nowrap">Cancellation grabbed</span>
+          <span className="flex items-center gap-2 whitespace-nowrap"><span className="font-plex text-claret">Dec 9, 10:30</span><Badge>12 weeks sooner</Badge></span>
         </p>
       </>
     ),
@@ -90,9 +90,9 @@ const TILES: { title: string; body: string; cap: [string, string]; visual: React
     cap: ['Appeals', 'we do the paperwork'],
     visual: (
       <>
-        <p className={`${step} border-[#efece7] ${s.r1}`}><span>Insurer: claim denied</span><span className="text-sand">Day 0</span></p>
-        <p className={`${step} border-[#efece7] ${s.r2}`}><span>Appeal drafted from your policy</span><span className="text-sand">Day 1</span></p>
-        <p className={`${step} border-[#efece7] ${s.r3}`}><span>Signed by your doctor, sent</span><span className="text-sand">Day 2</span></p>
+        <p className={`${step} border-[#efece7] ${s.r1}`}><span>Insurer: claim denied</span><span className="text-stone">Day 0</span></p>
+        <p className={`${step} border-[#efece7] ${s.r2}`}><span>Appeal drafted from your policy</span><span className="text-stone">Day 1</span></p>
+        <p className={`${step} border-[#efece7] ${s.r3}`}><span>Signed by your doctor, sent</span><span className="text-stone">Day 2</span></p>
         <p className={`${step} ${s.r4} border-claret text-claret`}><span>Approved</span><span>Day 19</span></p>
       </>
     ),
@@ -109,10 +109,10 @@ export function HomeAfterCase() {
       </h2>
       <ul className="m-0 mt-10 grid list-none grid-cols-[repeat(auto-fit,minmax(300px,1fr))] border-t border-l border-[#dedad4] bg-white p-0">
         {TILES.map((t) => (
-          <li key={t.title} className="flex flex-col border-r border-b border-[#dedad4]">
-            <div className="flex h-[200px] flex-col justify-center gap-2 p-6 text-[13px]">{t.visual}</div>
+          <li key={t.title} className="row-span-3 grid grid-rows-subgrid gap-0 border-r border-b border-[#dedad4]">
+            <div aria-hidden="true" className="flex min-h-[220px] flex-col justify-center gap-2 p-5 text-[13px]">{t.visual}</div>
             <p className="m-0 flex justify-between px-4 pb-3 font-plex text-[11px] text-stone"><span>{t.cap[0]}</span><span>{t.cap[1]}</span></p>
-            <div className="flex-1 border-t border-[#dedad4] px-6 pt-5 pb-6">
+            <div className="border-t border-[#dedad4] px-6 pt-5 pb-6">
               <h3 className="m-0 text-[17px] font-semibold">{t.title}</h3>
               <p className="m-0 mt-2 text-sm leading-normal text-stone">{t.body}</p>
             </div>
