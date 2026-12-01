@@ -14,7 +14,7 @@ type Props = { params: Promise<{ slug: string }> }
 
 export const dynamicParams = false
 
-const BODIES: Record<string, () => React.ReactNode> = { 'why-i-started-myrakal': WhyIStartedMyrakal }
+const BODIES: Record<string, React.ReactNode> = { 'why-i-started-myrakal': <WhyIStartedMyrakal /> }
 
 export async function generateStaticParams() {
   return POSTS.map(({ slug }) => ({ slug }))
@@ -34,8 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPost({ params }: Props) {
   const post = getPost((await params).slug)
-  const Body = post && BODIES[post.slug]
-  if (!post || !Body) notFound()
+  const body = post && BODIES[post.slug]
+  if (!post || !body) notFound()
   const url = `${SITE}/blog/${post.slug}`
   const crumb = 'text-stone hover:text-coal'
   return (
@@ -77,7 +77,7 @@ export default async function BlogPost({ params }: Props) {
           <span>By <strong className="text-coal">Eshaan</strong>, founder</span>
           <span className="font-plex text-xs text-stone">{formatDate(post.date)} · {post.readTime} read</span>
         </div>
-        <Body />
+        {body}
         <div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-[10px] bg-coal p-7 text-paper">
           <div>
             <div className="text-[22px] font-medium">Been putting something off?</div>
