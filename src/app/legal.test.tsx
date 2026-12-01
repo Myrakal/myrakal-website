@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
+import { LegalPage } from '@/components/site/LegalPage'
 import Privacy, { metadata as privacyMeta } from '@/app/privacy/page'
 import Terms, { metadata as termsMeta } from '@/app/terms/page'
 
@@ -14,7 +15,10 @@ describe.each(pages)('$name page', ({ Page, meta, title, h1, kicker, sections })
     expect(h1s).toHaveLength(1)
     expect(h1s[0]).toHaveTextContent(h1)
     expect(screen.getByText(kicker)).toBeInTheDocument()
-    expect(screen.getByText('Last updated December 1, 2026')).toBeInTheDocument()
+    const time = screen.getByText('December 1, 2026')
+    expect(time.tagName).toBe('TIME')
+    expect(time).toHaveAttribute('datetime', '2026-12-01')
+    expect(time.parentElement).toHaveTextContent('Last updated December 1, 2026')
     expect(meta.title).toBe(title)
     expect(meta.description).toBeTruthy()
   })
@@ -32,9 +36,41 @@ describe.each(pages)('$name page', ({ Page, meta, title, h1, kicker, sections })
     })
   })
 
-  it('shows the contact email as a link', () => {
+  it('links every contact email to hello@myrakal.com', () => {
     render(<Page />)
-    const article = screen.getByRole('article')
-    expect(within(article).getByRole('link', { name: 'hello@myrakal.com' })).toHaveAttribute('href', 'mailto:hello@myrakal.com')
+    const mailLinks = within(screen.getByRole('article')).getAllByRole('link').filter((a) => a.getAttribute('href')!.startsWith('mailto:'))
+    expect(mailLinks.length).toBeGreaterThan(0)
+    mailLinks.forEach((a) => {
+      expect(a).toHaveAttribute('href', 'mailto:hello@myrakal.com')
+      expect(a).toHaveTextContent('hello@myrakal.com')
+    })
+  })
+})
+
+it('links the privacy choices email', () => {
+  render(<Privacy />)
+  const choices = screen.getByRole('heading', { name: 'Your choices' }).closest('section')!
+  expect(within(choices).getByRole('link', { name: 'hello@myrakal.com' })).toHaveAttribute('href', 'mailto:hello@myrakal.com')
+})
+
+describe('LegalPage', () => {
+  it('formats the updated date from the prop', () => {
+    render(<LegalPage kicker="K" title="T" lede="L" updated="2027-03-09" sections={[]} />)
+    expect(screen.getByText('March 9, 2027')).toHaveAttribute('datetime', '2027-03-09')
+  })
+
+  it('keeps section ids unique when titles collide', () => {
+    const { container } = render(
+      <LegalPage kicker="K" title="T" lede="L" updated="2026-12-01" sections={[{ title: 'Contact us', body: null }, { title: 'Contact us!', body: null }, { title: 'Other', body: null }]} />,
+    )
+    const ids = [...container.querySelectorAll('article section')].map((s) => s.id)
+    expect(ids).toEqual(['contact-us-0', 'contact-us-1', 'other'])
+    const hrefs = within(screen.getByRole('navigation', { name: 'On this page' })).getAllByRole('link').map((a) => a.getAttribute('href'))
+    expect(hrefs).toEqual(['#contact-us-0', '#contact-us-1', '#other'])
+  })
+
+  it('uses the claret-dark token for link hover', () => {
+    render(<LegalPage kicker="K" title="T" lede="L" updated="2026-12-01" sections={[]} />)
+    expect(screen.getByRole('article').className).toContain('[&_a:hover]:text-claret-dark')
   })
 })

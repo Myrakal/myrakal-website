@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { LegalPage, type LegalSection } from '@/components/site/LegalPage'
+import { HELLO_EMAIL } from '@/lib/contact'
 import { pageMetadata } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -21,9 +22,9 @@ const SECTIONS: LegalSection[] = [
   { title: 'Limits of our liability', body: <p>We work hard to get things right, but we cannot guarantee any provider&apos;s care, availability or final bill. To the extent the law allows, our liability is limited to the fees you paid Myrakal for the case involved.</p> },
   { title: 'Governing law', body: <p>These terms are governed by the laws of the State of Illinois.</p> },
   { title: 'Changes', body: <p>If we make important changes, we will email you before they take effect.</p> },
-  { title: 'Contact us', body: <p>Email <a href="mailto:hello@myrakal.com">hello@myrakal.com</a>. Myrakal Inc., Chicago, Illinois.</p> },
+  { title: 'Contact us', body: <p>Email <a href={`mailto:${HELLO_EMAIL}`}>{HELLO_EMAIL}</a>. Myrakal Inc., Chicago, Illinois.</p> },
 ]
 
 export default function Terms() {
-  return <LegalPage kicker="TERMS OF SERVICE" title="The rules of working together." lede="What you can expect from Myrakal, and what we ask of you." sections={SECTIONS} />
+  return <LegalPage kicker="TERMS OF SERVICE" title="The rules of working together." lede="What you can expect from Myrakal, and what we ask of you." updated="2026-12-01" sections={SECTIONS} />
 }
