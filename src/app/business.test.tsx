@@ -5,18 +5,19 @@ import Business, { metadata } from '@/app/business/page'
 import { MAILTO } from '@/lib/contact'
 
 describe('employer page', () => {
-  it('has one h1 with the team headline', () => {
+  it('has one h1 with the self-funded headline', () => {
     render(<Business />)
     const h1s = screen.getAllByRole('heading', { level: 1 })
     expect(h1s).toHaveLength(1)
-    expect(h1s[0]).toHaveTextContent('Everything Myra does for one person.Now for your whole team.')
+    expect(h1s[0]).toHaveTextContent('Your self-funded health plan, set up and run for you.With Myra built in.')
   })
 
-  it('says it is coming soon', () => {
+  it('says it is for self-funded employers and coming soon', () => {
     render(<Business />)
-    expect(screen.getByText(/MYRAKAL FOR BUSINESS · COMING SOON/)).toBeInTheDocument()
-    expect(metadata.title).toBe('Myrakal for employers | Coming soon')
-    expect(metadata.description).toBeTruthy()
+    expect(screen.getByText(/FOR SELF-FUNDED EMPLOYERS · COMING SOON/)).toBeInTheDocument()
+    expect(metadata.title).toBe('Myrakal for self-funded employers | Coming soon')
+    expect(String(metadata.description)).toMatch(/self-funded/)
+    expect(String(metadata.description).length).toBeLessThanOrEqual(160)
   })
 
   it('sends every waitlist link to the employer email', () => {
@@ -26,32 +27,29 @@ describe('employer page', () => {
     for (const link of links) expect(link).toHaveAttribute('href', MAILTO.employers)
   })
 
-  it('links to what is coming and shows the dashboard preview', () => {
-    render(<Business />)
-    expect(screen.getByRole('link', { name: "See what's coming" })).toHaveAttribute('href', '#coming')
-    expect(screen.getByText('Halden Logistics · 140 people')).toBeInTheDocument()
-    expect(screen.getByText('$68,400')).toBeInTheDocument()
-    expect(screen.getByText('Knee MRI moved from hospital to imaging center')).toBeInTheDocument()
+  it('asks about the plan in the waitlist email', () => {
+    const body = decodeURIComponent(MAILTO.employers.split('body=')[1])
+    expect(body).toContain('Self-funded, level-funded or fully insured:')
+    expect(body).toContain('Current plan administrator, if self-funded:')
   })
 
-  it('gives month labels readable contrast', () => {
+  it('links down to how it fits the plan and shows one claim two ways', () => {
     render(<Business />)
-    for (const month of ['jun', 'nov']) {
-      const label = screen.getAllByText(month)[0]
-      expect(label).toHaveClass('text-stone')
-      expect(label).not.toHaveClass('text-sand')
-    }
+    expect(screen.getByRole('link', { name: 'How it fits your plan' })).toHaveAttribute('href', '#flow')
+    const card = screen.getByRole('figure', { name: 'One claim, two ways' })
+    expect(within(card).getByText('EXAMPLE')).toBeInTheDocument()
+    expect(within(card).getByText('$2,400')).toBeInTheDocument()
+    expect(within(card).getByText('Marlowe Imaging')).toBeInTheDocument()
+    expect(within(card).getByText('$450')).toBeInTheDocument()
+    expect(within(card).getByText('−$1,950')).toBeInTheDocument()
+    expect(screen.queryByText(/Halden Logistics/)).not.toBeInTheDocument()
   })
 
-  it('grows bars with a transform a few times, then rests', () => {
-    const css = readFileSync(join(process.cwd(), 'src/components/site/business/business.module.css'), 'utf8')
-    const growh = css.match(/@keyframes growh[^\n]*/)?.[0] ?? ''
-    expect(growh).toContain('scaleY(0)')
-    expect(growh).not.toMatch(/height/)
-    const bar = css.match(/\.bar \{[^}]*\}/)?.[0] ?? ''
-    expect(bar).toContain('transform-origin: bottom')
-    expect(bar).toMatch(/growh 9s ease-out 3 both/)
-    expect(bar).not.toContain('infinite')
+  it('animates the claim a few times, then rests', () => {
+    const css = readFileSync(join(process.cwd(), 'src/components/site/business/Hero.module.css'), 'utf8')
+    expect(css).toMatch(/@keyframes strike/)
+    expect(css).not.toContain('infinite')
+    for (const cls of ['.strike', '.pop', '.pop2']) expect(css).toMatch(new RegExp(`\\${cls} \\{[^}]*8s[^}]* 3 both`))
   })
 })
 

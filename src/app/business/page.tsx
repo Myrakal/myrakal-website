@@ -6,8 +6,8 @@ import { SitePage } from '@/components/site/SitePage'
 import { pageMetadata } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Myrakal for employers | Coming soon',
-  description: 'Myrakal for business gives every employee Myra, a healthcare concierge that finds the best care at the best price and handles the bills. Join the employer waitlist.',
+  title: 'Myrakal for self-funded employers | Coming soon',
+  description: 'Myrakal sets up and runs your self-funded health plan, with care navigation built in so every claim goes to the best care at the best price. Join the waitlist.',
   ...pageMetadata('/business'),
 }
 
