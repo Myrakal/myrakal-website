@@ -2,10 +2,14 @@ import { render, screen, within } from '@testing-library/react'
 import { LegalPage } from '@/components/site/LegalPage'
 import Privacy, { metadata as privacyMeta } from '@/app/privacy/page'
 import Terms, { metadata as termsMeta } from '@/app/terms/page'
+import Messaging, { metadata as messagingMeta } from '@/app/messaging/page'
+import Accessibility, { metadata as accessibilityMeta } from '@/app/accessibility/page'
 
 const pages = [
   { name: 'privacy', Page: Privacy, meta: privacyMeta, title: 'Privacy Policy | Myrakal', h1: 'Your health information stays yours.', kicker: 'PRIVACY POLICY', sections: 11 },
   { name: 'terms', Page: Terms, meta: termsMeta, title: 'Terms of Service | Myrakal', h1: 'The rules of working together.', kicker: 'TERMS OF SERVICE', sections: 12 },
+  { name: 'messaging', Page: Messaging, meta: messagingMeta, title: 'Messaging Terms | Myrakal', h1: 'Texts and emails from Myra.', kicker: 'MESSAGING TERMS', sections: 6 },
+  { name: 'accessibility', Page: Accessibility, meta: accessibilityMeta, title: 'Accessibility | Myrakal', h1: 'Myrakal is for everyone.', kicker: 'ACCESSIBILITY', sections: 4 },
 ]
 
 describe.each(pages)('$name page', ({ Page, meta, title, h1, kicker, sections }) => {
@@ -38,10 +42,11 @@ describe.each(pages)('$name page', ({ Page, meta, title, h1, kicker, sections })
 
   it('links every contact email to hello@myrakal.com', () => {
     render(<Page />)
-    const mailLinks = within(screen.getByRole('article')).getAllByRole('link').filter((a) => a.getAttribute('href')!.startsWith('mailto:'))
-    expect(mailLinks.length).toBeGreaterThan(0)
+    const article = screen.getByRole('article')
+    expect(article).toHaveTextContent('hello@myrakal.com')
+    const mailLinks = within(article).getAllByRole('link').filter((a) => a.getAttribute('href')!.startsWith('mailto:'))
     mailLinks.forEach((a) => {
-      expect(a).toHaveAttribute('href', 'mailto:hello@myrakal.com')
+      expect(a.getAttribute('href')!.split('?')[0]).toBe('mailto:hello@myrakal.com')
       expect(a).toHaveTextContent('hello@myrakal.com')
     })
   })
@@ -72,5 +77,24 @@ describe('LegalPage', () => {
   it('uses the claret-dark token for link hover', () => {
     render(<LegalPage kicker="K" title="T" lede="L" updated="2026-12-01" sections={[]} />)
     expect(screen.getByRole('article').className).toContain('[&_a:hover]:text-claret-dark')
+  })
+})
+
+describe.each([Privacy, Terms, Accessibility])('contact link', (Page) => {
+  it('links the contact email', () => {
+    render(<Page />)
+    expect(within(screen.getByRole('article')).getAllByRole('link', { name: 'hello@myrakal.com' })[0]).toHaveAttribute('href', 'mailto:hello@myrakal.com')
+  })
+})
+
+describe('messaging and accessibility links', () => {
+  it('sends the messaging Privacy Policy link to /privacy', () => {
+    render(<Messaging />)
+    expect(within(screen.getByRole('article')).getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy')
+  })
+
+  it('opens accessibility feedback with a subject', () => {
+    render(<Accessibility />)
+    expect(within(screen.getByRole('article')).getAllByRole('link', { name: 'hello@myrakal.com' })[1]).toHaveAttribute('href', 'mailto:hello@myrakal.com?subject=Accessibility')
   })
 })
