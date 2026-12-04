@@ -9,6 +9,7 @@ const GROUPS: [string, string[]][] = [
   ['Mind', ['Therapy', 'Psychiatry', 'Couples counseling', 'ADHD evaluation']],
   ['Body and recovery', ['Physical therapy', 'Chiropractic', 'Massage', 'Sports medicine']],
   ['Wellness and aesthetics', ['Botox and filler', 'Laser hair removal', 'Peels', 'Microneedling']],
+  ['Functional and longevity', ['Functional medicine', 'Longevity checkups', 'Full-body MRI', 'Heart scan', 'DEXA', 'Biomarker panels']],
   ['Everything around it', ['Prescriptions', 'Glasses and contacts', 'Hearing aids', 'Fertility', 'Bills and denials']],
 ]
 
@@ -23,8 +24,8 @@ export function HomeWhatWeHandle() {
         <span className="text-sand">Same rule every time: best care at the best price.</span>
       </h2>
       <div className="mt-9 grid grid-cols-1 md:grid-cols-3 gap-px overflow-hidden rounded-[10px] border border-[#dedad4] bg-[#dedad4]">
-        {GROUPS.map(([group, items]) => (
-          <div key={group} className="bg-white px-[22px] pt-[22px] pb-6">
+        {GROUPS.map(([group, items], i) => (
+          <div key={group} className={`bg-white px-[22px] pt-[22px] pb-6${i === GROUPS.length - 1 && GROUPS.length % 3 === 1 ? ' md:col-span-3' : ''}`}>
             <h3 id={slug(group)} className="m-0 font-plex text-[11px] font-normal tracking-[.06em] text-claret uppercase">{group}</h3>
             <ul aria-labelledby={slug(group)} className="m-0 mt-3 flex list-none flex-wrap gap-1.5 p-0">
               {items.map((item) => (
