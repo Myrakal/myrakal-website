@@ -16,7 +16,7 @@ const renderPost = async (slug = 'why-i-started-myrakal') => render(await Post(p
 
 describe('blog post', () => {
   it('generates a page for each post', async () => {
-    expect(await generateStaticParams()).toEqual([{ slug: 'why-i-started-myrakal' }])
+    expect(await generateStaticParams()).toEqual([{ slug: 'why-i-started-myrakal' }, { slug: 'what-ai-cant-tell-you-about-healthcare-costs' }])
   })
 
   it('renders the founder post', async () => {
@@ -86,5 +86,45 @@ describe('blog post', () => {
   it('has no em dashes', async () => {
     const { container } = await renderPost()
     expect(container.textContent).not.toContain('—')
+  })
+
+  describe('what AI cannot tell you post', () => {
+    const slug = 'what-ai-cant-tell-you-about-healthcare-costs'
+
+    it('renders the quick answer, question headings and tables', async () => {
+      await renderPost(slug)
+      expect(screen.getByRole('heading', { level: 1, name: "What AI can't tell you about healthcare costs" })).toBeInTheDocument()
+      expect(screen.getByRole('region', { name: 'The quick answer' })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 2, name: "Why can't AI tell me what my care will cost?" })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 2, name: 'Can laws really lower my medical bill?' })).toBeInTheDocument()
+      expect(screen.getAllByRole('table')).toHaveLength(2)
+      expect(screen.getByRole('table', { name: /Laws and programs/ })).toBeInTheDocument()
+      expect(screen.getByText(/We can't promise every bill matches the quote/)).toBeInTheDocument()
+    })
+
+    it('has article metadata', async () => {
+      const meta = await generateMetadata(params(slug))
+      expect(meta.title).toBe("What AI can't tell you about healthcare costs (2026)")
+      expect(String(meta.description).length).toBeLessThanOrEqual(155)
+      expect(meta.alternates?.canonical).toBe(`/blog/${slug}`)
+    })
+
+    it('marks up only the visible FAQ', async () => {
+      const { container } = await renderPost(slug)
+      const data = [...container.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => JSON.parse(s.textContent!))
+      const faq = data.find((d) => d['@type'] === 'FAQPage')
+      expect(faq.mainEntity).toHaveLength(5)
+      for (const q of faq.mainEntity) expect(screen.getByText(q.name)).toBeInTheDocument()
+    })
+
+    it('has no em dashes', async () => {
+      const { container } = await renderPost(slug)
+      expect(container.textContent).not.toContain('\u2014')
+    })
+  })
+
+  it('has no FAQPage on the founder post', async () => {
+    const { container } = await renderPost()
+    expect(container.innerHTML).not.toContain('FAQPage')
   })
 })

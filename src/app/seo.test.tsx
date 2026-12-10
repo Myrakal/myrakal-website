@@ -15,7 +15,7 @@ describe('search and sharing', () => {
   })
 
   it('lists the home page, treatment pages, guides, the calculator, business, blog and legal pages in the sitemap', () => {
-    expect(sitemap().map((entry) => entry.url)).toEqual([SITE, `${SITE}/dental`, `${SITE}/cosmetic`, `${SITE}/guides`, `${SITE}/guides/verify-a-dentist-or-surgeon`, `${SITE}/guides/is-dental-work-abroad-safe`, `${SITE}/guides/when-not-to-get-dental-work-abroad`, `${SITE}/guides/dental-tourism-facilitators-compared`, `${SITE}/how-we-verify`, `${SITE}/tools/dental-insurance-calculator`, `${SITE}/business`, `${SITE}/blog`, `${SITE}/blog/why-i-started-myrakal`, `${SITE}/privacy`, `${SITE}/terms`, `${SITE}/messaging`, `${SITE}/accessibility`])
+    expect(sitemap().map((entry) => entry.url)).toEqual([SITE, `${SITE}/dental`, `${SITE}/cosmetic`, `${SITE}/guides`, `${SITE}/guides/verify-a-dentist-or-surgeon`, `${SITE}/guides/is-dental-work-abroad-safe`, `${SITE}/guides/when-not-to-get-dental-work-abroad`, `${SITE}/guides/dental-tourism-facilitators-compared`, `${SITE}/how-we-verify`, `${SITE}/tools/dental-insurance-calculator`, `${SITE}/business`, `${SITE}/blog`, `${SITE}/blog/why-i-started-myrakal`, `${SITE}/blog/what-ai-cant-tell-you-about-healthcare-costs`, `${SITE}/privacy`, `${SITE}/terms`, `${SITE}/messaging`, `${SITE}/accessibility`])
   })
 
   it('weights the new pages and dates the founder post', () => {

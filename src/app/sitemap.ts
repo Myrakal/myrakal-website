@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 
+import { POSTS } from '@/lib/blog'
 import { SITE } from '@/lib/site'
 import { GUIDES } from '@/lib/guides'
 import { TREATMENTS } from '@/lib/treatments'
@@ -14,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/tools/dental-insurance-calculator`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE}/business`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE}/blog`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${SITE}/blog/why-i-started-myrakal`, lastModified: '2026-12-01', changeFrequency: 'monthly', priority: 0.6 },
+    ...POSTS.map(({ slug, date }) => ({ url: `${SITE}/blog/${slug}`, lastModified: date, changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...['privacy', 'terms', 'messaging', 'accessibility'].map((path) => ({ url: `${SITE}/${path}`, changeFrequency: 'yearly' as const, priority: 0.3 })),
   ]
 }

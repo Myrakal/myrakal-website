@@ -3,9 +3,10 @@ import { notFound } from 'next/navigation'
 
 import monogram from '@/assets/myrakal-logo-ink.svg'
 import { JsonLd } from '@/components/JsonLd'
+import { WhatAiCantTellYou } from '@/components/site/blog/WhatAiCantTellYou'
 import { WhyIStartedMyrakal } from '@/components/site/blog/WhyIStartedMyrakal'
 import { SitePage } from '@/components/site/SitePage'
-import { formatDate, getPost, POSTS } from '@/lib/blog'
+import { formatDate, getPost, POSTS, type Post } from '@/lib/blog'
 import { MAILTO } from '@/lib/contact'
 import { pageMetadata, SITE } from '@/lib/site'
 import { ORGANIZATION } from '@/lib/structured-data'
@@ -14,7 +15,7 @@ type Props = { params: Promise<{ slug: string }> }
 
 export const dynamicParams = false
 
-const BODIES: Record<string, React.ReactNode> = { 'why-i-started-myrakal': <WhyIStartedMyrakal /> }
+const BODIES: Record<string, (post: Post) => React.ReactNode> = { 'why-i-started-myrakal': () => <WhyIStartedMyrakal />, 'what-ai-cant-tell-you-about-healthcare-costs': (post) => <WhatAiCantTellYou faq={post.faq ?? []} /> }
 
 export async function generateStaticParams() {
   return POSTS.map(({ slug }) => ({ slug }))
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPost({ params }: Props) {
   const post = getPost((await params).slug)
-  const body = post && BODIES[post.slug]
+  const body = post && BODIES[post.slug]?.(post)
   if (!post || !body) notFound()
   const url = `${SITE}/blog/${post.slug}`
   const crumb = 'text-stone hover:text-coal'
@@ -63,6 +64,7 @@ export default async function BlogPost({ params }: Props) {
               { '@type': 'ListItem', position: 3, name: post.title, item: url },
             ],
           },
+          ...(post.faq ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: post.faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }] : []),
         ]}
       />
       <nav aria-label="Breadcrumb" className="mx-auto max-w-[760px] px-6 pt-10 font-plex text-xs text-stone">
