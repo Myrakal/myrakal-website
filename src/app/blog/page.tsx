@@ -44,6 +44,14 @@ export default function Blog() {
             <div className="mt-4 font-plex text-xs text-stone">{formatDate(post.date)} · {post.readTime} read · By {post.author}</div>
           </div>
         </a>
+        {POSTS.slice(1).map((p) => (
+          <a key={p.slug} href={`/blog/${p.slug}`} className="group mt-6 block rounded-xl border border-line bg-white p-7 text-inherit focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-claret md:p-8">
+            <span className="font-plex text-[11px] tracking-[.04em] text-claret uppercase">{p.category}</span>
+            <h2 className="mt-3 text-[22px] leading-[1.2] font-medium tracking-[-0.02em] group-hover:text-claret group-focus-visible:text-claret md:text-[26px]">{p.title}</h2>
+            <p className="mt-2.5 text-base leading-[1.55] text-stone">{p.description}</p>
+            <div className="mt-4 font-plex text-xs text-stone">{formatDate(p.date)} · {p.readTime} read · By {p.author}</div>
+          </a>
+        ))}
       </section>
     </SitePage>
   )

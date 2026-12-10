@@ -56,7 +56,7 @@ describe('answer engine markup', () => {
 
   it('lists the business, blog and legal pages in llms.txt', async () => {
     const { LLMS_TEXT: text } = await import('@/lib/llms')
-    for (const path of ['/business', '/blog', '/blog/why-i-started-myrakal', '/privacy', '/terms']) {
+    for (const path of ['/business', '/blog', '/blog/why-i-started-myrakal', '/blog/what-ai-cant-tell-you-about-healthcare-costs', '/privacy', '/terms']) {
       expect(text).toContain(`](https://www.myrakal.com${path}): `)
     }
   })

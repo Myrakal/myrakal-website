@@ -5,8 +5,8 @@ import { mailto } from '@/lib/contact'
 import { POSTS } from '@/lib/blog'
 
 describe('blog index', () => {
-  it('lists only the founder post', () => {
-    expect(POSTS.map((p) => p.slug)).toEqual(['why-i-started-myrakal'])
+  it('lists the founder post first', () => {
+    expect(POSTS.map((p) => p.slug)).toEqual(['why-i-started-myrakal', 'what-ai-cant-tell-you-about-healthcare-costs'])
     expect(POSTS[0]).toMatchObject({ category: "Founder's note", date: '2026-12-01', readTime: '3 min' })
   })
 
@@ -21,6 +21,11 @@ describe('blog index', () => {
     const card = screen.getByRole('link', { name: /Why I started Myrakal/ })
     expect(card).toHaveAttribute('href', '/blog/why-i-started-myrakal')
     expect(card).toHaveTextContent('Myrakal exists to pop it.')
+  })
+
+  it('links the other posts', () => {
+    render(<Blog />)
+    expect(screen.getByRole('link', { name: /What AI can't tell you about healthcare costs/ })).toHaveAttribute('href', '/blog/what-ai-cant-tell-you-about-healthcare-costs')
   })
 
   it('offers email subscription', () => {

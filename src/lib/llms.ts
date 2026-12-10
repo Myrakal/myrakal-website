@@ -22,6 +22,7 @@ Myrakal is not a medical provider and does not diagnose or treat. Information on
 - [Business](${SITE}/business): Myrakal for employers, coming soon
 - [Blog](${SITE}/blog): notes from the Myrakal team
 - [Why I started Myrakal](${SITE}/blog/why-i-started-myrakal): the founder on why Myrakal exists
+- [What AI can't tell you about healthcare costs](${SITE}/blog/what-ai-cant-tell-you-about-healthcare-costs): why most care prices aren't published, and the Illinois laws that can lower a bill
 - [Privacy](${SITE}/privacy): how Myrakal handles your information
 - [Terms](${SITE}/terms): the terms for using Myrakal
 ${Object.values(TREATMENTS).map(({ name, slug, description }) => `- [${name}](${SITE}/${slug}): ${description}`).join('\n')}
