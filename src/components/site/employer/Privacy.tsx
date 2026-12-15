@@ -23,7 +23,7 @@ export function Privacy() {
           <h3 id="employer-never" className="mb-2 text-lg font-bold">Never shared with you</h3>
           <ul aria-labelledby="employer-never">
             {NEVER.map((x) => (
-              <li key={x} className="flex items-center gap-3 border-b border-[#ddd8d1] py-3 text-base text-[#6e6862]">
+              <li key={x} className="flex items-center gap-3 border-b border-[#ddd8d1] py-3 text-base text-[#57514b]">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a1c2b" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
                 <s>{x}</s>
               </li>
@@ -37,7 +37,7 @@ export function Privacy() {
 
 export function EmployerClosing() {
   return (
-    <section id="pilot" aria-labelledby="employer-closing" className="mx-auto max-w-[1200px] px-6 py-20 md:py-[104px]">
+    <section id="pilot" aria-labelledby="employer-closing" className="mx-auto scroll-mt-24 max-w-[1200px] px-6 py-20 md:py-[104px]">
       <div className="flex flex-wrap items-center justify-between gap-8 rounded-[20px] bg-claret px-7 py-12 text-white md:px-12 md:py-14">
         <div className="max-w-[640px]">
           <h2 id="employer-closing" className="text-[34px] leading-[1.05] font-bold tracking-[-1px] md:text-[44px]">Send us your next big procedure.</h2>

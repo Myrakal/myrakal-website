@@ -7,7 +7,7 @@ const PILOT = [
 
 export function PilotTimeline() {
   return (
-    <section id="pilot-steps" aria-labelledby="employer-pilot-steps" className="mx-auto max-w-[1200px] px-6 pt-20 md:pt-[104px]">
+    <section id="pilot-steps" aria-labelledby="employer-pilot-steps" className="mx-auto scroll-mt-24 max-w-[1200px] px-6 pt-20 md:pt-[104px]">
       <h2 id="employer-pilot-steps" className="text-[36px] leading-[1.02] font-bold tracking-[-1.5px] md:text-[52px]">A 60-day pilot.</h2>
       <div className="relative mt-14">
         <div aria-hidden="true" className="absolute inset-x-0 top-[17px] h-0.5 bg-[#ddd8d1]" />
