@@ -1,5 +1,7 @@
 import posthog from 'posthog-js'
 
+import { saveUtm } from '@/lib/utm'
+
 const key = process.env.NEXT_PUBLIC_POSTHOG_KEY
 
 if (key) {
@@ -12,3 +14,5 @@ if (key) {
     external_scripts_inject_target: 'head',
   })
 }
+
+saveUtm(window.location.search)
