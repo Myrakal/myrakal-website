@@ -7,7 +7,17 @@ export function saveUtm(search: string) {
       const value = params.get(key)
       if (value) sessionStorage.setItem(key, value)
     }
+    const fbclid = params.get('fbclid')
+    if (fbclid) sessionStorage.setItem('fbclid', fbclid)
   } catch {}
+}
+
+export function readFbclid() {
+  try {
+    return sessionStorage.getItem('fbclid') ?? ''
+  } catch {
+    return ''
+  }
 }
 
 export function readUtm(): Record<string, string> {

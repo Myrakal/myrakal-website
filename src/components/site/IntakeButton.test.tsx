@@ -67,6 +67,20 @@ describe('IntakeButton', () => {
     expect(JSON.stringify(capture.mock.calls)).not.toMatch(/Bariatric|60614|Ana Ruiz/)
   })
 
+  it('reports a generic lead to the site server with only contact details and the ad click id', async () => {
+    sessionStorage.setItem('fbclid', 'clk1')
+    ;(global.fetch as jest.Mock).mockResolvedValue({ ok: true })
+    const dialog = open()
+    fill(dialog)
+    await act(async () => fireEvent.submit(within(dialog).getByRole('button', { name: 'Send' }).closest('form')!))
+    const [url, init] = (global.fetch as jest.Mock).mock.calls[1]
+    expect(url).toBe('/api/lead')
+    const body = JSON.parse(init.body)
+    expect(Object.keys(body).sort()).toEqual(['email', 'eventId', 'fbclid', 'phone'])
+    expect(body).toMatchObject({ phone: '3125550100', fbclid: 'clk1' })
+    expect(init.body).not.toMatch(/Bariatric|60614|Ana Ruiz|hero/)
+  })
+
   it('shows an error with an email fallback when sending fails', async () => {
     ;(global.fetch as jest.Mock).mockResolvedValue({ ok: false })
     const dialog = open()

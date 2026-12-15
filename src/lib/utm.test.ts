@@ -8,6 +8,12 @@ describe('utm', () => {
     expect(readUtm()).toEqual({ utm_source: 'google', utm_campaign: 'implants' })
   })
 
+  it('saves the Meta ad click id without sending it with UTM tags', () => {
+    saveUtm('?fbclid=clk1&utm_source=meta')
+    expect(readUtm()).toEqual({ utm_source: 'meta' })
+    expect(sessionStorage.getItem('fbclid')).toBe('clk1')
+  })
+
   it('keeps earlier tags when a later page has none', () => {
     saveUtm('?utm_source=meta')
     saveUtm('')
