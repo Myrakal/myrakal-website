@@ -1,0 +1,2 @@
+@keyframes pop { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+.pin { animation: pop .45s ease-out both; animation-delay: calc(var(--i) * .35s + .2s) }
