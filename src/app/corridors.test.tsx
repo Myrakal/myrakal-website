@@ -12,6 +12,7 @@ describe.each([
     render(<Page />)
     expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual([h1])
     expect(meta.alternates?.canonical).toBe(path)
+    expect(meta.robots).toEqual({ index: false })
   })
 
   it('shows the three steps, the keep-your-provider option and the fee line', () => {

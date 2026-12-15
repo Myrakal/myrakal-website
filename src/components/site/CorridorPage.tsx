@@ -3,6 +3,7 @@ import { SitePage } from '@/components/site/SitePage'
 import type { Corridor } from '@/lib/corridors'
 
 const PRIMARY = 'rounded-[10px] bg-claret px-7 py-[18px] text-[17px] font-semibold text-white shadow-[0_6px_18px_rgba(138,28,43,.28)] transition-colors hover:bg-claret-dark'
+const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-claret'
 const H2 = 'text-[28px] leading-[1.15] font-medium tracking-[-0.02em] md:text-4xl'
 
 export function CorridorPage({ c }: { c: Corridor }) {
@@ -15,7 +16,7 @@ export function CorridorPage({ c }: { c: Corridor }) {
         </p>
         <h1 className="mt-6 max-w-[820px] text-[40px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[56px]">{c.h1}</h1>
         <p className="mt-5 max-w-[620px] text-xl leading-[1.45] text-stone">{c.sub}</p>
-        <IntakeButton location={location} procedure={c.procedure} className={`mt-8 ${PRIMARY}`}>{c.cta}</IntakeButton>
+        <IntakeButton location={location} procedure={c.procedure} className={`mt-8 ${PRIMARY} ${FOCUS}`}>{c.cta}</IntakeButton>
         <p className="mt-4 text-sm text-stone">Comparing is free. You pay Myrakal only when you book, and our fee is always shown separately from the {c.provider} price.</p>
       </section>
       <section aria-labelledby="how" className="mx-auto max-w-[1080px] px-6 pb-14">
@@ -34,7 +35,7 @@ export function CorridorPage({ c }: { c: Corridor }) {
             <h3 className="text-lg font-semibold">{c.keep[0]}</h3>
             <p className="mt-1.5 text-stone">{c.keep[1]}</p>
           </div>
-          <IntakeButton location={`${location}-keep`} procedure={c.procedure} className="font-semibold text-claret">Get logistics help →</IntakeButton>
+          <IntakeButton location={`${location}-keep`} procedure={c.procedure} className={`font-semibold text-claret hover:text-claret-dark ${FOCUS}`}>Get logistics help →</IntakeButton>
         </div>
       </section>
       <section aria-labelledby="handle" className="mx-auto max-w-[1080px] px-6 pb-14">
@@ -50,7 +51,7 @@ export function CorridorPage({ c }: { c: Corridor }) {
             <h2 className="font-tight text-3xl font-medium tracking-[-0.02em] md:text-4xl">Send it over. We&apos;ll take it from here.</h2>
             {c.proof && <p className="mt-3 text-lg text-[#b9b2aa]">{c.proof}</p>}
           </div>
-          <IntakeButton location={`${location}-closing`} procedure={c.procedure} className="rounded-[10px] bg-white px-7 py-[18px] text-[17px] font-semibold text-claret">{c.cta}</IntakeButton>
+          <IntakeButton location={`${location}-closing`} procedure={c.procedure} className="rounded-[10px] bg-white px-7 py-[18px] text-[17px] font-semibold text-claret hover:bg-[#f3e6e8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{c.cta}</IntakeButton>
         </div>
       </section>
     </SitePage>

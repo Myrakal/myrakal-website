@@ -9,7 +9,7 @@ export type Corridor = {
   steps: [string, string][]; keep: [string, string]; handle: string[]
 }
 
-export const corridorMetadata = (c: Corridor): Metadata => ({ title: c.title, description: c.description, ...pageMetadata(c.path) })
+export const corridorMetadata = (c: Corridor): Metadata => ({ title: c.title, description: c.description, robots: { index: false }, ...pageMetadata(c.path) })
 
 export const CORRIDORS = {
   implants: {
@@ -61,7 +61,7 @@ export const CORRIDORS = {
       'Travel and a local doctor for follow-up, if you choose care elsewhere',
       'Every bill checked line by line',
     ],
-    provider: "hospital's",
+    provider: "program's",
     trust: 'Myrakal is not a medical provider and is not for emergencies. Your surgeon decides whether surgery is right for you, and a licensed physician reviews the options we present.',
   },
 } satisfies Record<string, Corridor>
