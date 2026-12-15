@@ -10,10 +10,9 @@ Myrakal is not a medical provider and does not diagnose or treat. Information on
 
 ## How it works
 
-- Email Myra at hello@myrakal.com with what you need, plus any quote, bill or referral you have
+- Send your quote or treatment plan through the form at myrakal.com, or email hello@myrakal.com
 - Myrakal compares providers on price and quality checks, and a licensed physician reviews every plan
 - Comparing is free. Pick an option and Myrakal books it and handles the bills, for one case fee shown before booking
-- The Myrakal Index is coming soon
 - Myrakal for employers runs employees' big procedures for self-funded plans and ICHRA employers, starting with a 60-day pilot
 
 ## Pages

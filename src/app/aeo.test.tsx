@@ -48,7 +48,7 @@ describe('answer engine markup', () => {
     expect(text).toMatch(/comparing is free/i)
     expect(text).toMatch(/one case fee/i)
     expect(text).toMatch(/never takes money from providers/i)
-    expect(text).toMatch(/Index.*coming soon/i)
+    expect(text).not.toMatch(/Index.*coming soon/i)
     expect(text).toMatch(/employers.*60-day pilot/i)
     expect(text).not.toMatch(/employers.*coming soon/i)
     expect(text).not.toMatch(/\u2014/)
