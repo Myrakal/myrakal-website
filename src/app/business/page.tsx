@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 
 import { Faq } from '@/components/site/business/Faq'
-import { BusinessHero } from '@/components/site/business/Hero'
-import { ForWho, Pilot } from '@/components/site/business/Plan'
-import { Closing } from '@/components/site/business/Sections'
+import { EmployerHero } from '@/components/site/employer/EmployerHero'
+import { PilotTimeline } from '@/components/site/employer/PilotTimeline'
+import { PlanFlows } from '@/components/site/employer/PlanFlows'
+import { PriceSpread } from '@/components/site/employer/PriceSpread'
+import { EmployerClosing, Privacy } from '@/components/site/employer/Privacy'
 import { SitePage } from '@/components/site/SitePage'
 import { pageMetadata } from '@/lib/site'
 
@@ -16,11 +18,13 @@ export const metadata: Metadata = {
 export default function Business() {
   return (
     <SitePage>
-      <BusinessHero />
-      <ForWho />
-      <Pilot />
+      <EmployerHero />
+      <PlanFlows />
+      <PriceSpread />
+      <PilotTimeline />
+      <Privacy />
       <Faq />
-      <Closing />
+      <EmployerClosing />
     </SitePage>
   )
 }
