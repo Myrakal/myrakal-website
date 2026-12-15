@@ -182,6 +182,8 @@
   .myr, .myr * { animation: none !important; transition: none !important }
 }
 
+.myr [data-play='false'] * { animation-play-state: paused }
+
 @layer base {
   .myr { color-scheme: light }
   .myr :is(h1, h2, h3, h4) { font-family: var(--font-tight) }
