@@ -1,12 +1,12 @@
 import { IntakeButton } from '@/components/site/IntakeButton'
 import { SitePage } from '@/components/site/SitePage'
-import type { Corridor } from '@/lib/corridors'
+import type { Landing } from '@/lib/landing'
 
 const PRIMARY = 'rounded-[10px] bg-claret px-7 py-[18px] text-[17px] font-semibold text-white shadow-[0_6px_18px_rgba(138,28,43,.28)] transition-colors hover:bg-claret-dark'
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-claret'
 const H2 = 'text-[28px] leading-[1.15] font-medium tracking-[-0.02em] md:text-4xl'
 
-export function CorridorPage({ c }: { c: Corridor }) {
+export function LandingPage({ c }: { c: Landing }) {
   const location = `${c.path.slice(1)}-page`
   return (
     <SitePage>
