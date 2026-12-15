@@ -32,6 +32,6 @@ describe('Jargon', () => {
   it('hides arrows and has no em dash', () => {
     const { container } = render(<Jargon />)
     container.querySelectorAll('svg').forEach((svg) => expect(svg).toHaveAttribute('aria-hidden', 'true'))
-    expect(container.textContent).not.toContain('—')
+    expect(container.textContent).not.toContain('\u2014')
   })
 })

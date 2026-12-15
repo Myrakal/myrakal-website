@@ -39,6 +39,6 @@ describe('MyraTasks', () => {
 
   it('has no em dash', () => {
     const { container } = render(<MyraTasks />)
-    expect(container.textContent).not.toContain('—')
+    expect(container.textContent).not.toContain('\u2014')
   })
 })
