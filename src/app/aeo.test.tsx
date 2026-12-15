@@ -39,11 +39,11 @@ describe('answer engine markup', () => {
     expect(text).toMatch(/not medical advice/i)
   })
 
-  it('describes the Chicago healthcare concierge in llms.txt', async () => {
+  it('describes the big-procedure service in llms.txt', async () => {
     const { LLMS_TEXT: text } = await import('@/lib/llms')
-    expect(text).toMatch(/healthcare concierge in Chicago/i)
+    expect(text).toMatch(/big, complex procedures end to end in Chicago/i)
     expect(text).toContain('hello@myrakal.com')
-    expect(text).toMatch(/best care at the best price/i)
+    expect(text).toMatch(/the money and the logistics/i)
     expect(text).toMatch(/licensed physician reviews every plan/i)
     expect(text).toMatch(/comparing is free/i)
     expect(text).toMatch(/one case fee/i)

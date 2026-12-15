@@ -1,2 +1,0 @@
-@keyframes reveal { from { opacity: 0; transform: translateY(8px) scale(.96) } }
-.msg { animation: reveal .45s ease-out both }

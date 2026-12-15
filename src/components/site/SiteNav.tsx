@@ -14,11 +14,7 @@ export function SiteNav() {
         </a>
         <div className="flex items-center gap-3 text-[13px] min-[400px]:gap-3.5 whitespace-nowrap md:gap-7 md:text-sm">
           <a href="/#how" className={`hidden md:inline ${link}`}>How it works</a>
-          <a href="/#everything" className={`hidden md:inline ${link}`}>What we handle</a>
-          <a href="/#index" className={link}>
-            Index
-            <span className="ml-1.5 hidden rounded-full bg-[#f3e6e8] px-1.5 py-0.5 align-middle font-plex text-[10px] text-claret md:inline">SOON</span>
-          </a>
+          <a href="/#cases" className={`hidden md:inline ${link}`}>Cases we run</a>
           <a href="/blog" className={link}>Blog</a>
           <a href="/business" aria-label="For employers" className={link}><span className="hidden md:inline">For e</span><span className="md:hidden">E</span>mployers</a>
         </div>

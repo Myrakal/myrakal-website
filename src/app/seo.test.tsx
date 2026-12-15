@@ -9,7 +9,7 @@ const SITE = 'https://www.myrakal.com'
 describe('search and sharing', () => {
   it('resolves every URL against the live site', () => {
     expect(String(layout.metadataBase)).toBe(`${SITE}/`)
-    expect(layout.description).toBe('Myrakal is a Chicago healthcare concierge. Ask Myra and we find the best care at the best price, book it and handle the bills. Comparing is free.')
+    expect(layout.description).toBe('Myrakal runs big procedures end to end in Chicago: coverage, real prices, payment plans, booking and every bill. Free to compare.')
     expect(layout.description).not.toMatch(/\u2014/)
     expect(layout.openGraph).toMatchObject({ siteName: 'Myrakal', type: 'website', locale: 'en_US' })
   })
@@ -55,7 +55,7 @@ describe('search and sharing', () => {
   it('gives the home page a canonical URL, title and description', async () => {
     const { metadata } = await import('./page')
     expect(metadata.alternates?.canonical).toBe('/')
-    expect(metadata.title).toBe('Myrakal | Best care at the best price in Chicago')
+    expect(metadata.title).toBe('Myrakal | Big procedures, handled, in Chicago')
     expect(metadata.description?.length).toBeGreaterThan(40)
     expect(metadata.description?.length).toBeLessThanOrEqual(160)
   })
