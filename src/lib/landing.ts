@@ -16,7 +16,7 @@ export const QUOTE: Landing = {
   title: 'Got a quote for a big procedure? | Myrakal',
   description: 'Send Myrakal your quote for dental implants, weight loss surgery or another big procedure. We check your coverage, compare fair all-in prices and run every step.',
   h1: 'Got a quote for a big procedure? Let us take it from here.',
-  sub: 'Dental implants, weight loss surgery, orthopedic surgery and other procedures over $5,000. Myrakal checks your coverage, compares fair all-in prices and runs every appointment, from the first quote to the final bill.',
+  sub: "Implants, weight loss surgery, orthopedic and other procedures over $5,000. Myra checks your coverage, pulls real prices and lines up every step, so your options come back in 24 hours, not after weeks of phone tag.",
   cta: 'Send us your quote →',
   steps: [
     ['Send us your quote.', 'A photo of your treatment plan, quote or denial letter, plus your insurance card, is enough.'],

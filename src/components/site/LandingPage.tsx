@@ -1,4 +1,5 @@
 import { IntakeButton } from '@/components/site/IntakeButton'
+import { Compare, Feed, Why } from '@/components/site/QuoteExtras'
 import { SitePage } from '@/components/site/SitePage'
 import type { Landing } from '@/lib/landing'
 
@@ -10,16 +11,20 @@ export function LandingPage({ c }: { c: Landing }) {
   const location = `${c.path.slice(1)}-page`
   return (
     <SitePage>
-      <section className="mx-auto max-w-[1080px] px-6 pt-20 pb-14 md:pt-24">
+      <section className="mx-auto flex max-w-[1080px] flex-wrap items-center gap-12 px-6 pt-20 pb-14 md:pt-24">
+        <div className="min-w-0 flex-[1_1_460px]">
         <p className="inline-flex items-center gap-2 rounded-full border border-[#dedad4] bg-white px-3 py-1.5 font-plex text-xs text-[#57514b]">
           <span className="size-1.5 rounded-full bg-claret" />Now booking in Chicagoland
         </p>
-        <h1 className="mt-6 max-w-[820px] text-[40px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[56px]">{c.h1}</h1>
+        <h1 className="mt-6 text-[40px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[52px]">{c.h1}</h1>
         <p className="mt-5 max-w-[620px] text-xl leading-[1.45] text-stone">{c.sub}</p>
         <IntakeButton location={location} procedure={c.procedure} className={`mt-8 ${PRIMARY} ${FOCUS}`}>{c.cta}</IntakeButton>
-        <p className="mt-4 text-sm text-stone">Comparing is free. You pay Myrakal only when you book, and our fee is always shown separately from the {c.provider} price.</p>
+        <p className="mt-4 max-w-[520px] text-sm text-stone">Comparing is free. Myra does the legwork, so instead of paying an advocate by the hour you pay one fee, only when you book, always shown separately from the {c.provider} price.</p>
+        </div>
+        <Feed />
       </section>
-      <section aria-labelledby="how" className="mx-auto max-w-[1080px] px-6 pb-14">
+      <Why />
+      <section aria-labelledby="how" className="mx-auto max-w-[1080px] px-6 pt-14 pb-14">
         <h2 id="how" className={H2}>How it works</h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {c.steps.map(([title, body], i) => (
@@ -38,6 +43,7 @@ export function LandingPage({ c }: { c: Landing }) {
           <IntakeButton location={`${location}-keep`} procedure={c.procedure} className={`font-semibold text-claret hover:text-claret-dark ${FOCUS}`}>Get logistics help →</IntakeButton>
         </div>
       </section>
+      <Compare />
       <section aria-labelledby="handle" className="mx-auto max-w-[1080px] px-6 pb-14">
         <h2 id="handle" className={H2}>What we handle</h2>
         <ul className="mt-8 grid gap-3 md:grid-cols-2">
