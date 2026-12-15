@@ -24,6 +24,7 @@ const open = (props: Partial<Parameters<typeof IntakeButton>[0]> = {}) => {
 beforeEach(() => {
   capture.mockClear()
   sessionStorage.clear()
+  localStorage.clear()
   global.fetch = jest.fn()
 })
 
@@ -65,6 +66,37 @@ describe('IntakeButton', () => {
     expect(within(dialog).getByRole('button', { name: 'Done' })).toHaveFocus()
     expect(capture).toHaveBeenCalledWith('intake_submitted', { location: 'hero', qualified: true, utm_source: 'meta', utm_campaign: 'bariatric-test' })
     expect(JSON.stringify(capture.mock.calls)).not.toMatch(/Bariatric|60614|Ana Ruiz/)
+  })
+
+  it('reports a lead with only the ad click id for visitors from a Meta ad', async () => {
+    localStorage.setItem('fbclid', 'clk1')
+    localStorage.setItem('fbclid_at', String(Date.now() - 60_000))
+    ;(global.fetch as jest.Mock).mockResolvedValue({ ok: true })
+    const dialog = open()
+    fill(dialog)
+    await act(async () => fireEvent.submit(within(dialog).getByRole('button', { name: 'Send' }).closest('form')!))
+    const [url, init] = (global.fetch as jest.Mock).mock.calls[1]
+    expect(url).toBe('/api/lead')
+    const body = JSON.parse(init.body)
+    expect(Object.keys(body).sort()).toEqual(['eventId', 'fbclid', 'fbclidAt'])
+    expect(body).toMatchObject({ fbclid: 'clk1', fbclidAt: expect.any(Number) })
+    expect(init.body).not.toMatch(/Bariatric|60614|Ana Ruiz|hero|3125550100|@/)
+  })
+
+  it('skips the lead report for visitors who did not come from a Meta ad', async () => {
+    ;(global.fetch as jest.Mock).mockResolvedValue({ ok: true })
+    const dialog = open()
+    fill(dialog)
+    await act(async () => fireEvent.submit(within(dialog).getByRole('button', { name: 'Send' }).closest('form')!))
+    expect((global.fetch as jest.Mock).mock.calls.map(([u]) => u)).toEqual([FORMSPREE_ENDPOINT])
+  })
+
+  it('skips the lead report when the send fails', async () => {
+    ;(global.fetch as jest.Mock).mockResolvedValue({ ok: false })
+    const dialog = open()
+    fill(dialog)
+    await act(async () => fireEvent.submit(within(dialog).getByRole('button', { name: 'Send' }).closest('form')!))
+    expect((global.fetch as jest.Mock).mock.calls.map(([u]) => u)).not.toContain('/api/lead')
   })
 
   it('shows an error with an email fallback when sending fails', async () => {

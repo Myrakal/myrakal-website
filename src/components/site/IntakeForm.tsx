@@ -5,7 +5,7 @@ import { type ComponentProps, type FormEvent, type KeyboardEvent, type ReactNode
 
 import { FORMSPREE_ENDPOINT, HELLO_EMAIL } from '@/lib/contact'
 import { PROCEDURES, type Procedure } from '@/lib/intake'
-import { readUtm } from '@/lib/utm'
+import { readFbclid, readUtm } from '@/lib/utm'
 
 const HOLDING = ['A treatment plan', 'A quote', 'An insurance denial', 'A surgery date', 'Nothing yet']
 const SOURCES = ['Google or another search engine', 'An AI assistant', 'Reddit', 'Facebook group', 'Instagram or TikTok', 'My dentist or doctor', 'A friend or family member', 'Other']
@@ -64,7 +64,12 @@ export function IntakeForm({ procedure, location, onClose }: { procedure?: Proce
       const body = JSON.stringify({ ...fields, ...utm, location, page: window.location.pathname, _subject: 'New intake from myrakal.com' })
       const res = await fetch(FORMSPREE_ENDPOINT, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body })
       setStatus(res.ok ? 'success' : 'error')
-      if (res.ok) posthog.capture('intake_submitted', { location, qualified: fields.holding !== 'Nothing yet', ...utm })
+      if (!res.ok) return
+      posthog.capture('intake_submitted', { location, qualified: fields.holding !== 'Nothing yet', ...utm })
+      const click = readFbclid()
+      if (fields._gotcha || !click.fbclid) return
+      const lead = { ...click, eventId: `${Date.now()}-${Math.random().toString(36).slice(2)}` }
+      fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) }).catch(() => {})
     } catch {
       setStatus('error')
     }

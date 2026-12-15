@@ -6,23 +6,23 @@ import Messaging, { metadata as messagingMeta } from '@/app/messaging/page'
 import Accessibility, { metadata as accessibilityMeta } from '@/app/accessibility/page'
 
 const pages = [
-  { name: 'privacy', Page: Privacy, meta: privacyMeta, title: 'Privacy Policy | Myrakal', h1: 'Your health information stays yours.', kicker: 'PRIVACY POLICY', sections: 11 },
-  { name: 'terms', Page: Terms, meta: termsMeta, title: 'Terms of Service | Myrakal', h1: 'The rules of working together.', kicker: 'TERMS OF SERVICE', sections: 12 },
-  { name: 'messaging', Page: Messaging, meta: messagingMeta, title: 'Messaging Terms | Myrakal', h1: 'Texts and emails from Myra.', kicker: 'MESSAGING TERMS', sections: 6 },
-  { name: 'accessibility', Page: Accessibility, meta: accessibilityMeta, title: 'Accessibility | Myrakal', h1: 'Myrakal is for everyone.', kicker: 'ACCESSIBILITY', sections: 4 },
+  { name: 'privacy', Page: Privacy, meta: privacyMeta, title: 'Privacy Policy | Myrakal', h1: 'Your health information stays yours.', kicker: 'PRIVACY POLICY', sections: 11, updated: ['2026-12-15', 'December 15, 2026'] },
+  { name: 'terms', Page: Terms, meta: termsMeta, title: 'Terms of Service | Myrakal', h1: 'The rules of working together.', kicker: 'TERMS OF SERVICE', sections: 12, updated: ['2026-12-01', 'December 1, 2026'] },
+  { name: 'messaging', Page: Messaging, meta: messagingMeta, title: 'Messaging Terms | Myrakal', h1: 'Texts and emails from Myra.', kicker: 'MESSAGING TERMS', sections: 6, updated: ['2026-12-01', 'December 1, 2026'] },
+  { name: 'accessibility', Page: Accessibility, meta: accessibilityMeta, title: 'Accessibility | Myrakal', h1: 'Myrakal is for everyone.', kicker: 'ACCESSIBILITY', sections: 4, updated: ['2026-12-01', 'December 1, 2026'] },
 ]
 
-describe.each(pages)('$name page', ({ Page, meta, title, h1, kicker, sections }) => {
+describe.each(pages)('$name page', ({ Page, meta, title, h1, kicker, sections, updated: [iso, long] }) => {
   it('renders one h1, the kicker and the last updated date', () => {
     render(<Page />)
     const h1s = screen.getAllByRole('heading', { level: 1 })
     expect(h1s).toHaveLength(1)
     expect(h1s[0]).toHaveTextContent(h1)
     expect(screen.getByText(kicker)).toBeInTheDocument()
-    const time = screen.getByText('December 1, 2026')
+    const time = screen.getByText(long)
     expect(time.tagName).toBe('TIME')
-    expect(time).toHaveAttribute('datetime', '2026-12-01')
-    expect(time.parentElement).toHaveTextContent('Last updated December 1, 2026')
+    expect(time).toHaveAttribute('datetime', iso)
+    expect(time.parentElement).toHaveTextContent(`Last updated ${long}`)
     expect(meta.title).toBe(title)
     expect(meta.description).toBeTruthy()
   })
