@@ -22,7 +22,7 @@ describe('CasePlan', () => {
     render(<CasePlan />)
     expect(screen.getByRole('heading', { name: 'Your Case Plan, in 24 hours.' })).toBeInTheDocument()
     expect(screen.getByText('Free. One fee only if you book.')).toBeInTheDocument()
-    expect(screen.getByText('Paid only by you. Never by doctors, hospitals or lenders.')).toBeInTheDocument()
+    expect(screen.getByText('Never paid by doctors, hospitals or lenders.')).toBeInTheDocument()
     const rows = within(screen.getByRole('list')).getAllByRole('listitem')
     expect(rows).toHaveLength(5)
     const expected = [

@@ -54,10 +54,10 @@ export function CasePlan() {
       <div className="min-w-0 flex-[1_1_380px]">
         <h2 className={h2}>Your Case Plan, in 24 hours.</h2>
         <p className="m-0 mt-5 text-[19px] leading-[1.5] text-[#4a443f]">Free. One fee only if you book.</p>
-        <p className="m-0 mt-7 text-base font-semibold">Paid only by you. Never by doctors, hospitals or lenders.</p>
+        <p className="m-0 mt-7 text-base font-semibold">Never paid by doctors, hospitals or lenders.</p>
       </div>
       <div role="group" aria-label="Example Case Plan" className="min-w-0 flex-[1_1_520px] rotate-[0.8deg] rounded-lg bg-white p-8 shadow-[0_1px_0_#e6e2dc,0_30px_70px_rgba(21,18,15,.12)]">
-        <div className="flex items-baseline justify-between border-b-2 border-coal pb-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b-2 border-coal pb-3">
           <span className="text-2xl font-extrabold">Case Plan</span>
           <span className="text-sm text-stone">Example, full arch upper</span>
         </div>
