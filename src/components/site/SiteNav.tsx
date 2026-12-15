@@ -1,6 +1,6 @@
 import monogram from '@/assets/myrakal-logo-ink.svg'
 import wordmark from '@/assets/myrakal-wordmark-ink.svg'
-import { MAILTO } from '@/lib/contact'
+import { IntakeButton } from '@/components/site/IntakeButton'
 
 const link = 'text-[#57514b] hover:text-coal'
 
@@ -22,7 +22,7 @@ export function SiteNav() {
           <a href="/blog" className={link}>Blog</a>
           <a href="/business" aria-label="For employers" className={link}><span className="hidden md:inline">For e</span><span className="md:hidden">E</span>mployers</a>
         </div>
-        <a href={MAILTO.ask} className="rounded-[10px] bg-claret px-3 py-2 text-[13px] whitespace-nowrap min-[400px]:px-3.5 min-[400px]:text-sm font-semibold text-white hover:bg-claret-dark md:px-5 md:py-3 md:text-[15px] md:shadow-[0_6px_18px_rgba(138,28,43,.28)]">Ask Myra →</a>
+        <IntakeButton location="nav" className="rounded-[10px] bg-claret px-3 py-2 text-[13px] whitespace-nowrap min-[400px]:px-3.5 min-[400px]:text-sm font-semibold text-white hover:bg-claret-dark md:px-5 md:py-3 md:text-[15px] md:shadow-[0_6px_18px_rgba(138,28,43,.28)]" />
       </nav>
     </div>
   )

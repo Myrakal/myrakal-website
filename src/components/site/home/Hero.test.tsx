@@ -1,6 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
 import { HomeHero } from '@/components/site/home/Hero'
-import { MAILTO } from '@/lib/contact'
 
 describe('HomeHero', () => {
   it('renders the only h1 with the headline', () => {
@@ -10,9 +9,9 @@ describe('HomeHero', () => {
     expect(headings[0]).toHaveTextContent('Healthcare, as it should be.')
   })
 
-  it('links Ask Myra to email and See how it works to the how section', () => {
+  it('opens the intake form from Ask Myra and links See how it works to the how section', () => {
     render(<HomeHero />)
-    expect(screen.getByRole('link', { name: 'Ask Myra →' })).toHaveAttribute('href', MAILTO.ask)
+    expect(screen.getByRole('button', { name: 'Ask Myra →' })).toHaveAttribute('aria-haspopup', 'dialog')
     expect(screen.getByRole('link', { name: 'See how it works' })).toHaveAttribute('href', '/#how')
   })
 

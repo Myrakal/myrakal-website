@@ -1,4 +1,4 @@
-import { MAILTO } from '@/lib/contact'
+import { IntakeButton } from '@/components/site/IntakeButton'
 
 export function CallToAction() {
   return (
@@ -9,7 +9,7 @@ export function CallToAction() {
           <p className="mt-3 text-lg text-[#b9b2aa]">Comparing is free. We only charge when we book.</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a href={MAILTO.ask} className="rounded-[10px] bg-white px-7 py-[18px] text-[17px] font-semibold text-claret">Ask Myra →</a>
+          <IntakeButton location="closing" className="rounded-[10px] bg-white px-7 py-[18px] text-[17px] font-semibold text-claret" />
           <a href="/business" className="rounded-[10px] border-[1.5px] border-white px-7 py-[18px] text-[17px] font-semibold text-white">For employers</a>
         </div>
       </div>

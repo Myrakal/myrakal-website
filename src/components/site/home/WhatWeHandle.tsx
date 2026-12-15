@@ -1,4 +1,4 @@
-import { MAILTO } from '@/lib/contact'
+import { IntakeButton } from '@/components/site/IntakeButton'
 
 const GROUPS: [string, string[]][] = [
   ['Everyday', ['Doctor visits', 'Physicals', 'Urgent care', 'Lab work', 'Vaccines']],
@@ -39,7 +39,7 @@ export function HomeWhatWeHandle() {
         <p className="m-0 text-base">
           <b>Not on the list?</b> <span className="text-stone">Ask anyway. If it has a price, we can shop it.</span>
         </p>
-        <a href={MAILTO.ask} className="font-semibold text-claret">Ask Myra →</a>
+        <IntakeButton location="what-we-handle" className="font-semibold text-claret" />
       </div>
     </>
   )

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import monogram from '@/assets/myrakal-logo-ink.svg'
-import { MAILTO } from '@/lib/contact'
+import { IntakeButton } from '@/components/site/IntakeButton'
 import s from './Hero.module.css'
 
 const SUMMARY = 'Text conversation with Myra: a patient says the hospital quoted $2,400 for a knee MRI. Myra finds Marlowe Imaging for $450 and Ashby MRI Center for $520, then books Marlowe for Thursday at 9:00, saving $1,950.'
@@ -93,7 +93,7 @@ export function HomeHero() {
         <h1 className="mt-6 text-[48px] md:text-[60px] leading-[1.02] font-medium tracking-[-0.03em]">Healthcare,<br /> as it should be.</h1>
         <p className="mt-5 max-w-[480px] text-[22px] leading-[1.4] tracking-[-0.01em] text-stone">Real prices from Chicago doctors we work with directly. Just ask, and we handle everything from intake to your last follow-up.</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={MAILTO.ask} className="rounded-[10px] bg-claret px-7 py-[18px] text-[17px] font-semibold text-white shadow-[0_6px_18px_rgba(138,28,43,.28)] transition-colors hover:bg-claret-dark">Ask Myra →</a>
+          <IntakeButton location="hero" className="rounded-[10px] bg-claret px-7 py-[18px] text-[17px] font-semibold text-white shadow-[0_6px_18px_rgba(138,28,43,.28)] transition-colors hover:bg-claret-dark" />
           <a href="/#how" className="rounded-[10px] border-[1.5px] border-coal bg-white px-7 py-[18px] text-[17px] font-semibold text-coal">See how it works</a>
         </div>
         <p className="mt-5 font-plex text-xs tracking-[.02em] text-stone">
