@@ -14,6 +14,6 @@ describe('SavingsCharts', () => {
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(captions)
     for (const l of ['2026 plan year', '2027 plan year', 'All in one year', 'Extractions', 'Final teeth']) expect(screen.getByText(l)).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /back interest is charged/ })).toBeInTheDocument()
-    expect(container.textContent).not.toContain('—')
+    expect(container.textContent).not.toContain('\u2014')
   })
 })
