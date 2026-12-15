@@ -34,6 +34,6 @@ describe('QuoteHero', () => {
 
   it('uses no em dashes', () => {
     const { container } = render(<QuoteHero />)
-    expect(container.textContent).not.toContain('—')
+    expect(container.textContent).not.toContain('\u2014')
   })
 })
