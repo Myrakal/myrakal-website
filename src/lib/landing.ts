@@ -14,7 +14,7 @@ export const landingMetadata = (c: Landing): Metadata => ({ title: c.title, desc
 export const QUOTE: Landing = {
   path: '/quote',
   title: 'Got a quote for a big procedure? | Myrakal',
-  description: 'Send Myrakal your quote for dental implants, weight loss surgery or another big procedure. We check your coverage, compare fair all-in prices and run every step.',
+  description: 'Got a quote for implants, weight loss surgery or another big procedure? Myrakal handles the money and the logistics, from coverage and financing to every bill.',
   h1: 'Got a quote for a big procedure? Let us take it from here.',
   sub: 'Implants, weight loss surgery, orthopedic and more, over $5,000. We handle the money and the logistics: coverage, real prices, financing, booking and every bill. Options in 24 hours.',
   cta: 'Send us your quote →',
