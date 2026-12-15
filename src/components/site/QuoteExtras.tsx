@@ -1,15 +1,20 @@
+import type { CSSProperties } from 'react'
+
+import styles from './QuoteExtras.module.css'
+
 const FEED = [
-  ['Mon 9:12', 'Quote received: full arch, upper, $34,000'],
-  ['Mon 9:40', 'Plan checked: $1,500 of dental benefit left this year, $1,500 more on Jan 1'],
-  ['Mon 1:15', 'Records requested from your dentist'],
-  ['Mon 4:30', '6 all-in prices compared near you'],
-  ['Tue 8:30', 'Case Plan ready: 3 vetted options, lowest $27,900 all-in'],
+  ['9:12', 'Quote in: full arch, $34,000'],
+  ['9:40', 'Plan checked: $1,500 left, $1,500 more Jan 1'],
+  ['1:15', 'Records requested'],
+  ['4:30', '6 all-in prices compared'],
+  ['Tue', 'Case Plan ready: lowest $27,900 all-in'],
 ]
 const WHY = [
-  ['Hours, not weeks.', 'Myra checks coverage, requests records and compares quotes at the same time, so your options come back in 24 hours.'],
-  ['Real prices, not estimates.', 'Every quote and final bill we see goes into our price data, so your quote is checked against what people actually paid.'],
-  ['Nothing slips.', 'Myra tracks every appointment, approval deadline and bill, and texts you before anything is due.'],
+  ['Hours, not weeks.', 'Coverage, records and quotes, checked at once.'],
+  ['Real prices, not estimates.', 'Your quote, checked against what people actually paid.'],
+  ['Nothing slips.', 'Every appointment, deadline and bill tracked. A text before anything is due.'],
 ]
+const at = (i: number) => ({ '--i': i }) as CSSProperties
 const COMPARE = [
   ['Time to your options', 'Weeks of calls', 'Days', '24 hours'],
   ['What it costs you', 'Your time', 'Billed by the hour', 'One fee, shown upfront'],
@@ -25,14 +30,14 @@ export function Feed() {
         <span className="rounded-full bg-[#f3e6e8] px-2 py-[3px] font-plex text-[10px] text-claret">SAMPLE, NOT A REAL PATIENT</span>
       </figcaption>
       <ol className="m-0 mt-3 flex list-none flex-col gap-2.5 p-0">
-        {FEED.map(([time, text]) => (
-          <li key={time} className="flex gap-3 text-[15px] leading-snug">
-            <span className="w-[62px] flex-none pt-0.5 font-plex text-[11px] text-stone">{time}</span>
+        {FEED.map(([time, text], i) => (
+          <li key={text} style={at(i)} className={`flex gap-3 text-[15px] leading-snug ${styles.step}`}>
+            <span className="w-[36px] flex-none pt-0.5 font-plex text-[11px] text-stone">{time}</span>
             <span>{text}</span>
           </li>
         ))}
       </ol>
-      <p className="mt-4 rounded-lg border border-claret bg-[#fbf7f7] px-3.5 py-2.5 text-[15px] font-semibold text-claret">Needs you: pick an option</p>
+      <p style={at(FEED.length)} className={`mt-4 rounded-lg border border-claret bg-[#fbf7f7] px-3.5 py-2.5 text-[15px] font-semibold text-claret ${styles.step}`}>Needs you: pick an option</p>
     </figure>
   )
 }
@@ -44,7 +49,7 @@ export function Why() {
         <h2 id="why" className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] md:text-4xl">Not another concierge.{' '}<br /><span className="text-[#e39aa3]">Myra does the legwork. A person checks it.</span></h2>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {WHY.map(([title, body]) => (
-            <div key={title} className="border-t border-[#3a3430] pt-5">
+            <div key={title} className={`border-t border-[#3a3430] pt-5 ${styles.reveal}`}>
               <h3 className="text-xl font-semibold">{title}</h3>
               <p className="mt-2 leading-relaxed text-[#b9b2aa]">{body}</p>
             </div>
@@ -66,7 +71,7 @@ export function Compare() {
         </thead>
         <tbody>
           {COMPARE.map(([row, ...cells]) => (
-            <tr key={row} className="border-t border-line">
+            <tr key={row} className={`border-t border-line ${styles.reveal}`}>
               <th scope="row" className="px-2 py-3.5 font-semibold md:px-4">{row}</th>
               {cells.map((cell, i) => <td key={i} className={`px-2 py-3.5 md:px-4 ${i === 2 ? 'bg-[#f3e6e8] font-semibold text-claret' : 'text-stone'}`}>{cell}</td>)}
             </tr>
