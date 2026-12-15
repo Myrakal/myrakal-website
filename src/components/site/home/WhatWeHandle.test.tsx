@@ -1,6 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
 import { HomeWhatWeHandle } from '@/components/site/home/WhatWeHandle'
-import { MAILTO } from '@/lib/contact'
 
 describe('HomeWhatWeHandle', () => {
   beforeEach(() => render(<HomeWhatWeHandle />))
@@ -43,6 +42,6 @@ describe('HomeWhatWeHandle', () => {
 
   it('invites anything not on the list', () => {
     expect(screen.getByText(/If it has a price, we can shop it\./)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Ask Myra →' })).toHaveAttribute('href', MAILTO.ask)
+    expect(screen.getByRole('button', { name: 'Ask Myra →' })).toHaveAttribute('aria-haspopup', 'dialog')
   })
 })

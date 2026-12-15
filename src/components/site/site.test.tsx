@@ -25,7 +25,7 @@ describe('site navigation', () => {
     expect(within(nav).getByRole('link', { name: /employers/i })).toHaveAttribute('href', '/business')
     expect(within(nav).getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog')
     expect(within(nav).getByRole('link', { name: 'Blog' })).not.toHaveClass('hidden')
-    expect(within(nav).getByRole('link', { name: /Ask Myra/ })).toHaveAttribute('href', MAILTO.ask)
+    expect(within(nav).getByRole('button', { name: /Ask Myra/ })).toHaveAttribute('aria-haspopup', 'dialog')
   })
 })
 
@@ -88,7 +88,7 @@ describe('homepage shell', () => {
   it('ends with an Ask Myra call to action', () => {
     render(<Home />)
     const cta = screen.getByRole('region', { name: 'Need care? Just ask.' })
-    expect(within(cta).getByRole('link', { name: /Ask Myra/ })).toHaveAttribute('href', MAILTO.ask)
+    expect(within(cta).getByRole('button', { name: /Ask Myra/ })).toHaveAttribute('aria-haspopup', 'dialog')
     expect(within(cta).getByRole('link', { name: /For employers/ })).toHaveAttribute('href', '/business')
   })
 })
