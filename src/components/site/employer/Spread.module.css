@@ -1,0 +1,7 @@
+.bar {
+  animation: grow 1.1s ease-out both;
+}
+
+@keyframes grow {
+  from { width: 0 }
+}
