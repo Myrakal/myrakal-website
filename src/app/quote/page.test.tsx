@@ -31,18 +31,18 @@ describe('/quote landing page', () => {
 })
 
 describe('/quote shows what the automation does', () => {
-  it('shows a labelled sample case feed with a step that needs the patient', () => {
+  it('shows a case feed covering money and logistics, ending on a step that needs the patient', () => {
     render(<Quote />)
-    const feed = screen.getByRole('figure', { name: /Myra on a sample case/ })
-    expect(within(feed).getByText('SAMPLE, NOT A REAL PATIENT')).toBeInTheDocument()
+    const feed = screen.getByRole('figure', { name: /Myra on a case/ })
+    expect(within(feed).getByText(/payment plans compared/)).toBeInTheDocument()
     expect(within(feed).getAllByRole('listitem').length).toBeGreaterThanOrEqual(4)
     expect(within(feed).getByText(/Needs you/)).toBeInTheDocument()
   })
 
-  it('explains why it is not a concierge in three points', () => {
+  it('leads the not-a-concierge points with money and logistics', () => {
     render(<Quote />)
     const why = screen.getByRole('region', { name: /not another concierge/i })
-    expect(within(why).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Hours, not weeks.', 'Real prices, not estimates.', 'Nothing slips.'])
+    expect(within(why).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['The money, sorted.', 'The logistics, handled.', 'Real prices, not estimates.'])
   })
 
   it('compares doing it yourself, a patient advocate and Myrakal', () => {
