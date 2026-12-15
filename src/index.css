@@ -167,8 +167,10 @@
   }
 }
 @keyframes myr-pulse { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
+@keyframes myr-rise { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
 
 .myr .myr-pulse { animation: myr-pulse 2.6s ease-in-out infinite }
+.myr .myr-pop { animation: myr-rise .35s ease-out both }
 
 @media (prefers-reduced-motion: reduce) {
   .myr, .myr * { animation: none !important; transition: none !important }

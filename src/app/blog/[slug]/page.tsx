@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import monogram from '@/assets/myrakal-logo-ink.svg'
 import { JsonLd } from '@/components/JsonLd'
 import { WhyIStartedMyrakal } from '@/components/site/blog/WhyIStartedMyrakal'
+import { OfferPopup } from '@/components/site/OfferPopup'
 import { SitePage } from '@/components/site/SitePage'
 import { formatDate, getPost, POSTS } from '@/lib/blog'
 import { IntakeButton } from '@/components/site/IntakeButton'
@@ -86,6 +87,7 @@ export default async function BlogPost({ params }: Props) {
           <IntakeButton location="blog" className="rounded-[10px] bg-white px-[22px] py-3.5 text-base font-semibold text-claret hover:text-claret-dark" />
         </div>
       </article>
+      <OfferPopup />
     </SitePage>
   )
 }
