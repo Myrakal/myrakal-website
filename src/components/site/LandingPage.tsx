@@ -21,7 +21,7 @@ export function LandingPage({ c }: { c: Landing }) {
       </section>
       <section aria-labelledby="how" className="mx-auto max-w-[1080px] px-6 pb-14">
         <h2 id="how" className={H2}>How it works</h2>
-        <ol aria-label="How it works" className="mt-8 grid gap-4 md:grid-cols-3">
+        <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {c.steps.map(([title, body], i) => (
             <li key={title} className="rounded-lg border border-line bg-white p-6">
               <p className="font-plex text-xs text-claret">Step {i + 1}</p>

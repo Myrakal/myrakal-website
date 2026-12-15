@@ -13,7 +13,7 @@ describe('/quote landing page', () => {
 
   it('shows the three steps, the keep-your-provider option and the fee line', () => {
     render(<Quote />)
-    expect(within(screen.getByRole('list', { name: 'How it works' })).getAllByRole('listitem')).toHaveLength(3)
+    expect(within(within(screen.getByRole('region', { name: 'How it works' })).getAllByRole('list')[0]).getAllByRole('listitem')).toHaveLength(3)
     expect(screen.getByRole('heading', { name: 'Already have a doctor or dentist?' })).toBeInTheDocument()
     expect(screen.getByText(/Comparing is free\./)).toBeInTheDocument()
   })
