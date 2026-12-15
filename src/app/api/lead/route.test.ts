@@ -39,24 +39,26 @@ it('sends a generic Lead with only the ad click to the Conversions API', async (
 
 it('does nothing without a token', async () => {
   delete process.env.META_CAPI_TOKEN
-  const res = await call({ fbclid: 'abc' })
+  const res = await call({ fbclid: 'abc', fbclidAt: Date.now() })
   expect(res.status).toBe(204)
   expect(fetchMock).not.toHaveBeenCalled()
 })
 
-it('sends nothing for visitors who did not come from a Meta ad', async () => {
+it('sends nothing for visitors who did not come from a recent Meta ad', async () => {
   expect((await call({ email: 'a@b.co' })).status).toBe(204)
-  await call({ fbclid: '<script>' })
+  await call({ fbclid: '<script>', fbclidAt: Date.now() })
+  await call({ fbclid: 'abc', fbclidAt: Date.now() - 8 * 86_400_000 })
+  await call({ fbclid: 'abc' })
   expect(fetchMock).not.toHaveBeenCalled()
 })
 
 it('still answers 204 when Meta fails', async () => {
   fetchMock.mockImplementationOnce(async () => { throw new Error('down') })
-  expect((await call({ fbclid: 'abc' })).status).toBe(204)
+  expect((await call({ fbclid: 'abc', fbclidAt: Date.now() })).status).toBe(204)
 })
 
 it('refuses other sites', async () => {
-  expect((await call({ fbclid: 'abc' }, 'https://evil.example')).status).toBe(403)
+  expect((await call({ fbclid: 'abc', fbclidAt: Date.now() }, 'https://evil.example')).status).toBe(403)
   expect(fetchMock).not.toHaveBeenCalled()
 })
 
@@ -68,7 +70,7 @@ it('handles a null body', async () => {
 it('logs when Meta rejects the event', async () => {
   const log = jest.spyOn(console, 'error').mockImplementation(() => {})
   fetchMock.mockImplementationOnce(async () => new Response('bad token', { status: 400 }))
-  expect((await call({ fbclid: 'abc' })).status).toBe(204)
+  expect((await call({ fbclid: 'abc', fbclidAt: Date.now() })).status).toBe(204)
   expect(log).toHaveBeenCalledWith('Meta Conversions API', 400, 'bad token')
   log.mockRestore()
 })

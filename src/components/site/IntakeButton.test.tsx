@@ -70,7 +70,7 @@ describe('IntakeButton', () => {
 
   it('reports a lead with only the ad click id for visitors from a Meta ad', async () => {
     localStorage.setItem('fbclid', 'clk1')
-    localStorage.setItem('fbclid_at', '1700000000000')
+    localStorage.setItem('fbclid_at', String(Date.now() - 60_000))
     ;(global.fetch as jest.Mock).mockResolvedValue({ ok: true })
     const dialog = open()
     fill(dialog)
@@ -79,7 +79,7 @@ describe('IntakeButton', () => {
     expect(url).toBe('/api/lead')
     const body = JSON.parse(init.body)
     expect(Object.keys(body).sort()).toEqual(['eventId', 'fbclid', 'fbclidAt'])
-    expect(body).toMatchObject({ fbclid: 'clk1', fbclidAt: 1700000000000 })
+    expect(body).toMatchObject({ fbclid: 'clk1', fbclidAt: expect.any(Number) })
     expect(init.body).not.toMatch(/Bariatric|60614|Ana Ruiz|hero|3125550100|@/)
   })
 

@@ -14,6 +14,12 @@ describe('utm', () => {
     expect(readFbclid()).toEqual({ fbclid: 'clk1', fbclidAt: expect.any(Number) })
   })
 
+  it('forgets a Meta ad click after 7 days', () => {
+    localStorage.setItem('fbclid', 'old')
+    localStorage.setItem('fbclid_at', String(Date.now() - 8 * 86_400_000))
+    expect(readFbclid()).toEqual({ fbclid: '', fbclidAt: 0 })
+  })
+
   it('keeps earlier tags when a later page has none', () => {
     saveUtm('?utm_source=meta')
     saveUtm('')

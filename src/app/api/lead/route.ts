@@ -1,5 +1,5 @@
 const PIXEL_ID = '1418708850108880'
-const HOSTS = ['myrakal.com', 'www.myrakal.com', 'localhost']
+const HOSTS = ['myrakal.com', 'www.myrakal.com', ...(process.env.NODE_ENV === 'production' ? [] : ['localhost'])]
 const DAY = 86_400_000
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
 const done = (status = 204) => new Response(null, { status })
@@ -20,8 +20,8 @@ export async function POST(req: Request) {
   const body = raw && typeof raw === 'object' ? raw : {}
   const fbclid = /^[\w-]{1,500}$/.test(str(body.fbclid)) ? str(body.fbclid) : ''
   if (!fbclid) return done()
-  const seen = Number(body.fbclidAt)
-  const clickedAt = seen > Date.now() - 90 * DAY && seen <= Date.now() ? seen : Date.now()
+  const clickedAt = Number(body.fbclidAt)
+  if (!(clickedAt > Date.now() - 7 * DAY && clickedAt <= Date.now())) return done()
   const eventId = /^[\w-]{1,64}$/.test(str(body.eventId)) ? str(body.eventId) : undefined
   const user_data = {
     fbc: `fb.1.${clickedAt}.${fbclid}`,

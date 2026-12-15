@@ -17,7 +17,9 @@ export function saveUtm(search: string) {
 
 export function readFbclid() {
   try {
-    return { fbclid: localStorage.getItem('fbclid') ?? '', fbclidAt: Number(localStorage.getItem('fbclid_at')) || 0 }
+    const fbclidAt = Number(localStorage.getItem('fbclid_at')) || 0
+    if (Date.now() - fbclidAt > 7 * 86_400_000) return { fbclid: '', fbclidAt: 0 }
+    return { fbclid: localStorage.getItem('fbclid') ?? '', fbclidAt }
   } catch {
     return { fbclid: '', fbclidAt: 0 }
   }
