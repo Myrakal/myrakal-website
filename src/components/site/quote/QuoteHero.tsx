@@ -6,7 +6,7 @@ import { InView } from '@/components/site/quote/InView'
 import styles from './QuoteHero.module.css'
 
 const CASES = ['Dental implants and full-mouth work', 'Bariatric surgery', 'Knee, hip and spine surgery', 'Cosmetic surgery', 'IVF and fertility', 'Other big procedures']
-const CARD_LABEL = 'A $24,000 dental quote for a full upper arch, marked up by Myrakal: implants cut from $12,000 to $9,600 at a vetted office, the hybrid denture from $7,800 to $6,400, and $3,000 from the dental plan split across two plan years. New total $17,200, or $1,433 a month at 0% for 12 months. $6,800 less, with extractions booked.'
+const CARD_LABEL = 'Example: a $24,000 dental quote for a full upper arch, marked up by Myrakal: implants cut from $12,000 to $9,600 at a vetted office, the hybrid denture from $7,800 to $6,400, and $3,000 from the dental plan split across two plan years. New total $17,200, or $1,433 a month at 0% for 12 months. $6,800 less, with extractions booked.'
 const d = (s: number) => ({ '--d': `${s}s` }) as CSSProperties
 const note = `${styles.nt} mt-1.5 inline-block font-tight text-[15px] font-bold text-claret`
 
@@ -29,7 +29,7 @@ function QuoteCard() {
       <div aria-hidden="true" className="-rotate-[1.2deg] rounded-md bg-white px-8 pt-8 pb-7 font-plex text-sm text-[#2b2622] shadow-[0_1px_0_#e6e2dc,0_30px_70px_rgba(21,18,15,.14)]">
         <div className="flex justify-between gap-3 border-b border-dashed border-[#cfc9c1] pb-3.5">
           <div><div className="text-[15px] font-medium">Lakeview Dental Group</div><div className="mt-1 text-[#6e6862]">Treatment plan, full arch upper</div></div>
-          <div className="text-right text-[#6e6862]">Page 1 of 1</div>
+          <div className="text-right font-tight text-xs font-semibold text-claret">Example</div>
         </div>
         <div className="flex flex-col gap-4 py-[18px]">
           <Row item="Extractions (6)" price="$1,800" />
