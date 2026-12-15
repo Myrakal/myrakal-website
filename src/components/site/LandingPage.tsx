@@ -1,6 +1,8 @@
 import { IntakeButton } from '@/components/site/IntakeButton'
+import { Compare, Feed, Why } from '@/components/site/QuoteExtras'
 import { SitePage } from '@/components/site/SitePage'
 import type { Landing } from '@/lib/landing'
+import styles from './QuoteExtras.module.css'
 
 const PRIMARY = 'rounded-[10px] bg-claret px-7 py-[18px] text-[17px] font-semibold text-white shadow-[0_6px_18px_rgba(138,28,43,.28)] transition-colors hover:bg-claret-dark'
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-claret'
@@ -10,20 +12,24 @@ export function LandingPage({ c }: { c: Landing }) {
   const location = `${c.path.slice(1)}-page`
   return (
     <SitePage>
-      <section className="mx-auto max-w-[1080px] px-6 pt-20 pb-14 md:pt-24">
+      <section className="mx-auto flex max-w-[1080px] flex-wrap items-center gap-12 px-6 pt-20 pb-14 md:pt-24">
+        <div className="min-w-0 flex-[1_1_460px]">
         <p className="inline-flex items-center gap-2 rounded-full border border-[#dedad4] bg-white px-3 py-1.5 font-plex text-xs text-[#57514b]">
           <span className="size-1.5 rounded-full bg-claret" />Now booking in Chicagoland
         </p>
-        <h1 className="mt-6 max-w-[820px] text-[40px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[56px]">{c.h1}</h1>
+        <h1 className="mt-6 text-[40px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[52px]">{c.h1}</h1>
         <p className="mt-5 max-w-[620px] text-xl leading-[1.45] text-stone">{c.sub}</p>
         <IntakeButton location={location} procedure={c.procedure} className={`mt-8 ${PRIMARY} ${FOCUS}`}>{c.cta}</IntakeButton>
-        <p className="mt-4 text-sm text-stone">Comparing is free. You pay Myrakal only when you book, and our fee is always shown separately from the {c.provider} price.</p>
+        <p className="mt-4 max-w-[520px] text-sm text-stone">Comparing is free. One fee when you book, shown apart from the {c.provider} price.</p>
+        </div>
+        <Feed />
       </section>
-      <section aria-labelledby="how" className="mx-auto max-w-[1080px] px-6 pb-14">
+      <Why />
+      <section aria-labelledby="how" className="mx-auto max-w-[1080px] px-6 pt-14 pb-14">
         <h2 id="how" className={H2}>How it works</h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {c.steps.map(([title, body], i) => (
-            <li key={title} className="rounded-lg border border-line bg-white p-6">
+            <li key={title} className={`rounded-lg border border-line bg-white p-6 ${styles.reveal}`}>
               <p className="font-plex text-xs text-claret">Step {i + 1}</p>
               <p className="mt-2 text-lg font-semibold">{title}</p>
               <p className="mt-1.5 leading-normal text-stone">{body}</p>
@@ -38,13 +44,8 @@ export function LandingPage({ c }: { c: Landing }) {
           <IntakeButton location={`${location}-keep`} procedure={c.procedure} className={`font-semibold text-claret hover:text-claret-dark ${FOCUS}`}>Get logistics help →</IntakeButton>
         </div>
       </section>
-      <section aria-labelledby="handle" className="mx-auto max-w-[1080px] px-6 pb-14">
-        <h2 id="handle" className={H2}>What we handle</h2>
-        <ul className="mt-8 grid gap-3 md:grid-cols-2">
-          {c.handle.map((item) => <li key={item} className="rounded-lg border border-line bg-white px-5 py-4">{item}</li>)}
-        </ul>
-        <p className="mt-6 max-w-[720px] text-sm text-stone">{c.trust}</p>
-      </section>
+      <Compare />
+      <p className="mx-auto max-w-[1080px] px-6 pb-10 text-sm text-stone">{c.trust}</p>
       <section className="mx-auto max-w-[1080px] px-6 pb-16 md:pb-[88px]">
         <div className="flex flex-wrap items-center justify-between gap-8 rounded-xl bg-coal px-7 py-12 text-paper md:px-12">
           <div>
