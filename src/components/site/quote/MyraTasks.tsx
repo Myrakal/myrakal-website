@@ -1,3 +1,5 @@
+import { InView } from '@/components/site/quote/InView'
+
 import styles from './Myra.module.css'
 
 const icons = {
@@ -20,15 +22,15 @@ const tasks: [keyof typeof icons, string, string, string][] = [
 
 export function MyraTasks() {
   return (
-    <section id="how" className="bg-coal text-paper">
+    <section id="how" aria-labelledby="myra-title" className="scroll-mt-24 bg-coal text-paper">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-14 px-6 py-[104px]">
         <div className="min-w-0 flex-[1_1_340px]">
-          <h2 className="m-0 text-[52px] leading-[1.02] font-bold tracking-[-1.5px]">Myra works your whole case at once.</h2>
+          <h2 id="myra-title" className="m-0 text-[40px] leading-[1.02] md:text-[52px] font-bold tracking-[-1.5px]">Myra works your whole case at once.</h2>
           <p className="mt-5 max-w-[380px] text-lg leading-normal text-[#b9b2aa]">
             Portals, phone calls and price data in parallel. A person checks it before it reaches you.
           </p>
         </div>
-        <div className="min-w-0 flex-[1_1_600px] overflow-hidden rounded-[18px] border border-[#3a3430] bg-[#1d1a17]">
+        <InView className="min-w-0 flex-[1_1_600px] overflow-hidden rounded-[18px] border border-[#3a3430] bg-[#1d1a17]">
           <div className="flex items-center justify-between gap-3 border-b border-[#3a3430] px-5 py-4">
             <span className="flex items-center gap-2.5 font-semibold">
               <span className={`${styles.live} size-2 rounded-full bg-[#7fc29b]`} />
@@ -38,11 +40,11 @@ export function MyraTasks() {
           </div>
           <ol className="m-0 list-none p-0">
             {tasks.map(([icon, task, src, done], n) => (
-              <li key={task} className="flex items-center gap-4 border-b border-[#2a2622] px-5 py-4">
+              <li key={task} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[#2a2622] px-5 py-4">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e39aa3" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="flex-none">
                   <path d={icons[icon]} />
                 </svg>
-                <div className="min-w-0 flex-auto">
+                <div className="min-w-0 flex-[1_1_200px]">
                   <div className="flex flex-wrap justify-between gap-3">
                     <span className="font-semibold">{task}</span>
                     <span className="text-sm text-[#8f877e]">{src}</span>
@@ -51,7 +53,7 @@ export function MyraTasks() {
                     <div className={styles.bar} style={{ animationDelay: `${0.3 + n * 0.5}s` }} />
                   </div>
                 </div>
-                <span className={`${styles.pop} min-w-[170px] flex-none text-right text-sm font-semibold text-[#7fc29b]`} style={{ animationDelay: `${1.9 + n * 0.5}s` }}>
+                <span className={`${styles.pop} basis-full pl-[38px] text-sm sm:basis-auto sm:min-w-[170px] sm:flex-none sm:pl-0 sm:text-right font-semibold text-[#7fc29b]`} style={{ animationDelay: `${1.9 + n * 0.5}s` }}>
                   {done}
                 </span>
               </li>
@@ -63,7 +65,7 @@ export function MyraTasks() {
             </svg>
             Reviewed by a person. Case Plan sent.
           </div>
-        </div>
+        </InView>
       </div>
     </section>
   )

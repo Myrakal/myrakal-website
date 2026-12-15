@@ -11,7 +11,7 @@ export function Jargon() {
   return (
     <section className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-12 px-6 pt-[104px]">
       <div className="min-w-0 flex-[1_1_340px]">
-        <h2 className="m-0 text-[52px] leading-[1.02] font-bold tracking-[-1.5px]">You don&apos;t need to be a healthcare expert.</h2>
+        <h2 className="m-0 text-[40px] leading-[1.02] md:text-[52px] font-bold tracking-[-1.5px]">You don&apos;t need to be a healthcare expert.</h2>
         <p className="mt-5 max-w-[400px] text-lg leading-normal text-[#4a443f]">
           Myra reads the codes, forms and fine print, and tells you what they mean.
         </p>
