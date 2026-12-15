@@ -1,7 +1,7 @@
 import { JsonLd } from '@/components/JsonLd'
 
 const FAQ = [
-  ['Do we have to change our plan?', 'No. Myrakal works on the plan you already have, self-funded or ICHRA. Your administrator, broker and network stay the same.'],
+  ['Do we have to change our plan?', 'No. On a self-funded plan, your administrator, broker and network stay the same. With ICHRA, employees keep the individual plans they chose, and we work alongside your ICHRA platform.'],
   ['What do we see?', "Quoted vs paid for every case, total savings and how employees rated it. Never an individual's health details."],
   ['What does it cost?', 'The pilot is priced per case and agreed upfront. We never take money from doctors, hospitals or other providers.'],
   ['Where do you start?', 'Chicago and Illinois employers first, plus ICHRA platforms with members here.'],

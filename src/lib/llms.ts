@@ -14,12 +14,12 @@ Myrakal is not a medical provider and does not diagnose or treat. Information on
 - Myrakal compares providers on price and quality checks, and a licensed physician reviews every plan
 - Comparing is free. Pick an option and Myrakal books it and handles the bills, for one case fee shown before booking
 - The Myrakal Index is coming soon
-- Myrakal for employers is coming soon
+- Myrakal for employers runs employees' big procedures for self-funded plans and ICHRA employers, starting with a 60-day pilot
 
 ## Pages
 
 - [Home](${SITE}): overview
-- [Business](${SITE}/business): Myrakal for employers, coming soon
+- [Business](${SITE}/business): Myrakal for employers, 60-day pilots for self-funded plans and ICHRA employers
 - [Blog](${SITE}/blog): notes from the Myrakal team
 - [Why I started Myrakal](${SITE}/blog/why-i-started-myrakal): the founder on why Myrakal exists
 - [Privacy](${SITE}/privacy): how Myrakal handles your information
