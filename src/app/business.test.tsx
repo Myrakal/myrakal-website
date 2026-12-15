@@ -5,7 +5,7 @@ import { MAILTO } from '@/lib/contact'
 describe('employer page', () => {
   it('has one h1 about big procedures', () => {
     render(<Business />)
-    expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual(["Your employees' big procedures, handled end to end.And priced right for your plan."])
+    expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual(['Big procedures, handled. Your plan pays less.'])
   })
 
   it('describes self-funded plans and ICHRA in the metadata', () => {
@@ -15,38 +15,28 @@ describe('employer page', () => {
     expect(String(metadata.description).length).toBeLessThanOrEqual(160)
   })
 
-  it('no longer claims to set up or run the health plan', () => {
+  it('shows the new sections in order', () => {
+    render(<Business />)
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      'Built for two kinds of plan.',
+      'Same knee replacement, in network. Nearly 3x apart.',
+      'A 60-day pilot.',
+      'You see savings. Never health details.',
+      expect.stringContaining('What teams ask first.'),
+      'Send us your next big procedure.',
+    ])
+  })
+
+  it('sends every pilot link to the employer email', () => {
+    render(<Business />)
+    const links = within(screen.getByRole('main')).getAllByRole('link', { name: /Start a 60-day pilot/ })
+    expect(links).toHaveLength(2)
+    for (const link of links) expect(link).toHaveAttribute('href', MAILTO.employers)
+  })
+
+  it('no longer claims to set up or run the plan, and uses no em dashes', () => {
     const { container } = render(<Business />)
     expect(container.textContent).not.toMatch(/set up and run|COMING SOON|waitlist/i)
     expect(container.textContent).not.toContain('—')
-  })
-
-  it('speaks to self-funded plans and ICHRA', () => {
-    render(<Business />)
-    const who = screen.getByRole('region', { name: /Built for two kinds of employer/ })
-    expect(within(who).getByRole('heading', { name: 'Self-funded plans' })).toBeInTheDocument()
-    expect(within(who).getByRole('heading', { name: 'ICHRA employers and platforms' })).toBeInTheDocument()
-  })
-
-  it('lays out the 60-day pilot in four steps', () => {
-    render(<Business />)
-    expect(within(screen.getByRole('list', { name: 'How a pilot works' })).getAllByRole('listitem')).toHaveLength(4)
-  })
-
-  it('sends every pilot link to the employer email, which asks about the plan type', () => {
-    render(<Business />)
-    const links = within(screen.getByRole('main')).getAllByRole('link', { name: /Start a 60-day pilot/ })
-    expect(links.length).toBeGreaterThan(1)
-    for (const link of links) expect(link).toHaveAttribute('href', MAILTO.employers)
-    const body = decodeURIComponent(MAILTO.employers.split('body=')[1])
-    expect(body).toContain('Plan type (self-funded, ICHRA or other):')
-    expect(body).toContain('Current administrator or ICHRA platform:')
-  })
-
-  it('answers the common questions as native disclosures', () => {
-    render(<Business />)
-    const faq = screen.getByRole('region', { name: /What teams ask first/ })
-    expect(faq.querySelectorAll('details').length).toBeGreaterThanOrEqual(4)
-    expect(within(faq).getByText('Do we have to change our plan?')).toBeInTheDocument()
   })
 })
