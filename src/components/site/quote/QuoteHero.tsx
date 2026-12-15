@@ -6,7 +6,7 @@ import { InView } from '@/components/site/quote/InView'
 import styles from './QuoteHero.module.css'
 
 const CASES = ['Dental implants and full-mouth work', 'Bariatric surgery', 'Knee, hip and spine surgery', 'Cosmetic surgery', 'IVF and fertility', 'Other big procedures']
-const CARD_LABEL = 'A $24,000 dental quote for a full upper arch, marked up by Myrakal: implants cut from $12,000 to $9,600 at a vetted office, the hybrid denture from $7,800 to $6,400, and $3,000 from the dental plan split across two plan years. New total $17,200, or $1,433 a month at 0% for 12 months. $6,800 less, with extractions booked.'
+const CARD_LABEL = 'Example: a $24,000 dental quote for a full upper arch, marked up by Myrakal: implants cut from $12,000 to $9,600 at a vetted office, the hybrid denture from $7,800 to $6,400, and $3,000 from the dental plan split across two plan years. New total $17,200, or $1,433 a month at 0% for 12 months. $6,800 less, with extractions booked.'
 const d = (s: number) => ({ '--d': `${s}s` }) as CSSProperties
 const note = `${styles.nt} mt-1.5 inline-block font-tight text-[15px] font-bold text-claret`
 
@@ -29,7 +29,7 @@ function QuoteCard() {
       <div aria-hidden="true" className="-rotate-[1.2deg] rounded-md bg-white px-8 pt-8 pb-7 font-plex text-sm text-[#2b2622] shadow-[0_1px_0_#e6e2dc,0_30px_70px_rgba(21,18,15,.14)]">
         <div className="flex justify-between gap-3 border-b border-dashed border-[#cfc9c1] pb-3.5">
           <div><div className="text-[15px] font-medium">Lakeview Dental Group</div><div className="mt-1 text-[#6e6862]">Treatment plan, full arch upper</div></div>
-          <div className="text-right text-[#6e6862]">Page 1 of 1</div>
+          <div className="text-right font-tight text-xs font-semibold text-claret">Example</div>
         </div>
         <div className="flex flex-col gap-4 py-[18px]">
           <Row item="Extractions (6)" price="$1,800" />
@@ -58,16 +58,16 @@ function QuoteCard() {
   )
 }
 
-export function QuoteHero() {
+export function QuoteHero({ page = 'quote', title = "Send us the quote. We'll handle the money and the logistics." }: { page?: string; title?: string }) {
   return (
     <>
       <section className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-14 px-6 pt-12 pb-24">
         <div className="min-w-0 flex-[1_1_460px]">
           <p className="mb-5 flex items-center gap-2 text-[15px] text-[#57514b]"><span className={`${styles.live} size-2 rounded-full bg-claret`} />Now taking cases in Chicagoland</p>
-          <h1 className="text-[44px] leading-[0.98] font-extrabold tracking-[-2.5px] md:text-[72px]">Send us the quote. We&apos;ll handle the money and the logistics.</h1>
+          <h1 className="text-[44px] leading-[0.98] font-extrabold tracking-[-2.5px] md:text-[72px]">{title}</h1>
           <p className="mt-7 max-w-[500px] text-xl leading-normal text-[#4a443f]">Insurance, real prices, payment plans, booking and every bill. Your options in 24 hours.</p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <IntakeButton location="quote-hero" className="rounded-xl bg-claret px-7 py-5 text-lg font-bold text-white hover:bg-claret-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-claret">Send your quote</IntakeButton>
+            <IntakeButton location={`${page}-hero`} className="rounded-xl bg-claret px-7 py-5 text-lg font-bold text-white hover:bg-claret-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-claret">Send your quote</IntakeButton>
             <span className="max-w-[240px] text-[15px] leading-[1.4] text-[#57514b]">Free to compare. One fee, only if you book with us.</span>
           </div>
         </div>
