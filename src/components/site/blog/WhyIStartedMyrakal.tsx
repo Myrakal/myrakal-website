@@ -6,7 +6,7 @@ export function WhyIStartedMyrakal() {
     <>
       <section aria-label="Myrakal in brief" className="mt-2 rounded-lg border border-l-[3px] border-line border-l-claret bg-white px-6 py-[22px]">
         <div className="font-plex text-[11px] tracking-[.06em] text-claret">MYRAKAL IN BRIEF</div>
-        <p className="mt-2.5 text-[17px] leading-[1.6]">Myrakal is a healthcare concierge based in Chicago. You ask Myra what you need, and Myrakal finds the best care at the best price, books it, and handles the bills and paperwork from intake to your last follow-up.</p>
+        <p className="mt-2.5 text-[17px] leading-[1.6]">Myrakal is a health finance and logistics company based in Chicago. Send us the quote or treatment plan for a big procedure, and we handle the money and the logistics: coverage, real prices, payment plans, booking, and every bill from intake to your last follow-up.</p>
         <ul className="mt-3 list-disc pl-5 text-base leading-[1.7] text-[#3e3934]">
           <li>Prices shown up front, before you book.</li>
           <li>Quality first: options must pass our checks, and a licensed physician reviews every plan.</li>
