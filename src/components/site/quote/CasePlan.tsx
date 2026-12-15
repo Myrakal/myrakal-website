@@ -28,9 +28,9 @@ export function LittleKnown() {
   return (
     <section className="mx-auto max-w-[1200px] px-6 pt-[104px] text-coal">
       <h2 className={h2}>Things most people never hear about.</h2>
-      <ul className="m-0 mt-12 flex list-none flex-wrap gap-4 p-0">
+      <ul className="m-0 mt-12 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
         {tips.map(([t, icon, title, sub]) => (
-          <li key={title} className="flex min-w-0 flex-[1_1_250px] flex-col gap-3.5 rounded-[18px] border border-line bg-white p-6">
+          <li key={title} className="flex min-w-0 flex-col gap-3.5 rounded-[18px] border border-line bg-white p-6">
             <div className="flex items-center justify-between">
               <span className={`flex size-[46px] items-center justify-center rounded-full ${t.bg}`}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={t.fg} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -56,10 +56,10 @@ export function CasePlan() {
         <p className="m-0 mt-5 text-[19px] leading-[1.5] text-[#4a443f]">Free. One fee only if you book.</p>
         <p className="m-0 mt-7 text-base font-semibold">Paid only by you. Never by doctors, hospitals or lenders.</p>
       </div>
-      <div className="min-w-0 flex-[1_1_520px] rotate-[0.8deg] rounded-lg bg-white p-8 shadow-[0_1px_0_#e6e2dc,0_30px_70px_rgba(21,18,15,.12)]">
+      <div role="group" aria-label="Example Case Plan" className="min-w-0 flex-[1_1_520px] rotate-[0.8deg] rounded-lg bg-white p-8 shadow-[0_1px_0_#e6e2dc,0_30px_70px_rgba(21,18,15,.12)]">
         <div className="flex items-baseline justify-between border-b-2 border-coal pb-3">
           <span className="text-2xl font-extrabold">Case Plan</span>
-          <span className="text-sm text-stone">Full arch upper</span>
+          <span className="text-sm text-stone">Example, full arch upper</span>
         </div>
         <ul className="m-0 list-none p-0">
           {plan.map((p) => (
@@ -85,7 +85,7 @@ export function QuoteClosing() {
           <h2 className="m-0 text-[34px] leading-[1.05] font-bold tracking-[-1px] md:text-[44px]">Holding a quote you&apos;re not sure about?</h2>
           <p className="m-0 mt-3.5 text-lg text-[#f3d9dc]">A photo of it and your insurance card is all we need.</p>
         </div>
-        <IntakeButton location="quote-closing" className="rounded-xl bg-white px-7 py-5 text-lg font-bold text-claret">
+        <IntakeButton location="quote-closing" className="rounded-xl bg-white px-7 py-5 text-lg font-bold text-claret hover:bg-[#f6e9eb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
           Send your quote
         </IntakeButton>
       </div>

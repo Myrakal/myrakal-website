@@ -52,5 +52,5 @@ describe('QuoteClosing', () => {
 
 it('uses no em dashes', () => {
   const { container } = render(<><LittleKnown /><CasePlan /><QuoteClosing /></>)
-  expect(container.textContent).not.toContain('—')
+  expect(container.textContent).not.toContain('\u2014')
 })
