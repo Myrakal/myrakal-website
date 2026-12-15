@@ -16,15 +16,15 @@ export const QUOTE: Landing = {
   title: 'Got a quote for a big procedure? | Myrakal',
   description: 'Send Myrakal your quote for dental implants, weight loss surgery or another big procedure. We check your coverage, compare fair all-in prices and run every step.',
   h1: 'Got a quote for a big procedure? Let us take it from here.',
-  sub: 'Implants, weight loss surgery, orthopedic and more. Myra checks your coverage, pulls real prices and lines up every step. Options in 24 hours.',
+  sub: 'Implants, weight loss surgery, orthopedic and more, over $5,000. Myra checks your coverage, pulls real prices and lines up every step. Options in 24 hours.',
   cta: 'Send us your quote →',
   steps: [
-    ['Send your quote.', 'A photo of the quote and your insurance card.'],
+    ['Send your quote.', 'A photo of the quote or denial letter, and your insurance card.'],
     ['Get your options.', 'Real coverage, a second look and all-in prices, side by side.'],
     ['We handle the rest.', 'Booking, approvals, payments, rides and follow-up.'],
   ],
   keep: ['Already have a doctor or dentist?', 'Keep them. We handle insurance, scheduling, paperwork and the final bill for one flat fee.'],
   provider: "provider's",
-  trust: 'Not a medical or dental provider, and not for emergencies. Your doctor or dentist makes the clinical decisions.',
+  trust: 'Myrakal is not a medical or dental provider and is not for emergencies. Your doctor or dentist makes the clinical decisions.',
   proof: 'Myrakal has already saved patients almost $100,000.',
 }

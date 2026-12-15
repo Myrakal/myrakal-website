@@ -1,4 +1,6 @@
-import type { CSSProperties } from 'react'
+'use client'
+
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 
 import styles from './QuoteExtras.module.css'
 
@@ -23,8 +25,15 @@ const COMPARE = [
 ]
 
 export function Feed() {
+  const ref = useRef<HTMLElement>(null)
+  const [play, setPlay] = useState(false)
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setPlay(true), { threshold: 0.4 })
+    if (ref.current) io.observe(ref.current)
+    return () => io.disconnect()
+  }, [])
   return (
-    <figure aria-labelledby="feed-title" className="m-0 min-w-0 flex-[1_1_380px] rounded-[14px] border border-line bg-white p-5 shadow-[0_30px_60px_rgba(21,18,15,.12)]">
+    <figure ref={ref} aria-labelledby="feed-title" className={`${play ? styles.play : styles.wait} m-0 min-w-0 flex-[1_1_380px] rounded-[14px] border border-line bg-white p-5 shadow-[0_30px_60px_rgba(21,18,15,.12)]`}>
       <figcaption className="flex items-center justify-between gap-3 border-b border-[#efece7] pb-3">
         <span id="feed-title" className="flex items-center gap-2 text-sm font-semibold"><span className="myr-pulse size-1.5 rounded-full bg-claret" />Myra on a sample case</span>
         <span className="rounded-full bg-[#f3e6e8] px-2 py-[3px] font-plex text-[10px] text-claret">SAMPLE, NOT A REAL PATIENT</span>
@@ -63,9 +72,9 @@ export function Why() {
 
 export function Compare() {
   return (
-    <section aria-labelledby="compare" className="mx-auto max-w-[1080px] overflow-x-auto px-6 pb-14">
+    <section aria-labelledby="compare" className="mx-auto max-w-[1080px] px-6 pb-14">
       <h2 id="compare" className="pb-6 text-[28px] leading-[1.15] font-medium tracking-[-0.02em] md:text-4xl">How Myrakal compares</h2>
-      <table aria-labelledby="compare" className="w-full min-w-[320px] border-collapse text-left text-[13px] md:text-[15px]">
+      <table aria-labelledby="compare" className="w-full border-collapse text-left text-[13px] md:text-[15px]">
         <thead>
           <tr><td />{['On your own', 'Patient advocate', 'Myrakal'].map((h, i) => <th key={h} scope="col" className={`px-2 py-3 font-semibold md:px-4 ${i === 2 ? 'rounded-t-lg bg-claret text-white' : ''}`}>{h}</th>)}</tr>
         </thead>
