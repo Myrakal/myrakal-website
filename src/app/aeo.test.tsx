@@ -44,7 +44,7 @@ describe('answer engine markup', () => {
     expect(text).toMatch(/big, complex procedures end to end in Chicago/i)
     expect(text).toContain('hello@myrakal.com')
     expect(text).toMatch(/the money and the logistics/i)
-    expect(text).toMatch(/licensed physician reviews every plan/i)
+    expect(text).not.toMatch(/licensed physician/i)
     expect(text).toMatch(/comparing is free/i)
     expect(text).toMatch(/one case fee/i)
     expect(text).toMatch(/never takes money from providers/i)

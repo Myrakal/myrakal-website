@@ -11,7 +11,7 @@ Myrakal is not a medical provider and does not diagnose or treat. Information on
 ## How it works
 
 - Send your quote or treatment plan through the form at myrakal.com, or email hello@myrakal.com
-- Myrakal compares providers on price and quality checks, and a licensed physician reviews every plan
+- Myrakal compares providers on price and quality checks
 - Comparing is free. Pick an option and Myrakal books it and handles the bills, for one case fee shown before booking
 - Myrakal for employers runs employees' big procedures for self-funded plans and ICHRA employers, starting with a 60-day pilot
 
