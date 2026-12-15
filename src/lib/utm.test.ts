@@ -1,6 +1,6 @@
-import { readUtm, saveUtm } from '@/lib/utm'
+import { readFbclid, readUtm, saveUtm } from '@/lib/utm'
 
-beforeEach(() => sessionStorage.clear())
+beforeEach(() => (sessionStorage.clear(), localStorage.clear()))
 
 describe('utm', () => {
   it('saves UTM tags from the query string and reads them back', () => {
@@ -11,7 +11,7 @@ describe('utm', () => {
   it('saves the Meta ad click id without sending it with UTM tags', () => {
     saveUtm('?fbclid=clk1&utm_source=meta')
     expect(readUtm()).toEqual({ utm_source: 'meta' })
-    expect(sessionStorage.getItem('fbclid')).toBe('clk1')
+    expect(readFbclid()).toEqual({ fbclid: 'clk1', fbclidAt: expect.any(Number) })
   })
 
   it('keeps earlier tags when a later page has none', () => {

@@ -68,7 +68,8 @@ describe('IntakeButton', () => {
   })
 
   it('reports a generic lead to the site server with only contact details and the ad click id', async () => {
-    sessionStorage.setItem('fbclid', 'clk1')
+    localStorage.setItem('fbclid', 'clk1')
+    localStorage.setItem('fbclid_at', '1700000000000')
     ;(global.fetch as jest.Mock).mockResolvedValue({ ok: true })
     const dialog = open()
     fill(dialog)
@@ -76,9 +77,17 @@ describe('IntakeButton', () => {
     const [url, init] = (global.fetch as jest.Mock).mock.calls[1]
     expect(url).toBe('/api/lead')
     const body = JSON.parse(init.body)
-    expect(Object.keys(body).sort()).toEqual(['email', 'eventId', 'fbclid', 'phone'])
-    expect(body).toMatchObject({ phone: '3125550100', fbclid: 'clk1' })
+    expect(Object.keys(body).sort()).toEqual(['email', 'eventId', 'fbclid', 'fbclidAt', 'phone'])
+    expect(body).toMatchObject({ phone: '3125550100', fbclid: 'clk1', fbclidAt: 1700000000000 })
     expect(init.body).not.toMatch(/Bariatric|60614|Ana Ruiz|hero/)
+  })
+
+  it('skips the lead report when the send fails', async () => {
+    ;(global.fetch as jest.Mock).mockResolvedValue({ ok: false })
+    const dialog = open()
+    fill(dialog)
+    await act(async () => fireEvent.submit(within(dialog).getByRole('button', { name: 'Send' }).closest('form')!))
+    expect((global.fetch as jest.Mock).mock.calls.map(([u]) => u)).not.toContain('/api/lead')
   })
 
   it('shows an error with an email fallback when sending fails', async () => {

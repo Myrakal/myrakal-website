@@ -66,7 +66,8 @@ export function IntakeForm({ procedure, location, onClose }: { procedure?: Proce
       setStatus(res.ok ? 'success' : 'error')
       if (!res.ok) return
       posthog.capture('intake_submitted', { location, qualified: fields.holding !== 'Nothing yet', ...utm })
-      const lead = { email: fields.email ?? '', phone: fields.phone ?? '', fbclid: readFbclid(), eventId: `${Date.now()}-${Math.random().toString(36).slice(2)}` }
+      if (fields._gotcha) return
+      const lead = { email: fields.email ?? '', phone: fields.phone ?? '', ...readFbclid(), eventId: `${Date.now()}-${Math.random().toString(36).slice(2)}` }
       fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) }).catch(() => {})
     } catch {
       setStatus('error')

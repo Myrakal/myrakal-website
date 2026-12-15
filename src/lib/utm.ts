@@ -8,15 +8,18 @@ export function saveUtm(search: string) {
       if (value) sessionStorage.setItem(key, value)
     }
     const fbclid = params.get('fbclid')
-    if (fbclid) sessionStorage.setItem('fbclid', fbclid)
+    if (fbclid) {
+      localStorage.setItem('fbclid', fbclid)
+      localStorage.setItem('fbclid_at', String(Date.now()))
+    }
   } catch {}
 }
 
 export function readFbclid() {
   try {
-    return sessionStorage.getItem('fbclid') ?? ''
+    return { fbclid: localStorage.getItem('fbclid') ?? '', fbclidAt: Number(localStorage.getItem('fbclid_at')) || 0 }
   } catch {
-    return ''
+    return { fbclid: '', fbclidAt: 0 }
   }
 }
 
