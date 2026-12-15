@@ -4,7 +4,7 @@ const STAGES = [
   { name: 'Extractions', left: '0%', width: '10%', color: '#8a1c2b' },
   { name: 'Bone graft', left: '8%', width: '10%', color: '#8a1c2b' },
   { name: 'Healing', left: '18%', width: '46%', color: '#e6e2dc' },
-  { name: 'Implants', left: '64%', width: '12%', color: '#8a1c2b' },
+  { name: 'Implants', left: '64%', width: '22%', color: '#8a1c2b' },
   { name: 'Final teeth', left: '86%', width: '14%', color: '#8a1c2b' },
 ]
 const font = 'Inter Tight, sans-serif'
@@ -31,7 +31,7 @@ function PlanBar({ top, label, muted }: { top: string; label: string; muted?: bo
 export function SavingsCharts() {
   return (
     <section className="mx-auto max-w-[1200px] px-6 pt-[104px]">
-      <h2 className="m-0 text-[52px] leading-[1.02] font-bold tracking-[-1.5px]">Where the savings hide.</h2>
+      <h2 className="m-0 text-[40px] leading-[1.02] md:text-[52px] font-bold tracking-[-1.5px]">Where the savings hide.</h2>
       <div className="mt-12 flex flex-wrap gap-5">
         <Card caption="Split across plan years, covered twice.">
           <div className="flex h-[150px] items-end gap-4">
