@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import Quote, { metadata } from '@/app/quote/page'
 
 jest.mock('posthog-js', () => ({ __esModule: true, default: { capture: jest.fn() } }))
@@ -27,7 +27,10 @@ describe('/quote', () => {
 
   it('opens the intake form from both quote buttons and uses no em dashes', () => {
     const { container } = render(<Quote />)
-    expect(screen.getAllByRole('button', { name: /Send your quote/ })).toHaveLength(2)
+    const buttons = screen.getAllByRole('button', { name: /Send your quote/ })
+    expect(buttons).toHaveLength(2)
+    fireEvent.click(buttons[1])
+    expect(screen.getByRole('dialog', { name: 'Tell us about your procedure' })).toBeInTheDocument()
     expect(container.textContent).not.toContain('—')
   })
 })
