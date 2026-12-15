@@ -47,7 +47,7 @@ export function PriceMap() {
             ))}
           </g>
         </svg>
-        <ul className="m-0 grid list-none grid-cols-2 gap-2 border-t border-[#efece7] p-4 md:hidden">
+        <ul className="m-0 grid list-none grid-cols-1 gap-2 border-t border-[#efece7] p-4 md:hidden">
           {PINS.map(([, , , , c, price, name]) => <li key={name} className="flex items-center gap-2 text-[15px]"><span className="size-2.5 flex-none rounded-full" style={{ background: c }} /><b>{price}</b>{name}</li>)}
         </ul>
         <div className="flex flex-wrap gap-x-7 gap-y-3 border-t border-[#efece7] px-6 py-[18px] text-[15px] text-[#4a443f]">
