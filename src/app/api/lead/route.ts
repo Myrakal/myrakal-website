@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 
-const PIXEL_ID = '1762058382220984'
+const PIXEL_ID = '1418708850108880'
 const HOSTS = ['myrakal.com', 'www.myrakal.com', 'localhost']
 const DAY = 86_400_000
 const sha = (v: string) => createHash('sha256').update(v).digest('hex')
