@@ -15,15 +15,10 @@ const FAQ_DATA = {
 
 export function Faq() {
   return (
-    <section aria-labelledby="business-faq" className="mx-auto max-w-[1080px] px-6 pt-12 pb-16 md:pb-[88px]">
+    <section aria-labelledby="business-faq" className="mx-auto max-w-[1200px] px-6 pt-20 md:pt-[104px]">
       <JsonLd data={FAQ_DATA} />
-      <p className="font-plex text-xs tracking-[.06em] text-claret">QUESTIONS</p>
-      <h2 id="business-faq" className="mt-3 text-[30px] leading-[1.15] font-medium tracking-[-0.02em] sm:text-4xl">
-        What teams ask first.
-        <br />
-        <span className="text-sand">Short answers, no fine print.</span>
-      </h2>
-      <div className="mt-8">
+      <h2 id="business-faq" className="text-[36px] leading-[1.02] font-bold tracking-[-1.5px] md:text-[52px]">What teams ask first.</h2>
+      <div className="mt-10 max-w-[880px]">
         {FAQ.map(([q, a]) => (
           <details key={q} className="group border-t border-[#dedad4] py-[18px] last:border-b">
             <summary className="flex cursor-pointer list-none justify-between gap-4 text-lg font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-claret [&::-webkit-details-marker]:hidden">
