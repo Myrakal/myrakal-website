@@ -19,6 +19,13 @@ describe('QuoteHero', () => {
     expect(posthog.capture).toHaveBeenCalledWith('cta_clicked', { location: 'quote-hero' })
   })
 
+  it('takes a page headline and tracks the page', () => {
+    render(<QuoteHero page="home" title="Big procedures, handled." />)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Big procedures, handled.')
+    fireEvent.click(screen.getByRole('button', { name: 'Send your quote' }))
+    expect(posthog.capture).toHaveBeenCalledWith('cta_clicked', { location: 'home-hero' })
+  })
+
   it('lists the six cases we run', () => {
     render(<QuoteHero />)
     const list = screen.getByRole('list', { name: 'Cases we run' })

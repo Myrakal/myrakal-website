@@ -58,16 +58,16 @@ function QuoteCard() {
   )
 }
 
-export function QuoteHero() {
+export function QuoteHero({ page = 'quote', title = "Send us the quote. We'll handle the money and the logistics." }: { page?: string; title?: string }) {
   return (
     <>
       <section className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-14 px-6 pt-12 pb-24">
         <div className="min-w-0 flex-[1_1_460px]">
           <p className="mb-5 flex items-center gap-2 text-[15px] text-[#57514b]"><span className={`${styles.live} size-2 rounded-full bg-claret`} />Now taking cases in Chicagoland</p>
-          <h1 className="text-[44px] leading-[0.98] font-extrabold tracking-[-2.5px] md:text-[72px]">Send us the quote. We&apos;ll handle the money and the logistics.</h1>
+          <h1 className="text-[44px] leading-[0.98] font-extrabold tracking-[-2.5px] md:text-[72px]">{title}</h1>
           <p className="mt-7 max-w-[500px] text-xl leading-normal text-[#4a443f]">Insurance, real prices, payment plans, booking and every bill. Your options in 24 hours.</p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <IntakeButton location="quote-hero" className="rounded-xl bg-claret px-7 py-5 text-lg font-bold text-white hover:bg-claret-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-claret">Send your quote</IntakeButton>
+            <IntakeButton location={`${page}-hero`} className="rounded-xl bg-claret px-7 py-5 text-lg font-bold text-white hover:bg-claret-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-claret">Send your quote</IntakeButton>
             <span className="max-w-[240px] text-[15px] leading-[1.4] text-[#57514b]">Free to compare. One fee, only if you book with us.</span>
           </div>
         </div>
