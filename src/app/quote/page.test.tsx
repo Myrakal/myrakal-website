@@ -48,7 +48,7 @@ describe('/quote shows what the automation does', () => {
   it('compares doing it yourself, a patient advocate and Myrakal', () => {
     render(<Quote />)
     const table = screen.getByRole('table', { name: /How Myrakal compares/ })
-    expect(within(table).getAllByRole('columnheader').map((th) => th.textContent)).toEqual(['', 'On your own', 'Patient advocate', 'Myrakal'])
+    expect(within(table).getAllByRole('columnheader').map((th) => th.textContent)).toEqual(['On your own', 'Patient advocate', 'Myrakal'])
     expect(within(table).getByRole('row', { name: /Time to your options/ })).toHaveTextContent('24 hours')
   })
 

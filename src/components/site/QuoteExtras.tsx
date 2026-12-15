@@ -32,7 +32,7 @@ export function Feed() {
           </li>
         ))}
       </ol>
-      <p className="mt-4 rounded-lg bg-claret px-3.5 py-2.5 text-[15px] font-semibold text-white">Needs you: pick an option</p>
+      <p className="mt-4 rounded-lg border border-claret bg-[#fbf7f7] px-3.5 py-2.5 text-[15px] font-semibold text-claret">Needs you: pick an option</p>
     </figure>
   )
 }
@@ -41,7 +41,7 @@ export function Why() {
   return (
     <section aria-labelledby="why" className="bg-coal text-paper">
       <div className="mx-auto max-w-[1080px] px-6 py-14 md:py-20">
-        <h2 id="why" className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] md:text-4xl">Not another concierge.<br /><span className="text-[#e39aa3]">Myra does the legwork. A person checks it.</span></h2>
+        <h2 id="why" className="text-[28px] leading-[1.15] font-medium tracking-[-0.02em] md:text-4xl">Not another concierge.{' '}<br /><span className="text-[#e39aa3]">Myra does the legwork. A person checks it.</span></h2>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {WHY.map(([title, body]) => (
             <div key={title} className="border-t border-[#3a3430] pt-5">
@@ -58,11 +58,11 @@ export function Why() {
 
 export function Compare() {
   return (
-    <section className="mx-auto max-w-[1080px] px-6 pb-14">
-      <table className="w-full border-collapse text-left text-[13px] md:text-[15px]">
-        <caption className="pb-6 text-left text-[28px] leading-[1.15] font-medium tracking-[-0.02em] md:text-4xl">How Myrakal compares</caption>
+    <section aria-labelledby="compare" className="mx-auto max-w-[1080px] overflow-x-auto px-6 pb-14">
+      <h2 id="compare" className="pb-6 text-[28px] leading-[1.15] font-medium tracking-[-0.02em] md:text-4xl">How Myrakal compares</h2>
+      <table aria-labelledby="compare" className="w-full min-w-[320px] border-collapse text-left text-[13px] md:text-[15px]">
         <thead>
-          <tr>{['', 'On your own', 'Patient advocate', 'Myrakal'].map((h, i) => <th key={h} scope="col" className={`px-2 py-3 font-semibold md:px-4 ${i === 3 ? 'rounded-t-lg bg-claret text-white' : ''}`}>{h}</th>)}</tr>
+          <tr><td />{['On your own', 'Patient advocate', 'Myrakal'].map((h, i) => <th key={h} scope="col" className={`px-2 py-3 font-semibold md:px-4 ${i === 2 ? 'rounded-t-lg bg-claret text-white' : ''}`}>{h}</th>)}</tr>
         </thead>
         <tbody>
           {COMPARE.map(([row, ...cells]) => (
