@@ -37,7 +37,7 @@ export function EmployerHero() {
         className="min-w-0 flex-[1_1_520px] overflow-hidden rounded-[18px] bg-white shadow-[0_1px_0_#e6e2dc,0_30px_70px_rgba(21,18,15,.14)]"
       >
         <div className="flex items-center justify-between gap-3 border-b border-[#efece7] px-6 py-[18px]">
-          <span className="font-bold"><span className="mr-2 rounded-full bg-[#f6e9eb] px-2.5 py-1 text-xs text-claret">Example</span>Pilot report, day 60</span>
+          <span className="font-bold"><span className="mb-1.5 block w-fit rounded-full bg-[#f6e9eb] px-2.5 py-1 text-xs text-claret">Example</span>Pilot report, day 60</span>
           <span className="text-sm text-[#6e6862]">340 employees</span>
         </div>
         <dl className="m-0 flex flex-wrap border-b border-[#efece7]">
