@@ -1,0 +1,6 @@
+@keyframes fill { from { width: 0 } to { width: 100% } }
+@keyframes pop { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@keyframes blink { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
+.bar { height: 100%; background: #8a1c2b; border-radius: 3px; animation: fill 1.6s ease-in-out both }
+.pop { animation: pop .45s ease-out both }
+.live { animation: blink 1.2s ease-in-out infinite }
