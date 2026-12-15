@@ -73,7 +73,7 @@ export function QuoteHero({ page = 'quote', title = "Send us the quote. We'll ha
         </div>
         <QuoteCard />
       </section>
-      <section aria-labelledby="cases-title" className="mx-auto -mt-10 max-w-[1200px] px-6 pb-[88px]">
+      <section id="cases" aria-labelledby="cases-title" className="scroll-mt-24 mx-auto -mt-10 max-w-[1200px] px-6 pb-[88px]">
         <div className="flex flex-wrap items-center gap-x-8 gap-y-5 rounded-[18px] border border-line bg-white px-8 py-7">
           <h2 id="cases-title" className="flex-none text-[22px] font-bold">Cases we run</h2>
           <ul aria-labelledby="cases-title" className="m-0 flex flex-[1_1_600px] list-none flex-wrap gap-2.5 p-0">

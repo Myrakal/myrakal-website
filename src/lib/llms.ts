@@ -4,16 +4,15 @@ import { TREATMENTS } from '@/lib/treatments'
 
 export const LLMS_TEXT = `# Myrakal
 
-> Myrakal is a healthcare concierge in Chicago, Illinois. Patients ask Myra what they need by email at hello@myrakal.com, and Myrakal finds the best care at the best price, books it and handles the bills. Comparing is free. Myrakal is paid by patients with one case fee shown before booking, and never takes money from providers.
+> Myrakal runs big, complex procedures end to end in Chicago, Illinois: dental implants, bariatric, orthopedic and other surgery. Patients send a quote or treatment plan through the form at myrakal.com or by email at hello@myrakal.com, and Myrakal handles the money and the logistics: coverage, real prices, payment plans, booking and every bill. Comparing is free. Myrakal is paid by patients with one case fee shown before booking, and never takes money from providers.
 
 Myrakal is not a medical provider and does not diagnose or treat. Information on this website is not medical advice. In an emergency, call 911 or your local emergency number.
 
 ## How it works
 
-- Email Myra at hello@myrakal.com with what you need, plus any quote, bill or referral you have
+- Send your quote or treatment plan through the form at myrakal.com, or email hello@myrakal.com
 - Myrakal compares providers on price and quality checks, and a licensed physician reviews every plan
 - Comparing is free. Pick an option and Myrakal books it and handles the bills, for one case fee shown before booking
-- The Myrakal Index is coming soon
 - Myrakal for employers runs employees' big procedures for self-funded plans and ICHRA employers, starting with a 60-day pilot
 
 ## Pages

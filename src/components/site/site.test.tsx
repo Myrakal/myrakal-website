@@ -1,6 +1,5 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import Home from '@/app/page'
-import { Chapter } from '@/components/site/Chapter'
 import { SiteFooter } from '@/components/site/SiteFooter'
 import { SiteNav } from '@/components/site/SiteNav'
 import { HELLO_EMAIL, MAILTO, mailto } from '@/lib/contact'
@@ -20,8 +19,8 @@ describe('site navigation', () => {
     const nav = screen.getByRole('navigation', { name: 'Main' })
     expect(within(nav).getByRole('link', { name: 'Myrakal home' })).toHaveAttribute('href', '/')
     expect(within(nav).getByRole('link', { name: 'How it works' })).toHaveAttribute('href', '/#how')
-    expect(within(nav).getByRole('link', { name: 'What we handle' })).toHaveAttribute('href', '/#everything')
-    expect(within(nav).getByRole('link', { name: /Index/ })).toHaveAttribute('href', '/#index')
+    expect(within(nav).getByRole('link', { name: 'Cases we run' })).toHaveAttribute('href', '/#cases')
+    expect(within(nav).queryByRole('link', { name: /Index/ })).toBeNull()
     expect(within(nav).getByRole('link', { name: /employers/i })).toHaveAttribute('href', '/business')
     expect(within(nav).getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog')
     expect(within(nav).getByRole('link', { name: 'Blog' })).not.toHaveClass('hidden')
@@ -52,43 +51,34 @@ describe('site footer', () => {
   })
 })
 
-describe('homepage chapters', () => {
-  it('numbers the chapters with what we handle before the index', () => {
-    render(<Home />)
-    const label = (id: string) => document.getElementById(id)?.getAttribute('aria-label')
-    expect(label('everything')).toBe('What we handle')
-    expect(within(document.getElementById('everything')!).getByText('05')).toBeInTheDocument()
-    expect(within(document.getElementById('index')!).getByText('06')).toBeInTheDocument()
-    const ids = [...document.querySelectorAll('section[id]')].map((s) => s.id)
-    expect(ids.indexOf('care')).toBeLessThan(ids.indexOf('everything'))
-    expect(ids.indexOf('everything')).toBeLessThan(ids.indexOf('index'))
-  })
-})
+jest.mock('posthog-js', () => ({ __esModule: true, default: { capture: jest.fn() } }))
 
-describe('chapter', () => {
-  it('shows its number, label and bridge line and can be linked to', () => {
-    const { container } = render(<Chapter n="03" id="how" label="How it works" bridge="3 options passed every check"><p>body</p></Chapter>)
-    expect(container.querySelector('#how')).not.toBeNull()
-    expect(screen.getByText('03')).toBeInTheDocument()
-    expect(screen.getByText('How it works')).toBeInTheDocument()
-    expect(screen.getByText(/3 options passed every check/)).toBeInTheDocument()
-    expect(screen.getByText('body')).toBeInTheDocument()
-  })
-})
-
-describe('homepage shell', () => {
-  it('has one main landmark, the nav, the footer and five chapters', () => {
+describe('homepage', () => {
+  it('leads with big procedures and has one h1, nav, main and footer', () => {
     const { container } = render(<Home />)
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Big procedures, handled.')
     expect(container.querySelectorAll('main')).toHaveLength(1)
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
-    for (const id of ['problem', 'approach', 'how', 'care', 'index']) expect(container.querySelector(`#${id}`)).not.toBeNull()
+    for (const id of ['cases', 'how']) expect(container.querySelector(`#${id}`)).not.toBeNull()
   })
 
-  it('ends with an Ask Myra call to action', () => {
-    render(<Home />)
-    const cta = screen.getByRole('region', { name: 'Need care? Just ask.' })
-    expect(within(cta).getByRole('button', { name: /Ask Myra/ })).toHaveAttribute('aria-haspopup', 'dialog')
-    expect(within(cta).getByRole('link', { name: /For employers/ })).toHaveAttribute('href', '/business')
+  it('sends every call to action to the intake form, not email', () => {
+    const { container } = render(<Home />)
+    const main = container.querySelector('main')!
+    expect(main.querySelectorAll('a[href^="mailto:"]')).toHaveLength(0)
+    const sends = within(main).getAllByRole('button', { name: 'Send your quote' })
+    expect(sends).toHaveLength(2)
+    fireEvent.click(sends[1])
+    expect(screen.getByRole('dialog', { name: 'Tell us about your procedure' })).toBeInTheDocument()
+  })
+
+  it('names the founder, links employers and drops the mocked index figures', () => {
+    const { container } = render(<Home />)
+    expect(screen.getByText('Eshaan Sood')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'See Myrakal for employers' })).toHaveAttribute('href', '/business')
+    expect(container.textContent).not.toMatch(/41 myrakal cases|Marlowe Imaging/i)
+    expect(container.textContent).not.toContain('\u2014')
   })
 })
