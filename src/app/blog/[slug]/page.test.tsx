@@ -2,7 +2,6 @@ import { render, screen, within } from '@testing-library/react'
 import { notFound } from 'next/navigation'
 
 import Post, { generateMetadata, generateStaticParams } from './page'
-import { MAILTO } from '@/lib/contact'
 import { SITE } from '@/lib/site'
 
 jest.mock('next/navigation', () => ({
@@ -26,7 +25,7 @@ describe('blog post', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Healthcare should be as easy as buying candy' })).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Myrakal in brief' })).toBeInTheDocument()
     expect(within(screen.getByRole('navigation', { name: 'Breadcrumb' })).getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog')
-    expect(screen.getAllByRole('link', { name: /Ask Myra/ }).at(-1)).toHaveAttribute('href', MAILTO.ask)
+    expect(screen.getAllByRole('button', { name: /Ask Myra/ }).at(-1)).toHaveAttribute('aria-haspopup', 'dialog')
   })
 
   it('calls notFound for an unknown slug', async () => {

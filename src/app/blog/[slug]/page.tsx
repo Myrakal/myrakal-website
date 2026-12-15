@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { WhyIStartedMyrakal } from '@/components/site/blog/WhyIStartedMyrakal'
 import { SitePage } from '@/components/site/SitePage'
 import { formatDate, getPost, POSTS } from '@/lib/blog'
-import { MAILTO } from '@/lib/contact'
+import { IntakeButton } from '@/components/site/IntakeButton'
 import { pageMetadata, SITE } from '@/lib/site'
 import { ORGANIZATION } from '@/lib/structured-data'
 
@@ -83,7 +83,7 @@ export default async function BlogPost({ params }: Props) {
             <div className="text-[22px] font-medium">Been putting something off?</div>
             <div className="mt-1.5 text-[#b9b2aa]">Ask Myra what it costs and how to get it done. Comparing is free.</div>
           </div>
-          <a href={MAILTO.ask} className="rounded-[10px] bg-white px-[22px] py-3.5 text-base font-semibold text-claret hover:text-claret-dark">Ask Myra →</a>
+          <IntakeButton location="blog" className="rounded-[10px] bg-white px-[22px] py-3.5 text-base font-semibold text-claret hover:text-claret-dark" />
         </div>
       </article>
     </SitePage>

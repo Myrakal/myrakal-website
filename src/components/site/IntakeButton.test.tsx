@@ -62,6 +62,7 @@ describe('IntakeButton', () => {
       utm_campaign: 'bariatric-test',
     })
     expect(within(dialog).getByRole('status')).toHaveTextContent(/Got it/)
+    expect(within(dialog).getByRole('button', { name: 'Done' })).toHaveFocus()
     expect(capture).toHaveBeenCalledWith('intake_submitted', { location: 'hero', qualified: true, utm_source: 'meta', utm_campaign: 'bariatric-test' })
     expect(JSON.stringify(capture.mock.calls)).not.toMatch(/Bariatric|60614|Ana Ruiz/)
   })
@@ -72,6 +73,12 @@ describe('IntakeButton', () => {
     fill(dialog)
     await act(async () => fireEvent.submit(within(dialog).getByRole('button', { name: 'Send' }).closest('form')!))
     expect(within(dialog).getByRole('alert')).toHaveTextContent('hello@myrakal.com')
+  })
+
+  it('closes from the header close button', () => {
+    const dialog = open()
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('closes on Escape and returns focus to the button', () => {

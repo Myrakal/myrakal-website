@@ -24,6 +24,8 @@ export function IntakeForm({ procedure, location, onClose }: { procedure?: Proce
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const dialog = useRef<HTMLDivElement>(null)
   const first = useRef<HTMLSelectElement>(null)
+  const done = useRef<HTMLButtonElement>(null)
+  const downOnBackdrop = useRef(false)
   const uid = useId()
   const f = (name: string) => ({ id: uid + name, name, className: FIELD })
   const close = () => status !== 'sending' && onClose()
@@ -31,10 +33,15 @@ export function IntakeForm({ procedure, location, onClose }: { procedure?: Proce
   useEffect(() => {
     posthog.capture('intake_opened', { location })
     first.current?.focus()
-    const previous = document.body.style.overflow
+    const { overflow, paddingRight } = document.body.style
+    document.body.style.paddingRight = `${window.innerWidth - document.documentElement.clientWidth}px`
     document.body.style.overflow = 'hidden'
-    return () => void (document.body.style.overflow = previous)
+    return () => void Object.assign(document.body.style, { overflow, paddingRight })
   }, [location])
+
+  useEffect(() => {
+    if (status === 'success') done.current?.focus()
+  }, [status])
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Escape') return close()
@@ -64,14 +71,15 @@ export function IntakeForm({ procedure, location, onClose }: { procedure?: Proce
   }
 
   return (
-    <div onClick={(e) => e.target === e.currentTarget && close()} onKeyDown={onKeyDown} className="fixed inset-0 z-[100] flex items-end justify-center bg-coal/60 sm:items-center sm:p-4">
-      <div ref={dialog} role="dialog" aria-modal="true" aria-labelledby={uid + 'title'} className="max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl bg-paper p-6 text-coal sm:rounded-2xl sm:p-8">
+    <div onPointerDown={(e) => (downOnBackdrop.current = e.target === e.currentTarget)} onClick={(e) => downOnBackdrop.current && e.target === e.currentTarget && close()} onKeyDown={onKeyDown} className="fixed inset-0 z-[100] flex items-end justify-center bg-coal/60 sm:items-center sm:p-4">
+      <div ref={dialog} role="dialog" aria-modal="true" aria-labelledby={uid + 'title'} tabIndex={-1} className="max-h-[92dvh] outline-none w-full max-w-xl overflow-y-auto rounded-t-2xl bg-paper p-6 text-coal sm:rounded-2xl sm:p-8">
+        <button type="button" onClick={close} aria-label="Close" className="float-right -mt-2 -mr-2 cursor-pointer p-2 text-2xl leading-none text-stone">×</button>
         <h2 id={uid + 'title'} className="font-tight text-[28px] leading-tight font-medium tracking-[-0.02em]">Tell us about your procedure</h2>
         <p className="mt-2 text-stone">Comparing is free. You only pay when we book.</p>
         {status === 'success' ? (
           <div className="mt-6">
             <p role="status" className="text-lg">Got it. We&apos;ll text or call you soon, usually within a few hours.</p>
-            <button type="button" onClick={onClose} className="mt-6 cursor-pointer rounded-[10px] bg-claret px-6 py-3 font-semibold text-white">Done</button>
+            <button ref={done} type="button" onClick={onClose} className="mt-6 cursor-pointer rounded-[10px] bg-claret px-6 py-3 font-semibold text-white">Done</button>
           </div>
         ) : (
           <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
