@@ -73,7 +73,7 @@ export function OfferPopup() {
       <button type="button" onClick={dismiss} aria-label="Close" className="float-right -mt-3 -mr-3 cursor-pointer p-3.5 text-stone hover:text-coal focus-visible:outline-2 focus-visible:outline-claret">
         <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 3l10 10M13 3L3 13" /></svg>
       </button>
-      <h2 id={heading} className="pr-6 text-[22px] leading-tight font-medium tracking-[-0.02em]">Holding a quote for a big procedure?</h2>
+      <h2 id={heading} className="pr-6 text-[22px] leading-tight font-bold tracking-[-0.5px]">Holding a quote for a big procedure?</h2>
       <p className="mt-2 text-stone">Send it over. We&apos;ll check the price, your coverage and how to pay, free.</p>
       <div className="mt-5">
         <IntakeButton location="offer-popup" className="w-full rounded-xl bg-claret px-6 py-4 font-bold text-white hover:bg-claret-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-claret">Send your quote</IntakeButton>
