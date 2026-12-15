@@ -1,2 +1,0 @@
-@keyframes fillx { from { transform: scaleX(0) } 70%, to { transform: scaleX(1) } }
-.progress { transform-origin: left; animation: fillx 10s linear 3 both }
