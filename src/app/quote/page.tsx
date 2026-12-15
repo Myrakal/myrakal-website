@@ -6,6 +6,7 @@ import { MyraTasks } from '@/components/site/quote/MyraTasks'
 import { PriceMap } from '@/components/site/quote/PriceMap'
 import { QuoteHero } from '@/components/site/quote/QuoteHero'
 import { SavingsCharts } from '@/components/site/quote/SavingsCharts'
+import { OfferPopup } from '@/components/site/OfferPopup'
 import { SitePage } from '@/components/site/SitePage'
 import { pageMetadata } from '@/lib/site'
 
@@ -27,6 +28,7 @@ export default function Quote() {
       <LittleKnown />
       <CasePlan />
       <QuoteClosing />
+      <OfferPopup />
     </SitePage>
   )
 }

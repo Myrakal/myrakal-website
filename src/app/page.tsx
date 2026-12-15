@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { JsonLd } from '@/components/JsonLd'
 import { EmployerStrip, Founder } from '@/components/site/home/Founder'
+import { OfferPopup } from '@/components/site/OfferPopup'
 import { CasePlan, LittleKnown, QuoteClosing } from '@/components/site/quote/CasePlan'
 import { Jargon } from '@/components/site/quote/Jargon'
 import { MyraTasks } from '@/components/site/quote/MyraTasks'
@@ -32,6 +33,7 @@ export default function Home() {
       <Founder />
       <EmployerStrip />
       <div className="pt-[104px]"><QuoteClosing page="home" /></div>
+      <OfferPopup />
     </SitePage>
   )
 }
