@@ -14,6 +14,11 @@ describe('utm', () => {
     expect(readFbclid()).toEqual({ fbclid: 'clk1', fbclidAt: expect.any(Number) })
   })
 
+  it('keeps the Google ad click id with the lead so conversions can be imported by hand', () => {
+    saveUtm('?gclid=g1&gbraid=b1&utm_source=google')
+    expect(readUtm()).toEqual({ utm_source: 'google', gclid: 'g1', gbraid: 'b1' })
+  })
+
   it('forgets a Meta ad click after 7 days', () => {
     localStorage.setItem('fbclid', 'old')
     localStorage.setItem('fbclid_at', String(Date.now() - 8 * 86_400_000))
