@@ -21,7 +21,7 @@ export function CorridorPage({ corridor: c }: { corridor: Corridor }) {
         </div>
       </section>
       <section aria-labelledby="how" className="mx-auto max-w-[1200px] px-6 pb-20">
-        <h2 id="how" className={h2}>How it works</h2>
+        <h2 id="how" className={`scroll-mt-24 ${h2}`}>How it works</h2>
         <ol className="m-0 mt-8 grid list-none gap-4 p-0 md:grid-cols-3">
           {c.steps.map(([title, text], i) => (
             <li key={title} className={card}>
@@ -52,7 +52,7 @@ export function CorridorPage({ corridor: c }: { corridor: Corridor }) {
           <p className="m-0 border-t border-term-line pt-6 text-base leading-normal font-semibold">{c.fee}</p>
         </div>
       </section>
-      <QuoteClosing page={c.slug} procedure={c.procedure} />
+      <QuoteClosing page={c.slug} procedure={c.procedure} title={c.closing?.[0]} sub={c.closing?.[1]} cta={c.cta} examples={false} />
       <OfferPopup />
     </SitePage>
   )

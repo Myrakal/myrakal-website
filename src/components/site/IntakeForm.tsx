@@ -4,7 +4,7 @@ import posthog from 'posthog-js'
 import { type ComponentProps, type FormEvent, type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 
 import { FORMSPREE_ENDPOINT, HELLO_EMAIL } from '@/lib/contact'
-import { PROCEDURES, type Procedure } from '@/lib/intake'
+import { PAGE_PROCEDURE, PROCEDURES, type Procedure } from '@/lib/intake'
 import { readFbclid, readUtm } from '@/lib/utm'
 
 const HOLDING = ['A treatment plan', 'A quote', 'An insurance denial', 'A surgery date', 'Nothing yet']
@@ -88,7 +88,7 @@ export function IntakeForm({ procedure, location, onClose }: { procedure?: Proce
           </div>
         ) : (
           <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
-            <Field label="What procedure?" id={uid + 'procedure'} wide><Choice ref={first} {...f('procedure')} options={PROCEDURES} required defaultValue={procedure ?? ''} /></Field>
+            <Field label="What procedure?" id={uid + 'procedure'} wide><Choice ref={first} {...f('procedure')} options={PROCEDURES} required defaultValue={procedure ?? PAGE_PROCEDURE[window.location.pathname] ?? ''} /></Field>
             <Field label="What do you have so far?" id={uid + 'holding'} wide><Choice {...f('holding')} options={HOLDING} required defaultValue="" /></Field>
             <Field label="Rough price (optional)" id={uid + 'price'}><input {...f('price')} inputMode="decimal" placeholder="$25,000" /></Field>
             <Field label="Zip code" id={uid + 'zip'}><input {...f('zip')} required inputMode="numeric" pattern="\d{5}" maxLength={5} autoComplete="postal-code" /></Field>

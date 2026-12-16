@@ -16,6 +16,7 @@ export type Corridor = {
   keepTitle: string
   keep: string
   fee: string
+  closing?: [string, string]
 }
 
 const REST = 'We handle the rest.'
@@ -56,6 +57,7 @@ export const CORRIDORS = {
     keepTitle: 'Already have a surgeon? Keep them.',
     keep: 'We handle the approvals, the pre-op program, the paperwork, recovery check-ins and the final bill. One flat fee, shown upfront.',
     fee: "Comparing is free. You pay Myrakal only when you book, and our fee is always shown separately from the hospital's price.",
+    closing: ['A quote, a denial letter, or nothing yet. Start here.', 'Tell us where you are and we take it from there.'],
   },
 } satisfies Record<string, Corridor>
 
