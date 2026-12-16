@@ -1,4 +1,5 @@
 import { IntakeButton } from '@/components/site/IntakeButton'
+import type { Procedure } from '@/lib/intake'
 
 const money = { tag: 'Money', bg: 'bg-[#f6e9eb]', fg: '#8a1c2b', text: 'text-claret' }
 const logi = { tag: 'Logistics', bg: 'bg-[#e6efe9]', fg: '#2f6b47', text: 'text-[#2f6b47]' }
@@ -77,20 +78,20 @@ export function CasePlan() {
   )
 }
 
-export function QuoteClosing({ page = 'quote' }: { page?: string }) {
+export function QuoteClosing({ page = 'quote', procedure, title = "Holding a quote you're not sure about?", sub = 'A photo of it and your insurance card is all we need.', cta = 'Send your quote', examples = true }: { page?: string; procedure?: Procedure; title?: string; sub?: string; cta?: string; examples?: boolean }) {
   return (
     <section className="mx-auto max-w-[1200px] px-6 pb-[104px]">
       <div className="flex flex-wrap items-center justify-between gap-8 rounded-[20px] bg-claret px-6 py-14 text-white md:px-12">
         <div className="max-w-[640px]">
-          <h2 className="m-0 text-[34px] leading-[1.05] font-bold tracking-[-1px] md:text-[44px]">Holding a quote you&apos;re not sure about?</h2>
-          <p className="m-0 mt-3.5 text-lg text-[#f3d9dc]">A photo of it and your insurance card is all we need.</p>
+          <h2 className="m-0 text-[34px] leading-[1.05] font-bold tracking-[-1px] md:text-[44px]">{title}</h2>
+          <p className="m-0 mt-3.5 text-lg text-[#f3d9dc]">{sub}</p>
         </div>
-        <IntakeButton location={`${page}-closing`} className="rounded-xl bg-white px-7 py-5 text-lg font-bold text-claret hover:bg-[#f6e9eb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-          Send your quote
+        <IntakeButton location={`${page}-closing`} procedure={procedure} className="rounded-xl bg-white px-7 py-5 text-lg font-bold text-claret hover:bg-[#f6e9eb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+          {cta}
         </IntakeButton>
       </div>
       <p className="m-0 mt-7 max-w-[760px] text-sm leading-[1.5] text-stone">
-        Myrakal is not a medical or dental provider and is not for emergencies. Your doctor or dentist makes the clinical decisions. Examples shown are illustrative.
+        Myrakal is not a medical or dental provider and is not for emergencies. Your doctor or dentist makes the clinical decisions.{examples && ' Examples shown are illustrative.'}
       </p>
     </section>
   )
