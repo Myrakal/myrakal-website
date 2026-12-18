@@ -1,0 +1,5 @@
+const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404: This page could not be found.</title><style>body{margin:0;background:#fff;color:#000;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}h1{display:inline-block;margin:0 20px 0 0;padding:0 23px 0 0;font-size:24px;font-weight:500;line-height:49px;vertical-align:top;border-right:1px solid rgba(0,0,0,.3)}p{display:inline-block;margin:0;font-size:14px;font-weight:400;line-height:49px}</style></head><body><div><h1>404</h1><p>This page could not be found.</p></div></body></html>`
+
+const notFound = () => new Response(html, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } })
+
+export { notFound as GET, notFound as POST, notFound as PUT, notFound as PATCH, notFound as DELETE, notFound as OPTIONS }
